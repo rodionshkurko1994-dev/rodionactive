@@ -65,10 +65,8 @@
     <nav class="nav" id="nav" aria-label="Головне меню">
       ${NAV.map(([href, label, key]) => `<a href="${href}"${key === page ? ' aria-current="page"' : ""}>${label}</a>`).join("\n      ")}
       <a class="nav-cta link" href="${SITE.telegram}" target="_blank" rel="noopener">Обговорити проєкт →</a>
-      <a class="nav-cta link" href="https://cyber-kyiv.online" target="_blank" rel="noopener">Cyber Kyiv ↗</a>
     </nav>
     <div class="header-actions">
-      <a class="btn small ghost header-cta" href="https://cyber-kyiv.online" target="_blank" rel="noopener">Cyber Kyiv <span class="arr">↗</span></a>
       <a class="btn small header-cta" href="${SITE.telegram}" target="_blank" rel="noopener">Обговорити проєкт <span class="arr">→</span></a>
     </div>
     <button class="menu-btn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
