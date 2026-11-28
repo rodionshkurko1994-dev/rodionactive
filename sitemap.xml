@@ -73,6 +73,20 @@
     <image:image><image:loc>https://rodionactive.com/assets/img/tools/indeks-rynku-frilansu.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://rodionactive.com/art/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://rodionactive.com/assets/art/netflux/og.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://rodionactive.com/art/netflux/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://rodionactive.com/assets/art/netflux/cover.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://rodionactive.com/reitynh-saitiv/</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>

@@ -20,7 +20,18 @@ assets/js/build.js         генератор сторінок (спільний
 assets/js/main.js          анімації, меню, фільтри + налаштування (пошта, Telegram, Instagram)
 admin/                     адмінка
 blog.html, portfolio.html, post.html, project.html   переадресації зі старих адрес
+art/index.html, art/<slug>/  Rodionactive Art — галерея арт-банок і сторінки банок (генеруються)
+assets/js/art.js           банки колекції (джерело): назва, тексти, кольори
+assets/js/art-can.js       3D-банка (three.js) і картинка для сторіз 1080×1920
+assets/art/<slug>/         етикетка label.jpg (2048×1000), cover.webp, og.jpg
 ```
+
+## Rodionactive Art: нова банка
+
+1. Етикетка-розгортка 2048×1000 → `assets/art/<slug>/label.jpg` (x=512 — лицьова сторона, x=1536 — зворот; приклад генератора — `tools/art/label-netflux.py`).
+2. Запис у `assets/js/art.js`.
+3. `node tools/art-render.mjs <slug>` (потрібен playwright) — обкладинка й картинка для соцмереж.
+4. `npm run build`.
 
 ## SEO
 

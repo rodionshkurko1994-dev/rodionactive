@@ -3,12 +3,12 @@
    Кожна стаття й проєкт отримують окрему HTML-сторінку з повним текстом,
    мета-тегами, Open Graph, schema.org; також генеруються sitemap.xml і RSS. */
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory(require("./services.js"), require("./tools.js"));
-  else root.SiteBuild = factory(root.SiteServices, root.SiteTools);
-})(typeof self !== "undefined" ? self : this, function (SiteServices, SiteTools) {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./services.js"), require("./tools.js"), require("./art.js"));
+  else root.SiteBuild = factory(root.SiteServices, root.SiteTools, root.SiteArt);
+})(typeof self !== "undefined" ? self : this, function (SiteServices, SiteTools, SiteArt) {
   "use strict";
 
-  const ASSET_V = "202611261720";
+  const ASSET_V = "202611282240";
   const SITE = {
     indexnow: "12cba8b8fd8282671bc005a053c7c109",
     name: "Rodionactive",
@@ -55,7 +55,7 @@
   const ld = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
 
   // ---------- спільні шматки сторінки ----------
-  const NAV = [["/services/", "Послуги", "services"], ["/instrumenty/", "Інструменти", "tools"], ["/anhliiska-shchodnia/", "Англійська", "english"], ["/portfolio/", "Портфоліо", "portfolio"], ["/blog/", "Блог", "blog"], ["/#contact", "Контакти", "contact"]];
+  const NAV = [["/services/", "Послуги", "services"], ["/instrumenty/", "Інструменти", "tools"], ["/anhliiska-shchodnia/", "Англійська", "english"], ["/portfolio/", "Портфоліо", "portfolio"], ["/art/", "Art", "art"], ["/blog/", "Блог", "blog"], ["/#contact", "Контакти", "contact"]];
   const logo = () => [...SITE.name].map(c => `<span>${c}</span>`).join("") + '<span class="dot" aria-hidden="true"></span>';
 
   function headerHTML(page) {
@@ -85,6 +85,7 @@
       <a class="link" href="/services/">Послуги</a>
       <a class="link" href="/instrumenty/">Інструменти</a>
       <a class="link" href="/portfolio/">Портфоліо</a>
+      <a class="link" href="/art/">Rodionactive Art</a>
       <a class="link" href="/blog/">Блог</a>
       <a class="link" href="${SITE.telegram}" target="_blank" rel="noopener">Telegram</a>
       <a class="link" href="${SITE.instagram}" target="_blank" rel="noopener">Instagram</a>
@@ -920,6 +921,158 @@ ${html}
     return page({ head, page: "tools", body });
   }
 
+
+  // ---------- Rodionactive Art: колекція арт-банок ----------
+  const { ART = [], UPDATED: ART_UPDATED = "", pad: artPad = n => String(n).padStart(3, "0"), files: artFiles = () => ({}) } = SiteArt || {};
+  const ART_PATH = "/art/";
+  const artUrl = a => `${ART_PATH}${a.slug}/`;
+  const artNo = a => `#${artPad(a.num)}`;
+  const artHead = () => `<link rel="modulepreload" href="/assets/js/vendor/three/three.module.min.js">
+<script type="importmap">{"imports":{"three":"/assets/js/vendor/three/three.module.min.js"}}</script>
+`;
+  const artStyle = a => `--accent:${a.accent || "#ff2a36"};--dark:${a.dark || "#14070a"}`;
+
+  function artTile(a, i) {
+    const f = artFiles(a);
+    return `<a class="art-tile reveal" href="${artUrl(a)}" style="--i:${i};${artStyle(a)}">
+      <span class="art-tile-stage"><img src="${f.cover}" alt="Банка ${esc(a.name)} — Rodionactive Art ${artNo(a)}" width="900" height="1240" loading="lazy"></span>
+      <span class="art-tile-body">
+        <span class="art-tile-meta"><span>${artNo(a)}</span><span class="art-rarity">${esc(a.rarity)}</span></span>
+        <h2>${esc(a.name)}</h2>
+        <p>${esc(a.kind)}</p>
+      </span>
+    </a>`;
+  }
+
+  function renderArtGallery() {
+    const path = ART_PATH;
+    const description = "Rodionactive Art — колекція цифрових арт-обʼєктів: банки напоїв у стилі GTA з пародіями на відомі бренди. Кожну банку можна покрутити в 3D і поділитися в Instagram-сторіз.";
+    const jsonld = [{
+      "@context": "https://schema.org",
+      "@graph": [
+        orgLD(),
+        {
+          "@type": "CollectionPage",
+          "@id": SITE.url + path + "#page",
+          name: "Rodionactive Art — колекція арт-банок",
+          description,
+          url: SITE.url + path,
+          inLanguage: "uk",
+          isPartOf: { "@id": SITE.url + "/#website" },
+          mainEntity: { "@type": "ItemList", itemListElement: ART.map((a, i) => ({ "@type": "ListItem", position: i + 1, url: SITE.url + artUrl(a), name: `${a.name} ${artNo(a)}` })) },
+        },
+        crumbs([["Головна", "/"], ["Rodionactive Art", path]]),
+      ],
+    }];
+    const first = ART[0];
+    const head = headHTML({ title: `Rodionactive Art — колекція арт-банок у стилі GTA | ${SITE.name}`, description, path, image: first ? artFiles(first).og : undefined, jsonld });
+    const next = ART.length + 1;
+    const body = `  <header class="article-head art-head">
+    <p class="eyebrow rise">Rodionactive Art</p>
+    <h1 class="rise" style="--d:1">Колекція <span style="color:var(--orange)">арт-банок</span></h1>
+    <p class="lead rise" style="--d:2;max-width:60ch">Цифрові арт-обʼєкти в стилі GTA: кожна банка — жартівлива пародія на відомий бренд зі своїм смаком, складом і побічними ефектами. Банки пронумеровані, їх можна покрутити в 3D і поділитися в Instagram-сторіз.</p>
+  </header>
+  <div class="art-grid">
+    ${ART.map(artTile).join("\n    ")}
+    <div class="art-tile art-tile-soon reveal" style="--i:${ART.length}" aria-label="Наступна банка готується">
+      <span class="art-tile-stage"><span class="art-soon-can" aria-hidden="true">?</span></span>
+      <span class="art-tile-body">
+        <span class="art-tile-meta"><span>#${artPad(next)}</span><span class="art-rarity">Скоро</span></span>
+        <h2>Наступна банка</h2>
+        <p>Готується. Стежте в <a class="link" href="${SITE.instagram}" target="_blank" rel="noopener">Instagram</a>.</p>
+      </span>
+    </div>
+  </div>
+  <p class="art-disclaimer">Усі банки — вигадані арт-обʼєкти й пародії. Вони не є продукцією, рекламою чи офіційним дизайном брендів, які пародіюють, і не продаються.</p>`;
+    return page({ head, page: "art", body });
+  }
+
+  function renderArtItem(a) {
+    const path = artUrl(a), f = artFiles(a);
+    const description = clip(`${a.name} ${artNo(a)} — ${a.kind}. ${a.tagline} Арт-банка з колекції Rodionactive Art: покрути в 3D і поділись у сторіз.`);
+    const others = ART.filter(x => x !== a);
+    const jsonld = [{
+      "@context": "https://schema.org",
+      "@graph": [
+        orgLD(),
+        {
+          "@type": "VisualArtwork",
+          "@id": SITE.url + path + "#art",
+          name: `${a.name} — Rodionactive Art ${artNo(a)}`,
+          description: `${a.tagline} ${a.taste.join(" ")}`,
+          url: SITE.url + path,
+          image: abs(f.cover),
+          artform: "Цифровий 3D-арт-обʼєкт",
+          artMedium: "Цифрова ілюстрація, 3D",
+          dateCreated: a.date,
+          inLanguage: "uk",
+          isPartOf: { "@id": SITE.url + ART_PATH + "#page" },
+          position: a.num,
+          creator: orgRef,
+          copyrightHolder: orgRef,
+          copyrightYear: Number(String(a.date).slice(0, 4)),
+        },
+        crumbs([["Головна", "/"], ["Rodionactive Art", ART_PATH], [a.name, path]]),
+      ],
+    }];
+    const data = { num: a.num, slug: a.slug, name: a.name, kind: a.kind, rarity: a.rarity, accent: a.accent, dark: a.dark, label: f.label };
+    const extra = artHead() + `<link rel="preload" href="${f.label}" as="image">
+<script type="module" src="/assets/js/art-page.js?v=${ASSET_V}"></script>
+`;
+    const head = headHTML({ title: `${a.name} ${artNo(a)} — ${a.kind} | Rodionactive Art`, description, path, image: f.og, jsonld, extra });
+    const list = (title, items) => `<div class="art-block reveal"><h2>${title}</h2><ul>${items.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
+    const body = `  <nav class="crumbs rise" aria-label="Навігація"><a href="/">Головна</a><span>/</span><a href="${ART_PATH}">Rodionactive Art</a><span>/</span><span aria-current="page">${esc(a.name)}</span></nav>
+  <section class="art-hero" style="${artStyle(a)}">
+    <div class="art-stage rise" data-art-stage>
+      <img class="art-stage-img" src="${f.cover}" alt="Банка ${esc(a.name)} — Rodionactive Art ${artNo(a)}" width="900" height="1240">
+      <span class="art-hint" aria-hidden="true">↻ Покрути банку</span>
+    </div>
+    <div class="art-info">
+      <p class="art-tile-meta rise" style="--d:1"><span>Rodionactive Art ${artNo(a)}</span><span class="art-rarity">${esc(a.rarity)}</span></p>
+      <h1 class="rise" style="--d:2">${esc(a.name)}</h1>
+      <p class="art-kind rise" style="--d:3">${esc(a.kind)}</p>
+      <p class="lead rise" style="--d:4">${esc(a.tagline)}</p>
+      <div class="art-actions rise" style="--d:5">
+        <button class="btn art-story-btn" type="button" data-story><b>Розмістити в сторіз</b> <span class="arr">→</span></button>
+        <p>Картинка 1080×1920 з банкою й авторським підписом — для Instagram-історії.</p>
+      </div>
+      <dl class="art-facts rise" style="--d:6">
+        <div><dt>Номер</dt><dd>${artNo(a)}</dd></div>
+        <div><dt>Рідкість</dt><dd>${esc(a.rarity)}</dd></div>
+        <div><dt>Обʼєм</dt><dd>330 мл</dd></div>
+        <div><dt>Дата</dt><dd>${String(a.date).split("-").reverse().join(".")}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="art-text" aria-label="Опис напою">
+    <div class="art-block art-taste reveal"><h2>Смак</h2>${a.taste.map(p => `<p>${esc(p)}</p>`).join("")}</div>
+    ${list("Склад", a.ingredients)}
+    ${list("Властивості та побічні ефекти", a.effects)}
+  </section>
+
+  <p class="art-disclaimer">${esc(a.name)} — вигаданий арт-обʼєкт і пародія${a.parodyOf ? ` на ${esc(a.parodyOf)}` : ""}. Не є продукцією, рекламою чи офіційним дизайном бренду. © ${String(a.date).slice(0, 4)} Rodionactive Art.</p>
+
+  <nav class="svc-others" aria-label="Колекція">
+    <p class="eyebrow">Колекція</p>
+    <div>${others.map(x => `<a class="svc-other" href="${artUrl(x)}"><span>${artNo(x)}</span><b>${esc(x.name)}</b><i aria-hidden="true">→</i></a>`).join("")}<a class="svc-other" href="${ART_PATH}"><span>ГАЛЕРЕЯ</span><b>Усі банки Rodionactive Art</b><i aria-hidden="true">→</i></a></div>
+  </nav>
+
+  <dialog class="art-dialog" data-story-dialog aria-label="Картинка для сторіз">
+    <img alt="Картинка для Instagram-сторіз: ${esc(a.name)}" width="1080" height="1920">
+    <div class="art-dialog-side">
+      <h2>Готово для сторіз</h2>
+      <p class="art-dialog-share">Натисніть «Поділитися» і виберіть Instagram → Історія.</p>
+      <p class="art-dialog-save">Збережіть картинку і додайте її в Instagram-історію з галереї.</p>
+      <button class="btn" type="button" data-share>Поділитися <span class="arr">→</span></button>
+      <a class="btn ghost" data-save href="#">Зберегти картинку</a>
+      <button class="link art-dialog-close" type="button" data-close>Закрити</button>
+    </div>
+  </dialog>
+  <script type="application/json" id="art-data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+    return page({ head, page: "art", body });
+  }
+
   // ---------- рейтинг швидкості сайтів України (дані: data/rating/latest.json) ----------
   const RATING_PATH = "/reitynh-saitiv/";
   let RATING_ON = false; // чи є дані рейтингу в поточній збірці (для посилань з інших сторінок)
@@ -1235,6 +1388,8 @@ ${st.ok.map(s => `          <tr data-cat="${esc(s.cat)}" data-rank="${s.rank}" d
       ["/services/", SERVICES_UPDATED, "monthly", "0.9"],
       ["/instrumenty/", TOOLS_UPDATED, "monthly", "0.8"],
       ...TOOLS.map(t => [toolUrl(t), TOOLS_UPDATED, "monthly", "0.8", toolImg(t)]),
+      ...(ART.length ? [[ART_PATH, ART_UPDATED, "monthly", "0.7", artFiles(ART[0]).og]] : []),
+      ...ART.map(a => [artUrl(a), a.date, "yearly", "0.6", artFiles(a).cover]),
       ...(rating ? [[RATING_PATH, (rating.generated || "").slice(0, 10), "monthly", "0.9", RATING_IMG]] : []),
       ...(enToday ? [[EN_PATH, enToday, "daily", "0.8", EN_IMG]] : []),
       ...SERVICES.map(x => [serviceUrl(x), SERVICES_UPDATED, "monthly", "0.9", serviceImg(x)]),
@@ -1298,7 +1453,12 @@ ${NICHES.map(n => line(n.h1, nicheUrl(n), n.description)).join("\n")}
 
 ${TOOLS.map(t => line(t.name, toolUrl(t), t.description)).join("\n")}
 ${enToday ? `\n## Навчання\n\n${line("Англійська щодня", EN_PATH, "Щодня опівночі — 5 корисних англійських слів і 5 розмовних висловів з перекладом, транскрипцією і прикладами (рівні A2–B2).")}\n` : ""}${rating ? `\n## Дослідження\n\n${line("Рейтинг швидкості сайтів України", RATING_PATH, `Щомісячний рейтинг швидкості мобільних версій ${ratingStats(rating).ok.length} відомих українських сайтів (банки, магазини, доставка, медіа, держсервіси) за оцінками Google Lighthouse.`)}\n` : ""}
-## Портфоліо
+${ART.length ? `## Rodionactive Art
+
+${line("Колекція арт-банок", ART_PATH, "Цифрові арт-обʼєкти: банки напоїв у стилі GTA з пародіями на відомі бренди, 3D-перегляд і картинки для сторіз.")}
+${ART.map(a => line(`${a.name} ${artNo(a)}`, artUrl(a), `${a.kind}. ${a.tagline}`)).join("\n")}
+
+` : ""}## Портфоліо
 
 ${projects.map(p => line(p.title, projectUrl(p), [p.url, clip(p.summary || p.excerpt || p.description || stripMd(String(p.body || "").replace(/^#+.*$/gm, "")), 160)].filter(Boolean).join(" — "))).join("\n")}
 
@@ -1330,6 +1490,10 @@ ${own.map(p => line(p.title, postUrl(p), clip(p.excerpt || p.description || "", 
     files["portfolio/index.html"] = renderPortfolio(J);
     files["services/index.html"] = renderServices(P);
     files["instrumenty/index.html"] = renderTools();
+    if (ART.length) {
+      files["art/index.html"] = renderArtGallery();
+      ART.forEach(a => { files[`${artUrl(a).slice(1)}index.html`] = renderArtItem(a); });
+    }
     if (R) files["reitynh-saitiv/index.html"] = renderRating(R);
     // Англійська щодня: головна сторінка — останній день не пізніше сьогоднішнього за Києвом;
     // архівні сторінки — для всіх минулих днів, дані яких передано (у адмінці — лише головна)
