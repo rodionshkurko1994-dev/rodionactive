@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-01",
+ "source": "claude",
+ "words": [
+  {
+   "word": "ticket",
+   "ipa": "/ˈtɪkɪt/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "квиток",
+   "example": "I bought a train ticket online.",
+   "example_uk": "Я купив квиток на потяг онлайн."
+  },
+  {
+   "word": "umbrella",
+   "ipa": "/ʌmˈbrelə/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "парасолька",
+   "example": "Take an umbrella, it's going to rain.",
+   "example_uk": "Візьми парасольку, буде дощ."
+  },
+  {
+   "word": "update",
+   "ipa": "/ˌʌpˈdeɪt/",
+   "pos": "verb",
+   "level": "B1",
+   "uk": "оновлювати",
+   "example": "Don't forget to update the app on your phone.",
+   "example_uk": "Не забудь оновити застосунок на телефоні."
+  },
+  {
+   "word": "confident",
+   "ipa": "/ˈkɒnfɪdənt/",
+   "pos": "adjective",
+   "level": "B1",
+   "uk": "впевнений",
+   "example": "She feels more confident speaking English now.",
+   "example_uk": "Тепер вона почувається впевненіше, коли говорить англійською."
+  },
+  {
+   "word": "persuade",
+   "ipa": "/pəˈsweɪd/",
+   "pos": "verb",
+   "level": "B2",
+   "uk": "переконувати, умовляти",
+   "example": "I persuaded my dad to try online banking.",
+   "example_uk": "Я переконав тата спробувати онлайн-банкінг."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "What do you recommend?",
+   "level": "A2",
+   "uk": "Що ви порадите?",
+   "usage": "Кажуть у ресторані чи магазині, коли просять поради.",
+   "example": "Everything looks tasty, what do you recommend?",
+   "example_uk": "Усе виглядає смачно, що ви порадите?"
+  },
+  {
+   "phrase": "Have a nice day!",
+   "level": "A2",
+   "uk": "Гарного дня!",
+   "usage": "Кажуть на прощання продавцям, колегам чи знайомим.",
+   "example": "Thanks for your help, have a nice day!",
+   "example_uk": "Дякую за допомогу, гарного дня!"
+  },
+  {
+   "phrase": "I'll take it.",
+   "level": "B1",
+   "uk": "Я це візьму.",
+   "usage": "Кажуть у магазині, коли вирішили купити річ.",
+   "example": "It fits perfectly, I'll take it.",
+   "example_uk": "Сидить ідеально, я це візьму."
+  },
+  {
+   "phrase": "Sorry to bother you.",
+   "level": "B1",
+   "uk": "Вибачте, що турбую.",
+   "usage": "Кажуть ввічливо, коли звертаються з проханням чи питанням.",
+   "example": "Sorry to bother you, but where's the nearest pharmacy?",
+   "example_uk": "Вибачте, що турбую, а де найближча аптека?"
+  },
+  {
+   "phrase": "It's on the tip of my tongue.",
+   "level": "B2",
+   "uk": "Крутиться на язиці.",
+   "usage": "Кажуть, коли не можуть згадати знайоме слово чи назву.",
+   "example": "What's that actor's name? It's on the tip of my tongue.",
+   "example_uk": "Як звати того актора? Крутиться на язиці."
+  }
+ ]
+}

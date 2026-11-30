@@ -1,0 +1,93 @@
+{
+ "date": "2026-11-30",
+ "source": "claude",
+ "words": [
+  {
+   "word": "fridge",
+   "ipa": "/frɪdʒ/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "холодильник",
+   "example": "There's some soup in the fridge.",
+   "example_uk": "У холодильнику є трохи супу."
+  },
+  {
+   "word": "password",
+   "ipa": "/ˈpɑːswɜːd/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "пароль",
+   "example": "I forgot my password again.",
+   "example_uk": "Я знову забув свій пароль."
+  },
+  {
+   "word": "afford",
+   "ipa": "/əˈfɔːd/",
+   "pos": "verb",
+   "level": "B1",
+   "uk": "дозволити собі (фінансово)",
+   "example": "We can't afford a new car this year.",
+   "example_uk": "Цього року ми не можемо дозволити собі нову машину."
+  },
+  {
+   "word": "exhausted",
+   "ipa": "/ɪɡˈzɔːstɪd/",
+   "pos": "adjective",
+   "level": "B1",
+   "uk": "виснажений, дуже втомлений",
+   "example": "I was exhausted after the night shift.",
+   "example_uk": "Після нічної зміни я був виснажений."
+  },
+  {
+   "word": "postpone",
+   "ipa": "/pəʊstˈpəʊn/",
+   "pos": "verb",
+   "level": "B2",
+   "uk": "відкладати, переносити",
+   "example": "They decided to postpone the meeting until Friday.",
+   "example_uk": "Вони вирішили перенести зустріч на п'ятницю."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "Is this seat taken?",
+   "level": "A2",
+   "uk": "Це місце зайняте?",
+   "usage": "Кажуть у транспорті, кафе чи залі, перш ніж сісти.",
+   "example": "Excuse me, is this seat taken?",
+   "example_uk": "Перепрошую, це місце зайняте?"
+  },
+  {
+   "phrase": "See you later!",
+   "level": "A2",
+   "uk": "Побачимося!",
+   "usage": "Кажуть на прощання, коли скоро знову зустрінуться.",
+   "example": "I'm off to the gym, see you later!",
+   "example_uk": "Я в спортзал, побачимося!"
+  },
+  {
+   "phrase": "I'm not feeling well.",
+   "level": "B1",
+   "uk": "Я погано почуваюся.",
+   "usage": "Кажуть, коли нездужають і хочуть про це повідомити.",
+   "example": "I'm not feeling well, so I'll work from home today.",
+   "example_uk": "Я погано почуваюся, тож сьогодні працюю з дому."
+  },
+  {
+   "phrase": "Keep me posted.",
+   "level": "B1",
+   "uk": "Тримай мене в курсі.",
+   "usage": "Кажуть, коли просять повідомляти новини про справу.",
+   "example": "Let me know how the repairs go, keep me posted.",
+   "example_uk": "Розкажи, як просувається ремонт, тримай мене в курсі."
+  },
+  {
+   "phrase": "Once in a blue moon",
+   "level": "B2",
+   "uk": "дуже рідко, раз на сто років",
+   "usage": "Кажуть про те, що трапляється вкрай рідко.",
+   "example": "I eat fast food once in a blue moon.",
+   "example_uk": "Я їм фастфуд дуже рідко."
+  }
+ ]
+}

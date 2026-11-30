@@ -2,6 +2,10 @@
  "_readme": "Англійська щодня: data/english/days/<дата>.json генерує tools/english-generate.mjs (GitHub Action english.yml).",
  "dates": [
   "2026-11-26",
-  "2026-11-27"
+  "2026-11-27",
+  "2026-11-28",
+  "2026-11-29",
+  "2026-11-30",
+  "2026-12-01"
  ]
 }

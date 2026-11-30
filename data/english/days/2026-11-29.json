@@ -1,0 +1,93 @@
+{
+ "date": "2026-11-29",
+ "source": "claude",
+ "words": [
+  {
+   "word": "neighbour",
+   "ipa": "/ˈneɪbə/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "сусід, сусідка",
+   "example": "My neighbour waters my plants when I travel.",
+   "example_uk": "Сусідка поливає мої квіти, коли я їжджу."
+  },
+  {
+   "word": "cough",
+   "ipa": "/kɒf/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "кашель",
+   "example": "I've had a bad cough since Monday.",
+   "example_uk": "У мене сильний кашель із понеділка."
+  },
+  {
+   "word": "commute",
+   "ipa": "/kəˈmjuːt/",
+   "pos": "noun",
+   "level": "B1",
+   "uk": "дорога на роботу й назад",
+   "example": "My daily commute takes about forty minutes.",
+   "example_uk": "Щоденна дорога на роботу забирає близько сорока хвилин."
+  },
+  {
+   "word": "delay",
+   "ipa": "/dɪˈleɪ/",
+   "pos": "noun",
+   "level": "B1",
+   "uk": "затримка",
+   "example": "There's a two-hour delay on our train to Odesa.",
+   "example_uk": "Наш потяг до Одеси затримується на дві години."
+  },
+  {
+   "word": "cautious",
+   "ipa": "/ˈkɔːʃəs/",
+   "pos": "adjective",
+   "level": "B2",
+   "uk": "обережний",
+   "example": "Be cautious when you open links from strangers.",
+   "example_uk": "Будь обережний, коли відкриваєш посилання від незнайомців."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "Can I pay by card?",
+   "level": "A2",
+   "uk": "Можна оплатити карткою?",
+   "usage": "Кажуть на касі, коли хочуть розрахуватися карткою.",
+   "example": "Can I pay by card, or is it cash only?",
+   "example_uk": "Можна оплатити карткою, чи тільки готівкою?"
+  },
+  {
+   "phrase": "Help yourself.",
+   "level": "A2",
+   "uk": "Пригощайся. / Бери, не соромся.",
+   "usage": "Кажуть гостям, пропонуючи взяти їжу чи напої самостійно.",
+   "example": "There's coffee in the kitchen, help yourself.",
+   "example_uk": "На кухні є кава, пригощайся."
+  },
+  {
+   "phrase": "I'll get back to you.",
+   "level": "B1",
+   "uk": "Я тобі відповім пізніше.",
+   "usage": "Кажуть, коли потрібен час, щоб дізнатися чи вирішити.",
+   "example": "Let me check my schedule and I'll get back to you.",
+   "example_uk": "Я перевірю свій розклад і відповім тобі пізніше."
+  },
+  {
+   "phrase": "Fingers crossed!",
+   "level": "B1",
+   "uk": "Тримаю кулаки!",
+   "usage": "Кажуть, коли сподіваються на успіх.",
+   "example": "My interview is tomorrow, fingers crossed!",
+   "example_uk": "Співбесіда завтра, тримаю кулаки!"
+  },
+  {
+   "phrase": "Easier said than done.",
+   "level": "B2",
+   "uk": "Легко сказати, та важко зробити.",
+   "usage": "Кажуть, коли порада звучить просто, а виконати її складно.",
+   "example": "Just stop checking your phone? Easier said than done.",
+   "example_uk": "Просто перестати перевіряти телефон? Легко сказати, та важко зробити."
+  }
+ ]
+}

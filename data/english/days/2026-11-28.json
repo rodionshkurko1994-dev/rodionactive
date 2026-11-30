@@ -1,0 +1,93 @@
+{
+ "date": "2026-11-28",
+ "source": "claude",
+ "words": [
+  {
+   "word": "luggage",
+   "ipa": "/ˈlʌɡɪdʒ/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "багаж",
+   "example": "My luggage didn't arrive in Lviv with me.",
+   "example_uk": "Мій багаж не прилетів зі мною до Львова."
+  },
+  {
+   "word": "refund",
+   "ipa": "/ˈriːfʌnd/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "повернення коштів",
+   "example": "I'd like a refund for these shoes.",
+   "example_uk": "Я хотів би повернути гроші за ці черевики."
+  },
+  {
+   "word": "charger",
+   "ipa": "/ˈtʃɑːdʒə/",
+   "pos": "noun",
+   "level": "B1",
+   "uk": "зарядка, зарядний пристрій",
+   "example": "Can I borrow your phone charger for an hour?",
+   "example_uk": "Можна позичити твою зарядку для телефона на годину?"
+  },
+  {
+   "word": "recover",
+   "ipa": "/rɪˈkʌvə/",
+   "pos": "verb",
+   "level": "B1",
+   "uk": "одужувати, відновлюватися",
+   "example": "It took me a week to recover from the flu.",
+   "example_uk": "Мені знадобився тиждень, щоб одужати після грипу."
+  },
+  {
+   "word": "thorough",
+   "ipa": "/ˈθʌrə/",
+   "pos": "adjective",
+   "level": "B2",
+   "uk": "ретельний, докладний",
+   "example": "The doctor did a thorough check-up.",
+   "example_uk": "Лікар провів ретельний огляд."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "How much is it?",
+   "level": "A2",
+   "uk": "Скільки це коштує?",
+   "usage": "Кажуть у магазині чи на ринку, коли питають ціну.",
+   "example": "How much is it for a kilo of apples?",
+   "example_uk": "Скільки коштує кілограм яблук?"
+  },
+  {
+   "phrase": "Take care!",
+   "level": "A2",
+   "uk": "Бережи себе!",
+   "usage": "Кажуть на прощання друзям і знайомим.",
+   "example": "See you next week, take care!",
+   "example_uk": "Побачимося наступного тижня, бережи себе!"
+  },
+  {
+   "phrase": "I'm running late.",
+   "level": "B1",
+   "uk": "Я запізнююся.",
+   "usage": "Кажуть, коли попереджають, що прийдуть пізніше.",
+   "example": "Sorry, I'm running late, the bus is stuck in traffic.",
+   "example_uk": "Вибач, я запізнююся, автобус застряг у заторі."
+  },
+  {
+   "phrase": "It's worth a try.",
+   "level": "B1",
+   "uk": "Варто спробувати.",
+   "usage": "Кажуть, коли радять спробувати щось, навіть без гарантії успіху.",
+   "example": "The new café might be busy, but it's worth a try.",
+   "example_uk": "У новій кав'ярні може бути людно, але варто спробувати."
+  },
+  {
+   "phrase": "Let's call it a day.",
+   "level": "B2",
+   "uk": "На сьогодні досить.",
+   "usage": "Кажуть, коли пропонують закінчити роботу на сьогодні.",
+   "example": "We've done a lot, let's call it a day.",
+   "example_uk": "Ми багато зробили, на сьогодні досить."
+  }
+ ]
+}
