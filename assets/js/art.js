@@ -37,7 +37,39 @@
         "Не рекомендовано пити перед роботою о 9:00",
       ],
     },
+    {
+      num: 2,
+      slug: "testla",
+      name: "Testla",
+      date: "2026-11-30",
+      rarity: "Rare",
+      kind: "Електролітик «Автопілот»",
+      parodyOf: "Tesla",
+      accent: "#ff4e6a",
+      dark: "#1a0c2e",
+      tagline: "Електролітик з автопілотом — пʼєш сам, руки можна не тримати.",
+      taste: [
+        "Перший ковток тихий — ніякого гулу двигуна. Потім розгін до 100 за 2,1 секунди.",
+        "Післясмак оновлюється «по повітрю» щоночі, тож завтра він може бути зовсім іншим.",
+      ],
+      ingredients: [
+        "Електроліти (дуже багато електролітів)",
+        "Full Self-Drinking (Beta)",
+        "Смак з оновленнями «по повітрю»",
+        "Аромат «новий салон»",
+      ],
+      effects: [
+        "Заряджає до 80% за 15 хвилин",
+        "Іноді різко гальмує перед тінню",
+        "Відкривається лише через застосунок",
+        "Ціна банки змінюється без попередження",
+      ],
+    },
   ];
+
+  // колір плашки рідкості
+  const RARITY = { Common: "#cfd3dc", Rare: "#3db7ff", Epic: "#b36bff", Legendary: "#ffcc33" };
+  const rarityColor = r => RARITY[r] || RARITY.Legendary;
 
   const UPDATED = ART.map(a => a.date).sort().pop();
   const pad = n => String(n).padStart(3, "0");
@@ -47,5 +79,5 @@
     og: `/assets/art/${a.slug}/og.jpg`,
   });
 
-  return { ART, UPDATED, pad, files };
+  return { ART, UPDATED, pad, files, rarityColor };
 });

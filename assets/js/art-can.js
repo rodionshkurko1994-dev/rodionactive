@@ -157,7 +157,7 @@ export async function makeStory(a, labelUrl) {
   const bw = g.measureText(badge).width + 56;
   g.save(); g.translate(W / 2, 360); g.rotate(-0.04);
   g.fillStyle = '#000'; g.fillRect(-bw / 2 + 8, -28 + 8, bw, 60);
-  g.fillStyle = '#ffcc33'; g.fillRect(-bw / 2, -28, bw, 60);
+  g.fillStyle = a.rarityColor || '#ffcc33'; g.fillRect(-bw / 2, -28, bw, 60);
   g.lineWidth = 5; g.strokeStyle = '#000'; g.strokeRect(-bw / 2, -28, bw, 60);
   g.fillStyle = '#000'; g.fillText(badge, 0, 13);
   g.restore();
@@ -174,7 +174,7 @@ export async function makeStory(a, labelUrl) {
   let fs = 118; g.font = `700 ${fs}px Unbounded, "Arial Black", sans-serif`;
   while (g.measureText(name).width > 940 && fs > 60) { fs -= 4; g.font = `700 ${fs}px Unbounded, "Arial Black", sans-serif`; }
   g.lineJoin = 'round';
-  for (let d = 14; d > 0; d -= 2) { g.fillStyle = d > 7 ? '#2a0306' : '#7a0a12'; g.fillText(name, W / 2 + d * 0.6, 1530 + d); }
+  for (let d = 14; d > 0; d -= 2) { g.fillStyle = d > 7 ? '#000' : accent; g.fillText(name, W / 2 + d * 0.6, 1530 + d); }
   g.lineWidth = 14; g.strokeStyle = '#000'; g.strokeText(name, W / 2, 1530);
   g.fillStyle = '#fff'; g.fillText(name, W / 2, 1530);
   g.font = '500 36px Onest, system-ui, sans-serif'; g.fillStyle = '#f2f2f2';

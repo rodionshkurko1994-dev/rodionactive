@@ -1266,7 +1266,7 @@ a.art-tile:hover .art-tile-stage img { transform: rotate(-4deg) scale(1.04); }
 .art-tile-body h2 { font-size: var(--step-2); }
 .art-tile-body p { color: var(--muted); }
 .art-tile-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-family: var(--f-mono); font-size: var(--step--1); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
-.art-rarity { background: #ffcc33; color: #000; font-weight: 500; padding: 3px 10px; border: 2px solid #000; box-shadow: 3px 3px 0 #000; transform: rotate(-3deg); letter-spacing: .1em; }
+.art-rarity { background: var(--rarity, #ffcc33); color: #000; font-weight: 500; padding: 3px 10px; border: 2px solid #000; box-shadow: 3px 3px 0 #000; transform: rotate(-3deg); letter-spacing: .1em; }
 .art-tile-soon { border-style: dashed; }
 .art-tile-soon .art-tile-stage { background: var(--mist); }
 .art-tile-soon .art-tile-stage::before { display: none; }

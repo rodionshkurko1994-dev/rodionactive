@@ -8,7 +8,7 @@
 })(typeof self !== "undefined" ? self : this, function (SiteServices, SiteTools, SiteArt) {
   "use strict";
 
-  const ASSET_V = "202611282240";
+  const ASSET_V = "202611301215";
   const SITE = {
     indexnow: "12cba8b8fd8282671bc005a053c7c109",
     name: "Rodionactive",
@@ -921,14 +921,14 @@ ${html}
 
 
   // ---------- Rodionactive Art: колекція арт-банок ----------
-  const { ART = [], UPDATED: ART_UPDATED = "", pad: artPad = n => String(n).padStart(3, "0"), files: artFiles = () => ({}) } = SiteArt || {};
+  const { ART = [], UPDATED: ART_UPDATED = "", pad: artPad = n => String(n).padStart(3, "0"), files: artFiles = () => ({}), rarityColor = () => "#ffcc33" } = SiteArt || {};
   const ART_PATH = "/art/";
   const artUrl = a => `${ART_PATH}${a.slug}/`;
   const artNo = a => `#${artPad(a.num)}`;
   const artHead = () => `<link rel="modulepreload" href="/assets/js/vendor/three/three.module.min.js">
 <script type="importmap">{"imports":{"three":"/assets/js/vendor/three/three.module.min.js"}}</script>
 `;
-  const artStyle = a => `--accent:${a.accent || "#ff2a36"};--dark:${a.dark || "#14070a"}`;
+  const artStyle = a => `--accent:${a.accent || "#ff2a36"};--dark:${a.dark || "#14070a"};--rarity:${rarityColor(a.rarity)}`;
 
   function artTile(a, i) {
     const f = artFiles(a);
@@ -1013,7 +1013,7 @@ ${html}
         crumbs([["Головна", "/"], ["Rodionactive Art", ART_PATH], [a.name, path]]),
       ],
     }];
-    const data = { num: a.num, slug: a.slug, name: a.name, kind: a.kind, rarity: a.rarity, accent: a.accent, dark: a.dark, label: f.label };
+    const data = { num: a.num, slug: a.slug, name: a.name, kind: a.kind, rarity: a.rarity, rarityColor: rarityColor(a.rarity), accent: a.accent, dark: a.dark, label: f.label };
     const extra = artHead() + `<link rel="preload" href="${f.label}" as="image">
 <script type="module" src="/assets/js/art-page.js?v=${ASSET_V}"></script>
 `;

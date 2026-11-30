@@ -9,7 +9,7 @@ import { createRequire } from "node:module";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
-const { ART, pad, files } = require(join(root, "assets/js/art.js"));
+const { ART, pad, files, rarityColor } = require(join(root, "assets/js/art.js"));
 const { chromium } = require("playwright");
 const only = process.argv[2];
 
@@ -48,7 +48,7 @@ body{width:1200px;height:630px;overflow:hidden;position:relative;font-family:O,s
 body:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.45) 1.8px,transparent 2.2px) 0 0/14px 14px;opacity:.6}
 .brand{position:absolute;left:70px;top:62px;font:600 26px U;letter-spacing:.18em}
 .no{position:absolute;left:70px;top:150px;display:flex;gap:14px;align-items:center;font:500 24px O;letter-spacing:.1em}
-.r{background:#ffcc33;color:#000;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:4px 14px;transform:rotate(-3deg);font:600 22px U;letter-spacing:.06em}
+.r{background:${rarityColor(a.rarity)};color:#000;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:4px 14px;transform:rotate(-3deg);font:600 22px U;letter-spacing:.06em}
 h1{position:absolute;left:66px;top:212px;font:600 112px/1 U;letter-spacing:-.02em;text-shadow:6px 6px 0 #000,10px 10px 0 ${a.accent}}
 .k{position:absolute;left:70px;top:352px;width:560px;font:500 30px/1.3 O}
 .url{position:absolute;left:70px;bottom:58px;font:500 22px O;padding:12px 22px;border-radius:999px;background:rgba(255,255,255,.12)}
