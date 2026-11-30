@@ -8,7 +8,7 @@
 })(typeof self !== "undefined" ? self : this, function (SiteServices, SiteTools, SiteArt) {
   "use strict";
 
-  const ASSET_V = "202611301215";
+  const ASSET_V = "202611301225";
   const SITE = {
     indexnow: "12cba8b8fd8282671bc005a053c7c109",
     name: "Rodionactive",
@@ -942,6 +942,36 @@ ${html}
     </a>`;
   }
 
+
+  // банери замовлення: банка для бренду і подарункова банка
+  function artOffers() {
+    const covers = ART.slice(0, 2).map((a, i) => `<img src="${artFiles(a).cover}" alt="" width="900" height="1240" loading="lazy" style="--r:${i ? 9 : -9}deg;--x:${i ? 34 : -34}px">`).join("");
+    return `<section class="art-offers" aria-label="Замовити свою банку">
+    <article class="art-offer art-offer-brand reveal">
+      <div class="art-offer-text">
+        <p class="eyebrow">Для бізнесу</p>
+        <h2>Банка для вашого бренду</h2>
+        <p>Кавʼярня, барбершоп, IT-компанія чи блогер — намалюю вашу банку в стилі колекції: з вашим брендом, жартами про вас і смаком, який пасує саме вам. Такий контент клієнти самі хочуть розшарити.</p>
+        <ul><li>Етикетка в стилі GTA</li><li>Сторінка з 3D-банкою</li><li>Картинки для сторіз і соцмереж</li></ul>
+        <a class="btn" href="${SITE.telegram}" target="_blank" rel="noopener">Обговорити в Telegram <span class="arr">→</span></a>
+      </div>
+      <div class="art-offer-pic art-offer-cans" aria-hidden="true">${covers}</div>
+    </article>
+    <article class="art-offer art-offer-gift reveal" style="--i:1">
+      <div class="art-offer-text">
+        <p class="eyebrow">Подарунок</p>
+        <h2>Банка про людину</h2>
+        <p>«Сашко Energy — 0% лінощів, 100% дедлайнів». Персональна банка з іменем, жартами й смаком про того, кого вітаєте: на день народження, для колеги чи всієї команди.</p>
+        <ul><li>Імʼя та жарти про людину</li><li>Сторінка з 3D-банкою</li><li>Картинка для сторіз</li></ul>
+        <a class="btn" href="${SITE.telegram}" target="_blank" rel="noopener">Замовити подарунок <span class="arr">→</span></a>
+      </div>
+      <div class="art-offer-pic" aria-hidden="true">
+        <div class="gift-can"><span class="gift-bow"><i></i><i></i></span><span class="gift-label"><small>Rodionactive Art</small><b>САШКО</b><em>ENERGY</em><span>0% лінощів</span></span></div>
+      </div>
+    </article>
+  </section>`;
+  }
+
   function renderArtGallery() {
     const path = ART_PATH;
     const description = "Rodionactive Art — колекція цифрових арт-обʼєктів: банки напоїв у стилі GTA з пародіями на відомі бренди. Кожну банку можна покрутити в 3D і поділитися в Instagram-сторіз.";
@@ -981,6 +1011,7 @@ ${html}
       </span>
     </div>
   </div>
+  ${artOffers()}
   <p class="art-disclaimer">Усі банки — вигадані арт-обʼєкти й пародії. Вони не є продукцією, рекламою чи офіційним дизайном брендів, які пародіюють, і не продаються.</p>`;
     return page({ head, page: "art", body });
   }

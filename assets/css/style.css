@@ -1330,3 +1330,41 @@ a.art-tile:hover .art-tile-stage img { transform: rotate(-4deg) scale(1.04); }
   .art-dialog img { max-height: 58dvh; }
 }
 @media (prefers-reduced-motion: reduce) { .art-tile, .art-tile-stage img { transition: none; } }
+
+/* банери «Банка для бренду» і «Банка про людину» */
+.art-offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 28px); padding-bottom: clamp(28px, 4vw, 48px); }
+.art-offer { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 12px; align-items: center; padding: clamp(24px, 3vw, 36px); border-radius: calc(var(--radius) * 1.4); overflow: hidden; }
+.art-offer-text { position: relative; z-index: 1; display: grid; gap: 14px; justify-items: start; }
+.art-offer h2 { font-size: var(--step-3); line-height: 1.05; }
+.art-offer ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.art-offer li { padding-left: 20px; position: relative; }
+.art-offer li::before { content: ""; position: absolute; left: 0; top: .55em; width: 9px; height: 9px; border-radius: 2px; transform: rotate(45deg); background: currentColor; }
+.art-offer-brand { background: radial-gradient(70% 90% at 85% 60%, #5a2a6e 0%, var(--navy) 60%); color: #fff; }
+.art-offer-brand .eyebrow, .art-offer-brand p { color: rgba(255,255,255,.82); }
+.art-offer-brand li::before { background: var(--orange); }
+.art-offer-brand .btn { --bg: var(--orange); border-color: var(--orange); }
+.art-offer-gift { background: radial-gradient(70% 90% at 85% 55%, #ffb36b 0%, var(--orange) 65%); color: #120d0b; }
+.art-offer-gift .eyebrow, .art-offer-gift p { color: rgba(18,13,11,.78); }
+.art-offer-gift .eyebrow::before { background: #120d0b; }
+.art-offer-gift .btn { --bg: #120d0b; border-color: #120d0b; }
+.art-offer-pic { position: relative; display: grid; place-items: center; min-height: 260px; }
+.art-offer-cans img { position: absolute; height: 250px; width: auto; filter: drop-shadow(0 16px 18px rgba(0,0,0,.5)); transform: translateX(var(--x)) rotate(var(--r)); transition: transform .5s var(--ease); }
+.art-offer-brand:hover .art-offer-cans img { transform: translateX(calc(var(--x) * 1.3)) rotate(calc(var(--r) * 1.4)); }
+.gift-can { position: relative; width: 120px; height: 210px; border-radius: 22px / 14px; transform: rotate(6deg); background: linear-gradient(90deg, #8d9199, #f2f3f5 30%, #c3c6cc 60%, #7d8189); box-shadow: 0 20px 30px -10px rgba(0,0,0,.45); }
+.gift-label { position: absolute; z-index: 2; left: 0; right: 0; top: 26px; bottom: 18px; display: grid; place-content: center; justify-items: center; gap: 2px; text-align: center; border-block: 3px solid #000; background: radial-gradient(circle at 50% 40%, #ff4e6a, #6a1440 70%), #6a1440; color: #fff; }
+.gift-label small { font: 500 7px var(--f-mono); letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+.gift-label b { font: 700 25px/1 var(--f-display); letter-spacing: -.02em; text-shadow: 3px 3px 0 #000; transform: skewX(-8deg); }
+.gift-label em { font: 700 13px/1 var(--f-display); font-style: normal; letter-spacing: .2em; color: #ffcc33; text-shadow: 2px 2px 0 #000; }
+.gift-label span { margin-top: 8px; font: 600 9px var(--f-body, sans-serif); background: #000; padding: 3px 6px; }
+.gift-bow { position: absolute; top: -26px; left: 50%; width: 0; height: 0; z-index: 2; }
+.gift-bow i { position: absolute; top: 0; width: 36px; height: 28px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: #e2263b; border: 3px solid #000; }
+.gift-bow i:first-child { right: 2px; transform: rotate(-24deg); }
+.gift-bow i:last-child { left: 2px; transform: rotate(24deg); }
+.gift-bow::after { content: ""; position: absolute; left: -8px; top: 12px; width: 16px; height: 16px; border-radius: 4px; background: #e2263b; border: 3px solid #000; }
+.gift-can::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 14px; transform: translateX(-50%); background: #e2263b; border-inline: 2px solid #000; z-index: 1; }
+@media (max-width: 1080px) { .art-offers { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .art-offer { grid-template-columns: 1fr; }
+  .art-offer-pic { order: -1; min-height: 220px; }
+  .art-offer-cans img { height: 210px; }
+}
