@@ -49,15 +49,16 @@ body:before{content:"";position:absolute;inset:0;background:radial-gradient(circ
 .brand{position:absolute;left:70px;top:62px;font:600 26px U;letter-spacing:.18em}
 .no{position:absolute;left:70px;top:150px;display:flex;gap:14px;align-items:center;font:500 24px O;letter-spacing:.1em}
 .r{background:${rarityColor(a.rarity)};color:#000;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:4px 14px;transform:rotate(-3deg);font:600 22px U;letter-spacing:.06em}
-h1{position:absolute;left:66px;top:212px;font:600 112px/1 U;letter-spacing:-.02em;text-shadow:6px 6px 0 #000,10px 10px 0 ${a.accent}}
-.k{position:absolute;left:70px;top:352px;width:560px;font:500 30px/1.3 O}
+.t{position:absolute;left:66px;top:212px;width:620px;display:grid;gap:18px}
+h1{font:600 ${a.name.length > 12 ? 72 : a.name.length > 8 ? 92 : 112}px/1.02 U;letter-spacing:-.02em;text-shadow:6px 6px 0 #000,10px 10px 0 ${a.accent}}
+.k{padding-left:4px;font:500 30px/1.3 O}
 .url{position:absolute;left:70px;bottom:58px;font:500 22px O;padding:12px 22px;border-radius:999px;background:rgba(255,255,255,.12)}
 img{position:absolute;right:120px;top:22px;height:600px}
 .sh{position:absolute;right:150px;bottom:6px;width:380px;height:40px;background:radial-gradient(closest-side,rgba(0,0,0,.8),transparent)}
 </style></head><body>
 <div class="brand">RODIONACTIVE ART</div>
 <div class="no">#${pad(a.num)} <span class="r">${esc(a.rarity.toUpperCase())}</span></div>
-<h1>${esc(a.name)}</h1><div class="k">${esc(a.kind)}</div>
+<div class="t"><h1>${esc(a.name)}</h1><div class="k">${esc(a.kind)}</div></div>
 <div class="url">rodionactive.com/art/${esc(a.slug)}</div>
 <div class="sh"></div><img src="${cover}"></body></html>`;
 
