@@ -284,12 +284,11 @@ document.addEventListener("click", e => {
   // --- підвал: сонце сідає між двома пальмами ---
   const foot = document.querySelector(".site-footer");
   if (foot && !document.querySelector(".gta-skyline")) {
-    const palm = '<svg viewBox="0 0 84 84" aria-hidden="true"><path d="M30 84C30 62 36 46 44 30"/><path d="M44 30C32 16 18 14 6 24"/><path d="M44 30C38 14 26 6 14 8"/><path d="M44 30C58 14 72 14 82 26"/><path d="M44 30C52 12 64 6 76 8"/><path d="M44 30C44 20 46 12 50 4"/></svg>';
     const sun = '<svg viewBox="0 0 160 80" aria-hidden="true"><defs><linearGradient id="gtaSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6e27"/><stop offset="1" stop-color="#ff4f8b"/></linearGradient><mask id="gtaSunMask"><rect width="160" height="80" fill="#fff"/><g fill="#000"><rect y="44" width="160" height="2"/><rect y="54" width="160" height="3"/><rect y="64" width="160" height="4"/><rect y="74" width="160" height="6"/></g></mask></defs><circle cx="80" cy="80" r="64" fill="url(#gtaSun)" mask="url(#gtaSunMask)"/></svg>';
     const sky = document.createElement("div");
     sky.className = "gta-skyline";
     sky.setAttribute("aria-hidden", "true");
-    sky.innerHTML = `<div class="wrap in-wrap"><span class="palm">${palm}</span><span class="sun">${sun}</span><span class="palm r">${palm}</span></div>`;
+    sky.innerHTML = `<div class="wrap in-wrap"><span class="sun">${sun}</span></div>`;
     foot.before(sky);
     if ("IntersectionObserver" in window && !reduce) {
       const o = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { sky.classList.add("in"); o.disconnect(); } }), { threshold: 0.35 });
@@ -311,5 +310,134 @@ document.addEventListener("click", e => {
     f.classList.remove("on"); void f.offsetWidth; f.classList.add("on");
     showToast("Чит активовано", "HESOYAM · здоров'я і гроші на місці", 3800);
   });
+
+  const home = page === "home";
+  const isArticle = !!document.querySelector(".prose");
+
+  // --- A. екран завантаження: раз за сесію, лише на головній ---
+  (function () {
+    if (!home || reduce) return;
+    try { if (sessionStorage.getItem("gta_load")) return; sessionStorage.setItem("gta_load", "1"); } catch { return; }
+    const tips = ["Порада: наведи на картку й натисни E", "Порада: набери HESOYAM — і подивись, що буде", "Завантаження: Rodionactive · Київ", "Порада: усі зірки довіри вже на місці"];
+    const el = document.createElement("div");
+    el.className = "gta-load";
+    el.setAttribute("aria-hidden", "true");
+    el.innerHTML = '<div class="inner"><div class="brand">Rodionactive<i>.</i></div><div class="bar"><b></b></div><div class="tip"></div></div>';
+    el.querySelector(".tip").textContent = tips[Math.floor(Math.random() * tips.length)];
+    document.body.appendChild(el);
+    document.documentElement.style.overflow = "hidden";
+    setTimeout(() => {
+      el.classList.add("out");
+      document.documentElement.style.overflow = "";
+      setTimeout(() => el.remove(), 1400);
+    }, 1900);
+  })();
+
+  // --- B. сонце на першому екрані, що ледь рухається за мишею ---
+  (function () {
+    const hero = document.querySelector(".hero");
+    if (!hero) return;
+    const sunEl = document.createElement("div");
+    sunEl.className = "gta-hero-sun";
+    sunEl.setAttribute("aria-hidden", "true");
+    sunEl.innerHTML = "<i></i>";
+    hero.prepend(sunEl);
+    if (reduce || !matchMedia("(hover: hover)").matches) return;
+    addEventListener("pointermove", e => {
+      sunEl.style.setProperty("--mx", (e.clientX / innerWidth - 0.5).toFixed(3));
+      sunEl.style.setProperty("--my", (e.clientY / innerHeight - 0.5).toFixed(3));
+    }, { passive: true });
+  })();
+
+  // --- C. заголовки розділів ---
+  (function () {
+    const hs = document.querySelectorAll(".section-head h2");
+    if (!hs.length) return;
+    if (!("IntersectionObserver" in window)) { hs.forEach(h => h.classList.add("gta-in")); return; }
+    const o = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("gta-in"); o.unobserve(en.target); } }), { rootMargin: "0px 0px -10% 0px" });
+    hs.forEach(h => o.observe(h));
+  })();
+
+  // --- F. мінікарта + назва локації (не на сторінках статей) ---
+  (function () {
+    if (isArticle || reduce) return;
+    const roads = '<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#eef0f7"/><path d="M-10 150C40 120 60 150 110 110S180 60 215 80" fill="none" stroke="#b9c6ea" stroke-width="16"/><g stroke="#fff" stroke-width="7" fill="none"><path d="M0 40H200M0 100H200M0 160H200M40 0V200M100 0V200M160 0V200"/></g><g stroke="#ff6e27" stroke-width="3" fill="none" opacity=".85"><path d="M0 100H200M100 0V200"/></g><g fill="#dfe2ef"><rect x="48" y="48" width="44" height="44" rx="4"/><rect x="108" y="108" width="44" height="44" rx="4"/><rect x="168" y="48" width="26" height="44" rx="4"/><rect x="6" y="108" width="28" height="44" rx="4"/></g></svg>';
+    const map = document.createElement("div");
+    map.className = "gta-map";
+    map.setAttribute("aria-hidden", "true");
+    map.innerHTML = `<div class="roads">${roads}</div><i class="me"></i><b class="n">N</b>`;
+    const dist = document.createElement("div");
+    dist.className = "gta-district";
+    dist.setAttribute("aria-hidden", "true");
+    dist.innerHTML = "<small>Локація</small><b></b>";
+    document.body.append(map, dist);
+    const rd = map.querySelector(".roads");
+    let ticking = false;
+    const upd = () => {
+      ticking = false;
+      const y = scrollY;
+      rd.style.transform = `rotate(${(-y / 9).toFixed(1)}deg) translate(${(-Math.sin(y / 300) * 14).toFixed(1)}px, ${(y / 10 % 100).toFixed(1)}px)`;
+      map.classList.toggle("on", y > 120);
+    };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+    upd();
+
+    const ft = document.querySelector(".site-footer");
+    if (ft && "IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(en => { map.classList.toggle("hide", en.isIntersecting); dist.classList.toggle("hide", en.isIntersecting); })).observe(ft);
+
+    let t, last = "";
+    const label = dist.querySelector("b");
+    const names = [...document.querySelectorAll("main > section, main > .wrap > section")].map(sec => {
+      const h = sec.querySelector("h2, h1");
+      return h ? [sec, h.textContent.trim().replace(/\s+/g, " ").slice(0, 26)] : null;
+    }).filter(Boolean);
+    if (!("IntersectionObserver" in window)) return;
+    const o = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting || scrollY < 200) return;
+      const n = names.find(x => x[0] === en.target);
+      if (!n || n[1] === last) return;
+      last = n[1];
+      label.textContent = n[1];
+      dist.classList.add("on");
+      clearTimeout(t);
+      t = setTimeout(() => dist.classList.remove("on"), 2600);
+    }), { rootMargin: "-45% 0px -45% 0px" });
+    names.forEach(x => o.observe(x[0]));
+  })();
+
+  // --- G. «Завдання виконано», коли дійшов до блоку контактів ---
+  (function () {
+    const c = document.querySelector(".contact");
+    if (!c || reduce || !("IntersectionObserver" in window)) return;
+    const pass = document.createElement("div");
+    pass.className = "gta-pass";
+    pass.setAttribute("aria-hidden", "true");
+    pass.innerHTML = "<b>Завдання виконано</b><small>Ви дійшли до контактів · час для нової місії</small>";
+    document.body.appendChild(pass);
+    const o = new IntersectionObserver(es => es.forEach(en => {
+      if (en.isIntersecting && scrollY > 600) { pass.classList.add("on"); o.disconnect(); setTimeout(() => pass.remove(), 3800); }
+    }), { threshold: 0.6 });
+    o.observe(c);
+  })();
+
+  // --- H. телефон: сповіщення «Telegram» через кілька секунд, раз за сесію ---
+  (function () {
+    if (!home) return;
+    try { if (sessionStorage.getItem("gta_phone")) return; } catch { return; }
+    setTimeout(() => {
+      if (document.querySelector(".gta-load")) return;
+      try { sessionStorage.setItem("gta_phone", "1"); } catch {}
+      const a = document.createElement("a");
+      a.className = "gta-phone";
+      a.href = SITE.telegram; a.target = "_blank"; a.rel = "noopener";
+      a.innerHTML = '<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.2 2.9 10.4c-1.1.4-1.1 1.1-.2 1.4l4.8 1.5 1.8 5.6c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.3 4.8 3.5c.9.5 1.5.2 1.8-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.5Zm-3.6 3.6-8.5 7.7-.3 3.3-1.4-4.4L17.9 6.8Z"/></svg></span><span><small>Telegram · щойно</small><b>Rodionactive</b><span class="t">Є проєкт чи ідея? Напиши — відповім протягом дня.</span></span><button class="x" type="button" aria-label="Закрити">×</button>';
+      a.querySelector(".x").addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); a.classList.remove("on"); setTimeout(() => a.remove(), 800); });
+      a.addEventListener("click", e => { if (!e.target.closest(".x")) showToast("Нова місія", "Обговорити проєкт — у Telegram"); });
+      document.body.appendChild(a);
+      requestAnimationFrame(() => requestAnimationFrame(() => { a.classList.add("on"); setTimeout(() => !reduce && a.classList.add("buzz"), 700); }));
+      setTimeout(() => { a.classList.remove("on"); setTimeout(() => a.remove(), 900); }, 11000);
+    }, 9000);
+  })();
+
   try { console.log("%cпсс… у цього сайту є чит-код. Набери його на клавіатурі: HESOYAM", "color:#ff6e27;font:600 12px monospace"); } catch {}
 })();
