@@ -314,25 +314,6 @@ document.addEventListener("click", e => {
   const home = page === "home";
   const isArticle = !!document.querySelector(".prose");
 
-  // --- A. екран завантаження: раз за сесію, лише на головній ---
-  (function () {
-    if (!home || reduce) return;
-    try { if (sessionStorage.getItem("gta_load")) return; sessionStorage.setItem("gta_load", "1"); } catch { return; }
-    const tips = ["Порада: наведи на картку й натисни E", "Порада: набери HESOYAM — і подивись, що буде", "Завантаження: Rodionactive · Київ", "Порада: усі зірки довіри вже на місці"];
-    const el = document.createElement("div");
-    el.className = "gta-load";
-    el.setAttribute("aria-hidden", "true");
-    el.innerHTML = '<div class="inner"><div class="brand">Rodionactive<i>.</i></div><div class="bar"><b></b></div><div class="tip"></div></div>';
-    el.querySelector(".tip").textContent = tips[Math.floor(Math.random() * tips.length)];
-    document.body.appendChild(el);
-    document.documentElement.style.overflow = "hidden";
-    setTimeout(() => {
-      el.classList.add("out");
-      document.documentElement.style.overflow = "";
-      setTimeout(() => el.remove(), 1400);
-    }, 1900);
-  })();
-
   // --- B. сонце на першому екрані, що ледь рухається за мишею ---
   (function () {
     const hero = document.querySelector(".hero");
@@ -425,12 +406,11 @@ document.addEventListener("click", e => {
     if (!home) return;
     try { if (sessionStorage.getItem("gta_phone")) return; } catch { return; }
     setTimeout(() => {
-      if (document.querySelector(".gta-load")) return;
       try { sessionStorage.setItem("gta_phone", "1"); } catch {}
       const a = document.createElement("a");
       a.className = "gta-phone";
       a.href = SITE.telegram; a.target = "_blank"; a.rel = "noopener";
-      a.innerHTML = '<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.2 2.9 10.4c-1.1.4-1.1 1.1-.2 1.4l4.8 1.5 1.8 5.6c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.3 4.8 3.5c.9.5 1.5.2 1.8-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.5Zm-3.6 3.6-8.5 7.7-.3 3.3-1.4-4.4L17.9 6.8Z"/></svg></span><span><small>Telegram · щойно</small><b>Rodionactive</b><span class="t">Є проєкт чи ідея? Напиши — відповім протягом дня.</span></span><button class="x" type="button" aria-label="Закрити">×</button>';
+      a.innerHTML = '<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.2 2.9 10.4c-1.1.4-1.1 1.1-.2 1.4l4.8 1.5 1.8 5.6c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.3 4.8 3.5c.9.5 1.5.2 1.8-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.5Zm-3.6 3.6-8.5 7.7-.3 3.3-1.4-4.4L17.9 6.8Z"/></svg></span><span><small>Telegram · щойно</small><b>Rodionactive</b><span class="t">Є проєкт чи ідея? Напиши — відповім швидко.</span></span><button class="x" type="button" aria-label="Закрити">×</button>';
       a.querySelector(".x").addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); a.classList.remove("on"); setTimeout(() => a.remove(), 800); });
       a.addEventListener("click", e => { if (!e.target.closest(".x")) showToast("Нова місія", "Обговорити проєкт — у Telegram"); });
       document.body.appendChild(a);

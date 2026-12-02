@@ -1464,30 +1464,10 @@ a.art-tile:hover .art-tile-stage img { transform: rotate(-4deg) scale(1.04); }
 }
 
 /* ======================================================================
-   GTA 6, друга хвиля: екран завантаження, сонце на першому екрані, мінікарта
+   GTA 6, друга хвиля: сонце на першому екрані, мінікарта
    з назвою локації, банер «Завдання виконано», сповіщення-телефон.
    ====================================================================== */
 html, body { overflow-x: clip; }
-
-/* A. Екран завантаження (раз за сесію, лише на головній) */
-.gta-load {
-  position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; overflow: hidden;
-  background: var(--navy); color: #fff;
-  transition: transform .9s cubic-bezier(.7,0,.2,1), opacity .4s .5s;
-}
-.gta-load::before { content: ""; position: absolute; inset: 0; background: radial-gradient(90% 70% at 50% 115%, rgba(255,79,139,.55), rgba(255,110,39,.3) 40%, transparent 70%); }
-.gta-load::after { content: ""; position: absolute; left: 50%; bottom: -22vmin; width: 62vmin; height: 62vmin; margin-left: -31vmin; border-radius: 50%; background: linear-gradient(var(--orange), var(--vice-pink));
-  -webkit-mask: repeating-linear-gradient(to bottom, #000 0 11%, transparent 11% 13%); mask: repeating-linear-gradient(to bottom, #000 0 11%, transparent 11% 13%); animation: gtaLoadSun 1.5s var(--ease) both; }
-@keyframes gtaLoadSun { from { transform: translateY(40%); opacity: 0; } to { transform: none; opacity: .95; } }
-.gta-load .inner { position: relative; z-index: 1; display: grid; gap: 22px; justify-items: center; text-align: center; padding: 24px; }
-.gta-load .brand { font: 700 clamp(2.2rem, 9vw, 5.5rem)/1 var(--f-display); letter-spacing: -.04em; transform: skewX(-6deg); animation: gtaLoadIn .9s var(--ease) both; }
-.gta-load .brand i { color: var(--orange); font-style: normal; }
-.gta-load .bar { width: min(280px, 70vw); height: 4px; background: rgba(255,255,255,.18); border-radius: 4px; overflow: hidden; }
-.gta-load .bar b { display: block; height: 100%; background: linear-gradient(90deg, var(--orange), var(--vice-pink), var(--vice-violet)); transform-origin: left; transform: scaleX(0); animation: gtaLoadBar 1.5s cubic-bezier(.5,0,.2,1) .15s forwards; }
-.gta-load .tip { font: 500 .74rem/1.5 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #c9cbe0; min-height: 1.5em; }
-.gta-load.out { transform: translateY(-100%); opacity: 0; pointer-events: none; }
-@keyframes gtaLoadIn { from { opacity: 0; transform: translateY(24px) skewX(-6deg); filter: blur(8px); } to { opacity: 1; transform: skewX(-6deg); filter: none; } }
-@keyframes gtaLoadBar { to { transform: scaleX(1); } }
 
 /* B. Велике сонце за заголовком першого екрана */
 .hero { position: relative; isolation: isolate; }
@@ -1552,8 +1532,7 @@ html, body { overflow-x: clip; }
 @keyframes gtaBuzz { 0%, 100% { translate: 0 0; } 15% { translate: -4px 1px; } 30% { translate: 4px -1px; } 45% { translate: -3px 0; } 60% { translate: 3px 1px; } 75% { translate: -2px 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .gta-hero-sun i, .gta-load::after, .gta-load .brand, .gta-load .bar b { animation: none; }
-  .gta-load .bar b { transform: none; }
+  .gta-hero-sun i { animation: none; }
   .gta-pass.on { animation: none; opacity: 1; }
   .gta-phone.buzz { animation: none; }
   .js .section-head h2:not(.gta-in) { opacity: 1; transform: none; }
