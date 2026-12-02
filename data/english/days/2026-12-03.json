@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-03",
+ "source": "claude",
+ "words": [
+  {
+   "word": "wallet",
+   "ipa": "/ˈwɒlɪt/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "гаманець",
+   "example": "I left my wallet on the kitchen table.",
+   "example_uk": "Я залишив гаманець на кухонному столі."
+  },
+  {
+   "word": "headache",
+   "ipa": "/ˈhedeɪk/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "головний біль",
+   "example": "I have a headache after the long meeting.",
+   "example_uk": "У мене болить голова після довгої наради."
+  },
+  {
+   "word": "attach",
+   "ipa": "/əˈtætʃ/",
+   "pos": "verb",
+   "level": "B1",
+   "uk": "додавати (до листа), прикріплювати",
+   "example": "Please attach your CV to the email.",
+   "example_uk": "Будь ласка, додайте резюме до листа."
+  },
+  {
+   "word": "available",
+   "ipa": "/əˈveɪləbl/",
+   "pos": "adjective",
+   "level": "B1",
+   "uk": "доступний, вільний",
+   "example": "Is this room available on Friday?",
+   "example_uk": "Ця кімната вільна в п'ятницю?"
+  },
+  {
+   "word": "misunderstanding",
+   "ipa": "/ˌmɪsʌndəˈstændɪŋ/",
+   "pos": "noun",
+   "level": "B2",
+   "uk": "непорозуміння",
+   "example": "It was just a small misunderstanding between us.",
+   "example_uk": "Це було просто невелике непорозуміння між нами."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "Where can I buy a ticket?",
+   "level": "A2",
+   "uk": "Де можна купити квиток?",
+   "usage": "Це питають на вокзалі, в аеропорту чи в кінотеатрі.",
+   "example": "Where can I buy a ticket for the bus?",
+   "example_uk": "Де можна купити квиток на автобус?"
+  },
+  {
+   "phrase": "I don't understand.",
+   "level": "A2",
+   "uk": "Я не розумію.",
+   "usage": "Так кажуть, коли не зрозуміли співрозмовника чи пояснення.",
+   "example": "Sorry, I don't understand this word.",
+   "example_uk": "Вибач, я не розумію цього слова."
+  },
+  {
+   "phrase": "Do you mind if I open the window?",
+   "level": "B1",
+   "uk": "Ви не проти, якщо я відчиню вікно?",
+   "usage": "Так чемно питають дозволу зробити щось у спільному просторі.",
+   "example": "Do you mind if I open the window? It's hot.",
+   "example_uk": "Ви не проти, якщо я відчиню вікно? Спекотно."
+  },
+  {
+   "phrase": "Just in case.",
+   "level": "B1",
+   "uk": "На всяк випадок.",
+   "usage": "Це кажуть, пояснюючи, чому щось роблять про запас.",
+   "example": "I took a jacket, just in case.",
+   "example_uk": "Я взяв куртку на всяк випадок."
+  },
+  {
+   "phrase": "Let's get down to business.",
+   "level": "B2",
+   "uk": "Переходьмо до справи.",
+   "usage": "Так починають предметну розмову після вступних слів.",
+   "example": "Let's get down to business and discuss the budget.",
+   "example_uk": "Переходьмо до справи й обговоримо бюджет."
+  }
+ ]
+}

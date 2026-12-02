@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-02",
+ "source": "claude",
+ "words": [
+  {
+   "word": "pharmacy",
+   "ipa": "/ˈfɑːməsi/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "аптека",
+   "example": "The pharmacy is next to the metro station.",
+   "example_uk": "Аптека біля станції метро."
+  },
+  {
+   "word": "invite",
+   "ipa": "/ɪnˈvaɪt/",
+   "pos": "verb",
+   "level": "A2",
+   "uk": "запрошувати",
+   "example": "I want to invite you to my birthday party.",
+   "example_uk": "Я хочу запросити тебе на свій день народження."
+  },
+  {
+   "word": "colleague",
+   "ipa": "/ˈkɒliːɡ/",
+   "pos": "noun",
+   "level": "B1",
+   "uk": "колега",
+   "example": "My colleague helped me finish the report.",
+   "example_uk": "Мій колега допоміг мені закінчити звіт."
+  },
+  {
+   "word": "install",
+   "ipa": "/ɪnˈstɔːl/",
+   "pos": "verb",
+   "level": "B1",
+   "uk": "встановлювати",
+   "example": "You need to install the app before you log in.",
+   "example_uk": "Потрібно встановити застосунок, перш ніж увійти."
+  },
+  {
+   "word": "negotiate",
+   "ipa": "/nɪˈɡəʊʃieɪt/",
+   "pos": "verb",
+   "level": "B2",
+   "uk": "вести перемовини, домовлятися",
+   "example": "We managed to negotiate a better price.",
+   "example_uk": "Нам вдалося домовитися про кращу ціну."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "Excuse me, where is the station?",
+   "level": "A2",
+   "uk": "Перепрошую, де вокзал?",
+   "usage": "Так звертаються до незнайомця, коли шукають дорогу.",
+   "example": "Excuse me, where is the station?",
+   "example_uk": "Перепрошую, де вокзал?"
+  },
+  {
+   "phrase": "Could I have the bill, please?",
+   "level": "A2",
+   "uk": "Можна рахунок, будь ласка?",
+   "usage": "Це кажуть офіціанту в кафе чи ресторані наприкінці обіду.",
+   "example": "Could I have the bill, please? We're in a hurry.",
+   "example_uk": "Можна рахунок, будь ласка? Ми поспішаємо."
+  },
+  {
+   "phrase": "I'll keep that in mind.",
+   "level": "B1",
+   "uk": "Я врахую це.",
+   "usage": "Так відповідають на пораду чи прохання, яке не забудуть.",
+   "example": "Thanks for the tip, I'll keep that in mind.",
+   "example_uk": "Дякую за пораду, я врахую це."
+  },
+  {
+   "phrase": "It slipped my mind.",
+   "level": "B1",
+   "uk": "Це вилетіло мені з голови.",
+   "usage": "Так виправдовуються, коли щось забули зробити.",
+   "example": "Sorry, it slipped my mind to call you back.",
+   "example_uk": "Пробач, я забув тобі передзвонити."
+  },
+  {
+   "phrase": "Let's touch base next week.",
+   "level": "B2",
+   "uk": "Давайте зв'яжемося наступного тижня.",
+   "usage": "Це кажуть у робочому спілкуванні, коли хочуть коротко синхронізуватися пізніше.",
+   "example": "Let's touch base next week and see how it goes.",
+   "example_uk": "Давайте зв'яжемося наступного тижня й подивимося, як справи."
+  }
+ ]
+}
