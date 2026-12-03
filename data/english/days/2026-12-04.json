@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-04",
+ "source": "claude",
+ "words": [
+  {
+   "word": "kettle",
+   "ipa": "/ˈketl/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "чайник (електричний)",
+   "example": "Could you switch on the kettle? I want some tea.",
+   "example_uk": "Можеш увімкнути чайник? Я хочу чаю."
+  },
+  {
+   "word": "rent",
+   "ipa": "/rent/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "орендна плата, оренда",
+   "example": "The rent for our flat in Lviv went up again.",
+   "example_uk": "Оренда нашої квартири у Львові знову подорожчала."
+  },
+  {
+   "word": "discount",
+   "ipa": "/ˈdɪskaʊnt/",
+   "pos": "noun",
+   "level": "B1",
+   "uk": "знижка",
+   "example": "Students get a ten percent discount in this café.",
+   "example_uk": "Студенти мають десятивідсоткову знижку в цій кав’ярні."
+  },
+  {
+   "word": "anxious",
+   "ipa": "/ˈæŋkʃəs/",
+   "pos": "adjective",
+   "level": "B1",
+   "uk": "стривожений, схвильований",
+   "example": "I always feel anxious before a job interview.",
+   "example_uk": "Я завжди хвилююся перед співбесідою."
+  },
+  {
+   "word": "prescription",
+   "ipa": "/prɪˈskrɪpʃn/",
+   "pos": "noun",
+   "level": "B2",
+   "uk": "рецепт (від лікаря)",
+   "example": "You need a prescription to buy these antibiotics.",
+   "example_uk": "Щоб купити ці антибіотики, потрібен рецепт."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "Can I try it on?",
+   "level": "A2",
+   "uk": "Можна приміряти?",
+   "usage": "Кажуть у магазині одягу, коли хочуть приміряти річ.",
+   "example": "I like this jacket. Can I try it on?",
+   "example_uk": "Мені подобається ця куртка. Можна приміряти?"
+  },
+  {
+   "phrase": "Nice to meet you.",
+   "level": "A2",
+   "uk": "Приємно познайомитися.",
+   "usage": "Кажуть під час знайомства з новою людиною.",
+   "example": "Hi, I'm Oksana. Nice to meet you.",
+   "example_uk": "Привіт, я Оксана. Приємно познайомитися."
+  },
+  {
+   "phrase": "I'm afraid I can't make it.",
+   "level": "B1",
+   "uk": "На жаль, я не зможу прийти.",
+   "usage": "Ввічливо відмовляються від зустрічі чи запрошення.",
+   "example": "Thanks for the invite, but I'm afraid I can't make it on Friday.",
+   "example_uk": "Дякую за запрошення, але, на жаль, у п’ятницю я не зможу."
+  },
+  {
+   "phrase": "Could you give me a hand?",
+   "level": "B1",
+   "uk": "Можеш мені допомогти?",
+   "usage": "Просять про допомогу, зазвичай із чимось фізичним.",
+   "example": "This box is heavy. Could you give me a hand?",
+   "example_uk": "Ця коробка важка. Можеш мені допомогти?"
+  },
+  {
+   "phrase": "Let's play it by ear.",
+   "level": "B2",
+   "uk": "Подивимося за обставинами, вирішимо на місці.",
+   "usage": "Кажуть, коли не хочуть планувати заздалегідь.",
+   "example": "We don't know the weather yet, so let's play it by ear.",
+   "example_uk": "Ми ще не знаємо, яка буде погода, тож вирішимо на місці."
+  }
+ ]
+}
