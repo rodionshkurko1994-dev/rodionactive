@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-05",
+ "source": "claude",
+ "words": [
+  {
+   "word": "towel",
+   "ipa": "/ˈtaʊəl/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "рушник",
+   "example": "Don't forget to pack a towel for the swimming pool.",
+   "example_uk": "Не забудь узяти рушник у басейн."
+  },
+  {
+   "word": "cheap",
+   "ipa": "/tʃiːp/",
+   "pos": "adjective",
+   "level": "A2",
+   "uk": "дешевий",
+   "example": "The train to Odesa is cheap if you book early.",
+   "example_uk": "Потяг до Одеси дешевий, якщо бронювати заздалегідь."
+  },
+  {
+   "word": "suggest",
+   "ipa": "/səˈdʒest/",
+   "pos": "verb",
+   "level": "B1",
+   "uk": "пропонувати, радити",
+   "example": "Can you suggest a good café near the office?",
+   "example_uk": "Можеш порадити гарну кав'ярню біля офісу?"
+  },
+  {
+   "word": "upset",
+   "ipa": "/ʌpˈset/",
+   "pos": "adjective",
+   "level": "B1",
+   "uk": "засмучений",
+   "example": "She was upset because nobody called her back.",
+   "example_uk": "Вона засмутилася, бо їй ніхто не передзвонив."
+  },
+  {
+   "word": "backup",
+   "ipa": "/ˈbækʌp/",
+   "pos": "noun",
+   "level": "B2",
+   "uk": "резервна копія",
+   "example": "Always make a backup of your photos before updating your phone.",
+   "example_uk": "Завжди роби резервну копію фото перед оновленням телефона."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "Here you are.",
+   "level": "A2",
+   "uk": "Ось, будь ласка; тримайте.",
+   "usage": "Кажуть, коли щось комусь подають.",
+   "example": "Here you are, your coffee and the change.",
+   "example_uk": "Ось, будь ласка, ваша кава й решта."
+  },
+  {
+   "phrase": "What a pity!",
+   "level": "A2",
+   "uk": "Як шкода!",
+   "usage": "Кажуть, коли співчувають через невдачу чи прикру новину.",
+   "example": "The concert was cancelled? What a pity!",
+   "example_uk": "Концерт скасували? Як шкода!"
+  },
+  {
+   "phrase": "I'm in a hurry.",
+   "level": "B1",
+   "uk": "Я поспішаю.",
+   "usage": "Кажуть, коли бракує часу на розмову чи справу.",
+   "example": "Sorry, I can't talk now, I'm in a hurry.",
+   "example_uk": "Вибач, не можу зараз говорити, я поспішаю."
+  },
+  {
+   "phrase": "Let me know.",
+   "level": "B1",
+   "uk": "Дай знати; повідом мені.",
+   "usage": "Кажуть, коли просять пізніше повідомити рішення чи новини.",
+   "example": "If you need a lift to the airport, let me know.",
+   "example_uk": "Якщо тебе треба підвезти до аеропорту, дай знати."
+  },
+  {
+   "phrase": "It's not my cup of tea.",
+   "level": "B2",
+   "uk": "Це не моє; мені таке не до вподоби.",
+   "usage": "Кажуть, коли ввічливо пояснюють, що щось їм не подобається.",
+   "example": "Horror films are just not my cup of tea.",
+   "example_uk": "Фільми жахів — це просто не моє."
+  }
+ ]
+}
