@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-06",
+ "source": "claude",
+ "words": [
+  {
+   "word": "queue",
+   "ipa": "/kjuː/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "черга",
+   "example": "There was a long queue at the post office this morning.",
+   "example_uk": "Зранку на пошті була довга черга."
+  },
+  {
+   "word": "download",
+   "ipa": "/ˌdaʊnˈləʊd/",
+   "pos": "verb",
+   "level": "A2",
+   "uk": "завантажувати, качати",
+   "example": "Download the app to track your parcel.",
+   "example_uk": "Завантаж застосунок, щоб відстежувати посилку."
+  },
+  {
+   "word": "bargain",
+   "ipa": "/ˈbɑːɡɪn/",
+   "pos": "noun",
+   "level": "B1",
+   "uk": "вигідна покупка",
+   "example": "This winter coat was a real bargain at the sale.",
+   "example_uk": "Це зимове пальто на розпродажі було справді вигідною покупкою."
+  },
+  {
+   "word": "remind",
+   "ipa": "/rɪˈmaɪnd/",
+   "pos": "verb",
+   "level": "B1",
+   "uk": "нагадувати",
+   "example": "Please remind me to call the dentist tomorrow.",
+   "example_uk": "Будь ласка, нагадай мені завтра зателефонувати стоматологові."
+  },
+  {
+   "word": "frustrated",
+   "ipa": "/frʌˈstreɪtɪd/",
+   "pos": "adjective",
+   "level": "B2",
+   "uk": "роздратований, розчарований",
+   "example": "I get frustrated when the Wi-Fi keeps dropping.",
+   "example_uk": "Мене дратує, коли вайфай постійно зникає."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "How do I get to the airport?",
+   "level": "A2",
+   "uk": "Як мені дістатися до аеропорту?",
+   "usage": "Коли питаєш дорогу в незнайомому місті.",
+   "example": "Excuse me, how do I get to the airport from here?",
+   "example_uk": "Перепрошую, як мені звідси дістатися до аеропорту?"
+  },
+  {
+   "phrase": "Thanks a lot!",
+   "level": "A2",
+   "uk": "Щиро дякую!",
+   "usage": "Коли хочеш тепло подякувати за допомогу.",
+   "example": "You fixed my laptop? Thanks a lot!",
+   "example_uk": "Ти полагодив мій ноутбук? Щиро дякую!"
+  },
+  {
+   "phrase": "I'm not sure yet.",
+   "level": "B1",
+   "uk": "Я ще не впевнений.",
+   "usage": "Коли ще не ухвалив рішення і не хочеш обіцяти.",
+   "example": "Are you coming on Friday? I'm not sure yet.",
+   "example_uk": "Ти прийдеш у п'ятницю? Я ще не впевнений."
+  },
+  {
+   "phrase": "Can I leave a message?",
+   "level": "B1",
+   "uk": "Можна залишити повідомлення?",
+   "usage": "Коли телефонуєш, а потрібної людини немає на місці.",
+   "example": "She's in a meeting? Can I leave a message?",
+   "example_uk": "Вона на нараді? Можна залишити їй повідомлення?"
+  },
+  {
+   "phrase": "Break a leg!",
+   "level": "B2",
+   "uk": "Ні пуху ні пера! Успіху!",
+   "usage": "Жартівливо бажають успіху перед виступом чи важливою подією.",
+   "example": "Your interview is today? Break a leg!",
+   "example_uk": "У тебе сьогодні співбесіда? Успіху!"
+  }
+ ]
+}
