@@ -1,0 +1,414 @@
+{
+ "updated": "2026-12-04T05:23:32.676Z",
+ "source": "Freelancehunt API",
+ "period": 30,
+ "since": "2026-10-26",
+ "hasTrend": false,
+ "total": {
+  "count": 886,
+  "withBudget": 44,
+  "medianBudget": 3000,
+  "avgBids": 54.5,
+  "perDay": 30,
+  "trend": null
+ },
+ "groups": [
+  {
+   "id": "marketing",
+   "name": "Маркетинг і просування",
+   "count": 202,
+   "withBudget": 47,
+   "medianBudget": 3500,
+   "avgBids": 46.5,
+   "share": 22.8,
+   "trend": null
+  },
+  {
+   "id": "design",
+   "name": "Дизайн і графіка",
+   "count": 188,
+   "withBudget": 38.3,
+   "medianBudget": 3000,
+   "avgBids": 53.1,
+   "share": 21.2,
+   "trend": null
+  },
+  {
+   "id": "other",
+   "name": "Інше",
+   "count": 168,
+   "withBudget": 42.3,
+   "medianBudget": 2000,
+   "avgBids": 18.3,
+   "share": 19,
+   "trend": null
+  },
+  {
+   "id": "sites",
+   "name": "Сайти та веброзробка",
+   "count": 167,
+   "withBudget": 40.7,
+   "medianBudget": 5000,
+   "avgBids": 112.9,
+   "share": 18.8,
+   "trend": null
+  },
+  {
+   "id": "video",
+   "name": "Відео, аудіо й анімація",
+   "count": 125,
+   "withBudget": 52,
+   "medianBudget": 2000,
+   "avgBids": 39.9,
+   "share": 14.1,
+   "trend": null
+  },
+  {
+   "id": "ai",
+   "name": "ШІ, боти й автоматизація",
+   "count": 121,
+   "withBudget": 47.1,
+   "medianBudget": 4000,
+   "avgBids": 75.4,
+   "share": 13.7,
+   "trend": null
+  },
+  {
+   "id": "texts",
+   "name": "Тексти й переклади",
+   "count": 79,
+   "withBudget": 46.8,
+   "medianBudget": 2654,
+   "avgBids": 51.6,
+   "share": 8.9,
+   "trend": null
+  },
+  {
+   "id": "dev",
+   "name": "Програмування",
+   "count": 73,
+   "withBudget": 45.2,
+   "medianBudget": 5000,
+   "avgBids": 114.6,
+   "share": 8.2,
+   "trend": null
+  },
+  {
+   "id": "mobile",
+   "name": "Мобільні застосунки",
+   "count": 16,
+   "withBudget": 43.8,
+   "medianBudget": 12000,
+   "avgBids": 66.3,
+   "share": 1.8,
+   "trend": null
+  }
+ ],
+ "topSkills": [
+  {
+   "name": "Аудіо та відео монтаж",
+   "count": 76,
+   "withBudget": 50,
+   "medianBudget": 2239,
+   "avgBids": 42.1,
+   "share": 8.6
+  },
+  {
+   "name": "Просування у соціальних мережах (SMM)",
+   "count": 54,
+   "withBudget": 57.4,
+   "medianBudget": 7777,
+   "avgBids": 29,
+   "share": 6.1
+  },
+  {
+   "name": "Пошукова оптимізація (SEO)",
+   "count": 48,
+   "withBudget": 47.9,
+   "medianBudget": 2000,
+   "avgBids": 64,
+   "share": 5.4
+  },
+  {
+   "name": "Веб-програмування",
+   "count": 44,
+   "withBudget": 40.9,
+   "medianBudget": 5515,
+   "avgBids": 126.3,
+   "share": 5
+  },
+  {
+   "name": "Створення сайту під ключ",
+   "count": 39,
+   "withBudget": 30.8,
+   "medianBudget": 8428,
+   "avgBids": 156.3,
+   "share": 4.4
+  },
+  {
+   "name": "Контекстна реклама",
+   "count": 35,
+   "withBudget": 45.7,
+   "medianBudget": 3159,
+   "avgBids": 55.7,
+   "share": 4
+  },
+  {
+   "name": "Реклама у соціальних медіа",
+   "count": 33,
+   "withBudget": 45.5,
+   "medianBudget": 10000,
+   "avgBids": 39.9,
+   "share": 3.7
+  },
+  {
+   "name": "Креслення та схеми",
+   "count": 28,
+   "withBudget": 39.3,
+   "medianBudget": 2500,
+   "avgBids": 13.9,
+   "share": 3.2
+  },
+  {
+   "name": "Дизайн сайтів",
+   "count": 28,
+   "withBudget": 53.6,
+   "medianBudget": 5000,
+   "avgBids": 108.3,
+   "share": 3.2
+  },
+  {
+   "name": "Поліграфічний дизайн",
+   "count": 28,
+   "withBudget": 32.1,
+   "medianBudget": 2000,
+   "avgBids": 54.9,
+   "share": 3.2
+  },
+  {
+   "name": "Ілюстрації та малюнки",
+   "count": 28,
+   "withBudget": 32.1,
+   "medianBudget": 1000,
+   "avgBids": 35.6,
+   "share": 3.2
+  },
+  {
+   "name": "AI створення відео",
+   "count": 28,
+   "withBudget": 60.7,
+   "medianBudget": 2000,
+   "avgBids": 49.8,
+   "share": 3.2
+  },
+  {
+   "name": "Інтернет-магазини та електронна комерція",
+   "count": 27,
+   "withBudget": 29.6,
+   "medianBudget": 4251,
+   "avgBids": 94.6,
+   "share": 3
+  },
+  {
+   "name": "Обробка відео",
+   "count": 24,
+   "withBudget": 62.5,
+   "medianBudget": 1500,
+   "avgBids": 36.4,
+   "share": 2.7
+  },
+  {
+   "name": "3D моделювання та візуалізація",
+   "count": 23,
+   "withBudget": 47.8,
+   "medianBudget": 2000,
+   "avgBids": 23.6,
+   "share": 2.6
+  }
+ ],
+ "lowCompetition": [
+  {
+   "name": "Рекрутинг (HR)",
+   "count": 11,
+   "withBudget": 45.5,
+   "medianBudget": 8000,
+   "avgBids": 6.3,
+   "share": 1.2
+  },
+  {
+   "name": "Фільмування",
+   "count": 9,
+   "withBudget": 33.3,
+   "medianBudget": 1000,
+   "avgBids": 8.4,
+   "share": 1
+  },
+  {
+   "name": "Юридичні послуги",
+   "count": 11,
+   "withBudget": 27.3,
+   "medianBudget": 1000,
+   "avgBids": 8.9,
+   "share": 1.2
+  },
+  {
+   "name": "Інжиніринг",
+   "count": 14,
+   "withBudget": 35.7,
+   "medianBudget": 6000,
+   "avgBids": 10,
+   "share": 1.6
+  },
+  {
+   "name": "Креслення та схеми",
+   "count": 28,
+   "withBudget": 39.3,
+   "medianBudget": 2500,
+   "avgBids": 13.9,
+   "share": 3.2
+  },
+  {
+   "name": "Навчання",
+   "count": 9,
+   "withBudget": 44.4,
+   "medianBudget": 13000,
+   "avgBids": 16.3,
+   "share": 1
+  },
+  {
+   "name": "Архітектурні проєкти",
+   "count": 13,
+   "withBudget": 30.8,
+   "medianBudget": 8998,
+   "avgBids": 18.7,
+   "share": 1.5
+  },
+  {
+   "name": "Консалтинг",
+   "count": 10,
+   "withBudget": 50,
+   "medianBudget": 4906,
+   "avgBids": 19.5,
+   "share": 1.1
+  }
+ ],
+ "topPaid": [
+  {
+   "name": "Живопис і графіка",
+   "count": 8,
+   "withBudget": 62.5,
+   "medianBudget": 18123,
+   "avgBids": 26.6,
+   "share": 0.9
+  },
+  {
+   "name": "Розробка ботів",
+   "count": 19,
+   "withBudget": 42.1,
+   "medianBudget": 14296,
+   "avgBids": 153.4,
+   "share": 2.1
+  },
+  {
+   "name": "Навчання",
+   "count": 9,
+   "withBudget": 44.4,
+   "medianBudget": 13000,
+   "avgBids": 16.3,
+   "share": 1
+  },
+  {
+   "name": "AI та машинне навчання",
+   "count": 18,
+   "withBudget": 22.2,
+   "medianBudget": 12500,
+   "avgBids": 93.7,
+   "share": 2
+  },
+  {
+   "name": "Розробка під Android",
+   "count": 8,
+   "withBudget": 37.5,
+   "medianBudget": 12000,
+   "avgBids": 61.9,
+   "share": 0.9
+  },
+  {
+   "name": "Реклама у соціальних медіа",
+   "count": 33,
+   "withBudget": 45.5,
+   "medianBudget": 10000,
+   "avgBids": 39.9,
+   "share": 3.7
+  },
+  {
+   "name": "Редагування та коректура текстів",
+   "count": 10,
+   "withBudget": 30,
+   "medianBudget": 10000,
+   "avgBids": 36.9,
+   "share": 1.1
+  },
+  {
+   "name": "Архітектурні проєкти",
+   "count": 13,
+   "withBudget": 30.8,
+   "medianBudget": 8998,
+   "avgBids": 18.7,
+   "share": 1.5
+  }
+ ],
+ "weeks": [
+  {
+   "week": "2026-11-02",
+   "count": 9
+  },
+  {
+   "week": "2026-11-09",
+   "count": 129
+  },
+  {
+   "week": "2026-11-16",
+   "count": 240
+  },
+  {
+   "week": "2026-11-23",
+   "count": 299
+  }
+ ],
+ "budgets": [
+  {
+   "label": "до 1 000",
+   "share": 9.7
+  },
+  {
+   "label": "1–3 тис.",
+   "share": 37.7
+  },
+  {
+   "label": "3–10 тис.",
+   "share": 27.4
+  },
+  {
+   "label": "10–30 тис.",
+   "share": 21.5
+  },
+  {
+   "label": "понад 30 тис.",
+   "share": 3.6
+  }
+ ],
+ "weekdays": [
+  15.9,
+  18.3,
+  18.3,
+  19.4,
+  14,
+  7.9,
+  6.2
+ ],
+ "rates": {
+  "USD": 45.3078,
+  "EUR": 49.0608
+ }
+}
