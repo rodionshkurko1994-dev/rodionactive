@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-07",
+ "source": "claude",
+ "words": [
+  {
+   "word": "traffic",
+   "ipa": "/ˈtræfɪk/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "рух транспорту, затори",
+   "example": "The traffic in Kyiv is terrible on Friday evenings.",
+   "example_uk": "У п'ятницю ввечері в Києві жахливі затори."
+  },
+  {
+   "word": "healthy",
+   "ipa": "/ˈhelθi/",
+   "pos": "adjective",
+   "level": "A2",
+   "uk": "здоровий, корисний",
+   "example": "I try to eat healthy food at work.",
+   "example_uk": "Я намагаюся їсти здорову їжу на роботі."
+  },
+  {
+   "word": "complain",
+   "ipa": "/kəmˈpleɪn/",
+   "pos": "verb",
+   "level": "B1",
+   "uk": "скаржитися",
+   "example": "She decided to complain about the slow delivery.",
+   "example_uk": "Вона вирішила поскаржитися на повільну доставку."
+  },
+  {
+   "word": "reservation",
+   "ipa": "/ˌrezəˈveɪʃn/",
+   "pos": "noun",
+   "level": "B1",
+   "uk": "бронювання, резервація",
+   "example": "I made a reservation for two at seven.",
+   "example_uk": "Я забронював столик на двох на сьому."
+  },
+  {
+   "word": "inevitable",
+   "ipa": "/ɪnˈevɪtəbl/",
+   "pos": "adjective",
+   "level": "B2",
+   "uk": "неминучий",
+   "example": "Some delays are inevitable during the holiday season.",
+   "example_uk": "Деякі затримки неминучі під час святкового сезону."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "Could you speak more slowly?",
+   "level": "A2",
+   "uk": "Чи не могли б ви говорити повільніше?",
+   "usage": "Так просять співрозмовника, коли він говорить занадто швидко.",
+   "example": "Sorry, could you speak more slowly, please?",
+   "example_uk": "Вибачте, чи не могли б ви говорити повільніше?"
+  },
+  {
+   "phrase": "I'd like a coffee, please.",
+   "level": "A2",
+   "uk": "Я хотів би каву, будь ласка.",
+   "usage": "Так ввічливо роблять замовлення в кафе чи ресторані.",
+   "example": "Hi, I'd like a coffee, please.",
+   "example_uk": "Привіт, я хотів би каву, будь ласка."
+  },
+  {
+   "phrase": "It depends on the weather.",
+   "level": "B1",
+   "uk": "Це залежить від погоди.",
+   "usage": "Так кажуть, коли плани чи рішення залежать від умов.",
+   "example": "Are we going hiking? It depends on the weather.",
+   "example_uk": "Підемо в похід? Це залежить від погоди."
+  },
+  {
+   "phrase": "I couldn't agree more.",
+   "level": "B1",
+   "uk": "Повністю з вами згоден.",
+   "usage": "Так кажуть, коли цілком підтримують чиюсь думку.",
+   "example": "We need a longer break. I couldn't agree more.",
+   "example_uk": "Нам потрібна довша перерва. Повністю згоден."
+  },
+  {
+   "phrase": "That rings a bell.",
+   "level": "B2",
+   "uk": "Це мені щось нагадує.",
+   "usage": "Так кажуть, коли щось здається знайомим, але деталі не згадуються.",
+   "example": "Her name rings a bell, but I can't place her.",
+   "example_uk": "Її ім'я мені щось нагадує, але не можу згадати, хто це."
+  }
+ ]
+}
