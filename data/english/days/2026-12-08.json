@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-08",
+ "source": "claude",
+ "words": [
+  {
+   "word": "pillow",
+   "ipa": "/ˈpɪləʊ/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "подушка",
+   "example": "I forgot my pillow at the hotel.",
+   "example_uk": "Я забув свою подушку в готелі."
+  },
+  {
+   "word": "passport",
+   "ipa": "/ˈpɑːspɔːt/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "паспорт (для виїзду за кордон)",
+   "example": "Please show your passport at the gate.",
+   "example_uk": "Будь ласка, покажіть паспорт біля виходу на посадку."
+  },
+  {
+   "word": "approve",
+   "ipa": "/əˈpruːv/",
+   "pos": "verb",
+   "level": "B1",
+   "uk": "схвалювати, затверджувати",
+   "example": "My manager approved the budget this morning.",
+   "example_uk": "Мій керівник сьогодні вранці затвердив бюджет."
+  },
+  {
+   "word": "browse",
+   "ipa": "/braʊz/",
+   "pos": "verb",
+   "level": "B1",
+   "uk": "переглядати, гортати (сайт, каталог)",
+   "example": "I like to browse online shops on weekends.",
+   "example_uk": "Я люблю гортати інтернет-магазини на вихідних."
+  },
+  {
+   "word": "reimburse",
+   "ipa": "/ˌriːɪmˈbɜːs/",
+   "pos": "verb",
+   "level": "B2",
+   "uk": "відшкодовувати (витрати)",
+   "example": "The company will reimburse your travel costs next week.",
+   "example_uk": "Компанія відшкодує ваші витрати на поїздку наступного тижня."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "Make yourself at home.",
+   "level": "A2",
+   "uk": "Почувайтеся як удома.",
+   "usage": "Так кажуть гостям, коли запрошують їх розслабитися у вашому домі.",
+   "example": "Come in, make yourself at home.",
+   "example_uk": "Заходьте, почувайтеся як удома."
+  },
+  {
+   "phrase": "What's the matter?",
+   "level": "A2",
+   "uk": "Що сталося?",
+   "usage": "Так питають, коли бачать, що в людини щось не так.",
+   "example": "You look pale. What's the matter?",
+   "example_uk": "Ти блідий. Що сталося?"
+  },
+  {
+   "phrase": "Let's split the bill.",
+   "level": "B1",
+   "uk": "Давайте розділимо рахунок.",
+   "usage": "Це кажуть у кафе чи ресторані, коли хочуть заплатити порівну.",
+   "example": "Let's split the bill, it's easier.",
+   "example_uk": "Давайте розділимо рахунок, так простіше."
+  },
+  {
+   "phrase": "I'm fed up with it.",
+   "level": "B1",
+   "uk": "Мені це набридло.",
+   "usage": "Так говорять, коли втомилися від чогось неприємного, що довго триває.",
+   "example": "I'm fed up with this noise every night.",
+   "example_uk": "Мені набридло, що цей шум щоночі."
+  },
+  {
+   "phrase": "I'm snowed under with work.",
+   "level": "B2",
+   "uk": "Я завалений роботою.",
+   "usage": "Так кажуть, коли в людини забагато завдань і мало часу.",
+   "example": "Sorry, I'm snowed under with work this week.",
+   "example_uk": "Вибач, цього тижня я завалений роботою."
+  }
+ ]
+}
