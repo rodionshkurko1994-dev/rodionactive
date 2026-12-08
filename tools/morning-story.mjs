@@ -136,7 +136,7 @@ main{position:relative;padding:210px 80px 0;display:flex;flex-direction:column;g
 .word .uk{font-size:32px;color:#e2581f}
 .foot{text-align:center;font-size:26px;color:#c7cbe6;margin-top:4px}
 </style></head><body><div class="deco1"></div><div class="deco2"></div><main>
-<div class="top"><span class="brand">Rodionactive<i>.</i></span><span class="tag">РАНОК</span></div>
+<div class="top"><span class="brand">Rodionactive<i>.</i></span><span class="tag">ДАЙДЖЕСТ</span></div>
 <div class="date"><b>${dd} ${MONTHS[m - 1]}</b><span>${wd} · доброго ранку!</span></div>
 ${parts.join("\n")}
 <p class="foot">rodionactive.com</p>
@@ -207,14 +207,14 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   await waitUntil(process.env.WAIT_UNTIL);
   const fd = new FormData();
   fd.append("chat_id", chat);
-  fd.append("photo", new Blob([png], { type: "image/png" }), `ranok-${date}.png`);
+  fd.append("photo", new Blob([png], { type: "image/png" }), `dajdzhest-${date}.png`);
   fd.append("caption", caption(data));
   fd.append("parse_mode", "HTML");
   await tg("sendPhoto", fd);
   // окремо файлом — без стиснення Telegram, щоб у сторіз була найкраща якість
   const fd2 = new FormData();
   fd2.append("chat_id", chat);
-  fd2.append("document", new Blob([png], { type: "image/png" }), `ranok-${date}.png`);
+  fd2.append("document", new Blob([png], { type: "image/png" }), `dajdzhest-${date}.png`);
   fd2.append("caption", "Файл без стиснення — для сторіз");
   await tg("sendDocument", fd2);
   console.log("Надіслано в Telegram ✓");
