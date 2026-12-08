@@ -56,7 +56,11 @@ async function trendsPage() {
   try {
     const page = await browser.newPage({ viewport: { width: 1400, height: 1800 }, locale: "en-US" });
     await page.goto("https://trends.google.com/trending?geo=UA&hl=en-US&hours=24", { waitUntil: "networkidle", timeout: 60000 });
-    await page.waitForSelector("tbody tr", { timeout: 30000 });
+    await page.waitForSelector("tbody tr", { timeout: 25000 }).catch(async () => {
+      const info = await page.evaluate(() => ({ url: location.href, title: document.title, tr: document.querySelectorAll("tr").length, role: document.querySelectorAll('[role="row"]').length, text: document.body.innerText.replace(/\s+/g, " ").slice(0, 500) }));
+      console.log("Trends: сторінка без tbody tr →", JSON.stringify(info));
+      throw new Error("немає рядків таблиці");
+    });
     const all = [];
     for (let pg = 0; pg < 8; pg++) {
       const rows = await page.$$eval("tbody tr", trs => trs.map(tr => ({ cells: [...tr.querySelectorAll("td")].map(td => td.innerText.trim()) })));
