@@ -1,0 +1,53 @@
+name: Ранок з Rodionactive
+
+# Щоранку збирає сторіз 1080×1920 (дата, топ-3 запити Google, свіжі статті, долар і Bitcoin, слово дня)
+# і рівно о 07:00 за Києвом надсилає її в Telegram (бот TELEGRAM_BOT_TOKEN) — у особистий чат.
+#
+# Куди надсилати: змінна TELEGRAM_MORNING_CHAT (Settings → Secrets and variables → Actions → Variables).
+# Поки її немає, бот бере останній особистий чат, з якого йому писали.
+# Перевірити зараз: Actions → «Ранок з Rodionactive» → Run workflow (надсилає одразу, без очікування),
+# або змінити файл data/morning/run-request.txt.
+
+on:
+  schedule:
+    - cron: "45 3 * * *"   # 05:45 узимку / 06:45 улітку за Києвом; далі скрипт чекає до 07:00
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [data/morning/run-request.txt]
+
+concurrency:
+  group: morning
+  cancel-in-progress: false
+
+jobs:
+  story:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools
+            data/posts.json
+            data/english/days
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Браузер для картинки
+        run: |
+          npm i --no-save --no-audit --no-fund playwright@1
+          npx playwright install --with-deps chromium
+      - name: Сторіз і надсилання
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_MORNING_CHAT: ${{ vars.TELEGRAM_MORNING_CHAT }}
+          WAIT_UNTIL: ${{ github.event_name == 'schedule' && '07:00' || '' }}
+        run: node tools/morning-story.mjs --out ranok.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ranok
+          path: ranok.png
+          if-no-files-found: ignore
+          retention-days: 7
