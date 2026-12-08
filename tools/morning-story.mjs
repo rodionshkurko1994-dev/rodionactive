@@ -30,8 +30,53 @@ const safe = async (name, fn) => { try { return await fn(); } catch (e) { consol
 const num = (v, d = 2) => Number(v).toLocaleString("uk-UA", { minimumFractionDigits: d, maximumFractionDigits: d });
 
 // ---------- дані ----------
-async function trends() {
-  // hours=24 — тренди за добу (без параметра Google віддає короткий зріз «зараз» з обсягами 500+)
+// Російськомовні запити відсіюємо: літери ы э ъ ё без українських і/ї/є/ґ + кілька суто російських слів
+const isRussian = t => {
+  const s = t.toLowerCase();
+  if (/[іїєґ]/.test(s)) return false;
+  if (/[ыэъё]/.test(s)) return true;
+  return /(^|\s)(что|как|это|где|когда|сегодня|сейчас|почему|который|россия|российск\w*|москва|москв\w*|путин\w*|смотреть|онлайн бесплатно|погода в|купить)(\s|$)/.test(s);
+};
+const parseVol = txt => {
+  const m = String(txt).match(/(\d+(?:[.,]\d+)?)\s*([KkМмMm]?)\+?\s*(?:searches|пошук|запит)/i) || String(txt).match(/(\d+(?:[.,]\d+)?)\s*([KkМмMm])\+/);
+  if (!m) return 0;
+  const n = parseFloat(m[1].replace(",", "."));
+  return n * (/[Kk]/.test(m[2]) ? 1e3 : /[MmМм]/.test(m[2]) ? 1e6 : 1);
+};
+const pickTop = items => {
+  const seen = new Set();
+  return items.filter(x => x.title && !isRussian(x.title) && !seen.has(x.title.toLowerCase()) && seen.add(x.title.toLowerCase()))
+    .sort((a, b) => b.n - a.n).slice(0, 3);
+};
+
+// Основне джерело — сторінка Google Trends «Trending now» (за 24 години) з реальними діапазонами обсягу (20K+, 100K+)
+async function trendsPage() {
+  const { chromium } = require("playwright");
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: 1400, height: 1800 }, locale: "en-US" });
+    await page.goto("https://trends.google.com/trending?geo=UA&hl=en-US&hours=24", { waitUntil: "networkidle", timeout: 60000 });
+    await page.waitForSelector("tbody tr", { timeout: 30000 });
+    const all = [];
+    for (let pg = 0; pg < 8; pg++) {
+      const rows = await page.$$eval("tbody tr", trs => trs.map(tr => ({ cells: [...tr.querySelectorAll("td")].map(td => td.innerText.trim()) })));
+      for (const r of rows) {
+        const text = r.cells.join(" | ");
+        const title = (r.cells.find(c => c) || "").split("\n")[0].trim();
+        if (title) all.push({ title, n: parseVol(text), raw: text.replace(/\s+/g, " ").slice(0, 90) });
+      }
+      const next = await page.$('button[aria-label*="next" i]:not([disabled])');
+      if (!next) break;
+      await next.click().catch(() => {});
+      await page.waitForTimeout(700);
+    }
+    console.log(`Trends (сторінка): ${all.length} рядків; зразок: ` + all.slice(0, 6).map(x => `${x.title} [${x.n}]`).join(" | "));
+    if (!all.length || !all.some(x => x.n > 0)) throw new Error("не вдалося прочитати обсяги зі сторінки");
+    return all;
+  } finally { await browser.close(); }
+}
+
+async function trendsRss() {
   let xml = await get("https://trends.google.com/trending/rss?geo=UA&hours=24", "text").catch(() => "");
   if (!/<item>/.test(xml)) xml = await get("https://trends.google.com/trending/rss?geo=UA", "text");
   const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m => {
@@ -39,13 +84,20 @@ async function trends() {
     const traffic = (m[1].match(/<ht:approx_traffic>([\s\S]*?)<\/ht:approx_traffic>/) || [])[1] || "";
     const n = parseFloat(traffic.replace(/[^\d.,]/g, "").replace(",", ".")) * (/[KК]|тис/i.test(traffic) ? 1e3 : /[MМ]|млн/i.test(traffic) ? 1e6 : 1);
     const title = t.replace(/<!\[CDATA\[|\]\]>/g, "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim();
-    return { title, traffic: traffic.trim(), n: n || 0 };
+    return { title, n: n || 0 };
   }).filter(x => x.title);
   if (!items.length) throw new Error("порожній RSS");
-  console.log("Тренди (усі, порядок Google):", items.slice(0, 12).map(x => `${x.title} [${x.traffic}]`).join(" | "));
-  return items.sort((a, b) => b.n - a.n).slice(0, 3);
+  return items;
 }
-const fmtTraffic = t => { const n = parseFloat(String(t).replace(/[^\d.]/g, "")); const k = /K|К|тис/i.test(t) ? 1e3 : /M|М|млн/i.test(t) ? 1e6 : 1; const v = n * k; return !v ? "" : v >= 1e6 ? `${num(v / 1e6, 0)} млн+` : v >= 1e3 ? `${num(v / 1e3, 0)} тис.+` : `${v}+`; };
+
+async function trends() {
+  let items;
+  try { items = await trendsPage(); } catch (e) { console.warn("⚠ Trends-сторінка:", e.message, "→ запасний RSS"); items = await trendsRss(); }
+  const top = pickTop(items);
+  console.log("Топ-3 запитів:", top.map(x => `${x.title} [${x.n}]`).join(" | "));
+  if (!top.length) throw new Error("немає україномовних запитів");
+  return top;
+}
 
 async function usd(date) {
   const ymd = d => d.replace(/-/g, "");
@@ -101,7 +153,7 @@ export function storyHTML(d) {
     ${d.usd ? `<div class="rate"><span class="lbl">Долар · НБУ</span><b>${num(d.usd.rate)} <i>₴</i></b>${arrow(d.usd.delta, 2)}${d.usd.mono ? `<span class="sub">monobank: ${num(d.usd.mono.buy)} / ${num(d.usd.mono.sell)}</span>` : ""}</div>` : ""}
     ${d.btc ? `<div class="rate"><span class="lbl">Bitcoin</span><b><i>$</i>${num(d.btc.usd, 0)}</b>${arrow(d.btc.change, 1, "%")}<span class="sub">за добу</span></div>` : ""}
   </section>`);
-  if (d.trends && d.trends.length) parts.push(block("Топ-3 запити в Google за добу", `<ol class="trends">${d.trends.map((t, i) => `<li><span class="n">${i + 1}</span><span class="t">${esc(t.title)}</span>${fmtTraffic(t.traffic) ? `<span class="tr">${fmtTraffic(t.traffic)}</span>` : ""}</li>`).join("")}</ol>`));
+  if (d.trends && d.trends.length) parts.push(block("Топ-3 запити в Google за добу", `<ol class="trends">${d.trends.map((t, i) => `<li><span class="n">${i + 1}</span><span class="t">${esc(t.title)}</span></li>`).join("")}</ol>`));
   if (d.articles && d.articles.length) parts.push(block("Свіжі статті", `<ul class="arts">${d.articles.slice(0, 3).map(a => `<li><span class="ic"><svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg"><defs>${DEFS}</defs>${objectSvg(a.object)}</svg></span><span class="t">${esc(a.title)}</span></li>`).join("")}</ul>`));
   if (d.word) parts.push(`<section class="word"><span class="lbl">Слово дня · ${esc(d.word.level)}</span><div class="w"><b>${esc(d.word.word)}</b><span class="ipa">${esc(d.word.ipa)}</span></div><span class="uk">${esc(d.word.uk)}</span></section>`);
 
