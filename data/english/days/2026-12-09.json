@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-09",
+ "source": "claude",
+ "words": [
+  {
+   "word": "recipe",
+   "ipa": "/ˈresəpi/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "рецепт (страви)",
+   "example": "Can you send me your borsch recipe?",
+   "example_uk": "Можеш надіслати мені свій рецепт борщу?"
+  },
+  {
+   "word": "repair",
+   "ipa": "/rɪˈpeə/",
+   "pos": "verb",
+   "level": "A2",
+   "uk": "ремонтувати, лагодити",
+   "example": "He can repair your bike by Friday.",
+   "example_uk": "Він може полагодити твій велосипед до п’ятниці."
+  },
+  {
+   "word": "allergy",
+   "ipa": "/ˈælədʒi/",
+   "pos": "noun",
+   "level": "B1",
+   "uk": "алергія",
+   "example": "I have an allergy to nuts.",
+   "example_uk": "У мене алергія на горіхи."
+  },
+  {
+   "word": "subscription",
+   "ipa": "/səbˈskrɪpʃn/",
+   "pos": "noun",
+   "level": "B1",
+   "uk": "передплата, підписка",
+   "example": "I cancelled my music subscription last month.",
+   "example_uk": "Минулого місяця я скасував підписку на музику."
+  },
+  {
+   "word": "hassle",
+   "ipa": "/ˈhæsl/",
+   "pos": "noun",
+   "level": "B2",
+   "uk": "морока, клопіт",
+   "example": "Booking train tickets online saves a lot of hassle.",
+   "example_uk": "Купівля квитків на потяг онлайн позбавляє зайвої мороки."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "Take your time.",
+   "level": "A2",
+   "uk": "Не поспішайте.",
+   "usage": "Так кажуть, коли хочуть показати, що людину ніхто не підганяє.",
+   "example": "Take your time, we're not in a rush.",
+   "example_uk": "Не поспішай, нам нема куди квапитися."
+  },
+  {
+   "phrase": "I'm just looking.",
+   "level": "A2",
+   "uk": "Я поки просто дивлюся.",
+   "usage": "Так відповідають продавцеві, коли допомога ще не потрібна.",
+   "example": "No, thank you, I'm just looking.",
+   "example_uk": "Ні, дякую, я поки просто дивлюся."
+  },
+  {
+   "phrase": "It's my treat.",
+   "level": "B1",
+   "uk": "Я пригощаю.",
+   "usage": "Це кажуть, коли хочуть заплатити за когось у кафе чи деінде.",
+   "example": "Put your wallet away, it's my treat.",
+   "example_uk": "Сховай гаманець, я пригощаю."
+  },
+  {
+   "phrase": "Hang in there!",
+   "level": "B1",
+   "uk": "Тримайся!",
+   "usage": "Так підбадьорюють людину, якій зараз нелегко.",
+   "example": "Only two exams left. Hang in there!",
+   "example_uk": "Лишилося тільки два іспити. Тримайся!"
+  },
+  {
+   "phrase": "It's not rocket science.",
+   "level": "B2",
+   "uk": "Це не вища математика.",
+   "usage": "Так кажуть, коли щось насправді зовсім не складно зробити чи зрозуміти.",
+   "example": "Just follow the steps, it's not rocket science.",
+   "example_uk": "Просто виконуй кроки, це не вища математика."
+  }
+ ]
+}
