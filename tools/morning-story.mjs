@@ -31,7 +31,9 @@ const num = (v, d = 2) => Number(v).toLocaleString("uk-UA", { minimumFractionDig
 
 // ---------- дані ----------
 async function trends() {
-  const xml = await get("https://trends.google.com/trending/rss?geo=UA", "text");
+  // hours=24 — тренди за добу (без параметра Google віддає короткий зріз «зараз» з обсягами 500+)
+  let xml = await get("https://trends.google.com/trending/rss?geo=UA&hours=24", "text").catch(() => "");
+  if (!/<item>/.test(xml)) xml = await get("https://trends.google.com/trending/rss?geo=UA", "text");
   const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m => {
     const t = (m[1].match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "";
     const traffic = (m[1].match(/<ht:approx_traffic>([\s\S]*?)<\/ht:approx_traffic>/) || [])[1] || "";
@@ -40,6 +42,7 @@ async function trends() {
     return { title, traffic: traffic.trim(), n: n || 0 };
   }).filter(x => x.title);
   if (!items.length) throw new Error("порожній RSS");
+  console.log("Тренди (усі, порядок Google):", items.slice(0, 12).map(x => `${x.title} [${x.traffic}]`).join(" | "));
   return items.sort((a, b) => b.n - a.n).slice(0, 3);
 }
 const fmtTraffic = t => { const n = parseFloat(String(t).replace(/[^\d.]/g, "")); const k = /K|К|тис/i.test(t) ? 1e3 : /M|М|млн/i.test(t) ? 1e6 : 1; const v = n * k; return !v ? "" : v >= 1e6 ? `${num(v / 1e6, 0)} млн+` : v >= 1e3 ? `${num(v / 1e3, 0)} тис.+` : `${v}+`; };
