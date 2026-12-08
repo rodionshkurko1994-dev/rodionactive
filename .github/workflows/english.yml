@@ -7,7 +7,7 @@ name: Англійська щодня
 # Опівночі браузер відвідувача сам підвантажує новий набір, тож затримки GitHub не страшні.
 #
 # Потрібен секрет ANTHROPIC_API_KEY (Settings → Secrets and variables → Actions).
-# Модель можна змінити змінною ENGLISH_MODEL (Settings → Variables), за замовчуванням claude-haiku-5-5.
+# Модель можна змінити змінною ENGLISH_MODEL (Settings → Variables), за замовчуванням claude-sonnet-5-5.
 
 on:
   schedule:

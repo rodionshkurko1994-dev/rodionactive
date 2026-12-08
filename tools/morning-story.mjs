@@ -1,4 +1,4 @@
-// «Ранок з Rodionactive» — щоденна сторіз 1080×1920 для Instagram, яку бот надсилає в Telegram.
+// «Дайджест Rodionactive» — щоденна сторіз 1080×1920 для Instagram, яку бот надсилає в Telegram.
 // Блоки: дата й день тижня; топ-3 запити Google в Україні за добу; свіжі статті блогу за вчора з іконками
 // обкладинок; курс долара (НБУ + monobank) і Bitcoin; англійське слово дня.
 //
@@ -177,7 +177,7 @@ async function chatId() {
   return String(c.id);
 }
 function caption(d) {
-  const lines = [`☀️ <b>Ранок з Rodionactive</b> · ${Number(d.date.slice(8))} ${MONTHS[+d.date.slice(5, 7) - 1]}`];
+  const lines = [`☀️ <b>Дайджест Rodionactive</b> · ${Number(d.date.slice(8))} ${MONTHS[+d.date.slice(5, 7) - 1]}`];
   if (d.articles.length) lines.push("", "📰 Свіжі статті:", ...d.articles.map(a => `• <a href="https://rodionactive.com/blog/${a.slug}/">${esc(a.title)}</a>`));
   if (d.word) lines.push("", `🇬🇧 Слово дня: <b>${esc(d.word.word)}</b> — ${esc(d.word.uk)}`, `<a href="https://rodionactive.com/anhliiska-shchodnia/">Ще 4 слова і 5 висловів →</a>`);
   const miss = [!d.trends && "запити Google", !d.usd && "курс долара", !d.btc && "Bitcoin"].filter(Boolean);

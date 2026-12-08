@@ -1,11 +1,11 @@
-name: Ранок з Rodionactive
+name: Дайджест Rodionactive
 
 # Щоранку збирає сторіз 1080×1920 (дата, топ-3 запити Google, свіжі статті, долар і Bitcoin, слово дня)
 # і рівно о 07:00 за Києвом надсилає її в Telegram (бот TELEGRAM_BOT_TOKEN) — у особистий чат.
 #
 # Куди надсилати: змінна TELEGRAM_MORNING_CHAT (Settings → Secrets and variables → Actions → Variables).
 # Поки її немає, бот бере останній особистий чат, з якого йому писали.
-# Перевірити зараз: Actions → «Ранок з Rodionactive» → Run workflow (надсилає одразу, без очікування),
+# Перевірити зараз: Actions → «Дайджест Rodionactive» → Run workflow (надсилає одразу, без очікування),
 # або змінити файл data/morning/run-request.txt.
 
 on:

@@ -57,7 +57,7 @@ async function ask(text) {
     const res = await fetch(process.env.ENGLISH_API || "https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "content-type": "application/json", "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },
-      body: JSON.stringify({ model: process.env.ENGLISH_MODEL || "claude-haiku-5-5", max_tokens: 3000, messages: [{ role: "user", content: text }] }),
+      body: JSON.stringify({ model: process.env.ENGLISH_MODEL || "claude-sonnet-5-5", max_tokens: 3000, messages: [{ role: "user", content: text }] }),
       signal: AbortSignal.timeout(120000),
     });
     const j = await res.json().catch(() => ({}));
