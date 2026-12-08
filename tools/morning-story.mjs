@@ -169,7 +169,10 @@ async function chatId() {
   const ups = await tg("getUpdates", new URLSearchParams({ allowed_updates: JSON.stringify(["message"]) }));
   const chats = ups.map(u => u.message && u.message.chat).filter(c => c && c.type === "private");
   const c = chats[chats.length - 1];
-  if (!c) throw new Error("не знайдено особистого чату: напишіть боту будь-яке повідомлення і запустіть workflow ще раз");
+  if (!c) {
+    const me = await tg("getMe", new URLSearchParams()).catch(() => null);
+    throw new Error(`не знайдено особистого чату: напишіть боту ${me ? "@" + me.username : ""} будь-яке повідомлення (протягом доби) і запустіть workflow ще раз`);
+  }
   console.log(`Особистий чат: ${c.id} (${c.first_name || ""} ${c.username ? "@" + c.username : ""}) — збережіть як змінну TELEGRAM_MORNING_CHAT`);
   return String(c.id);
 }
