@@ -38,10 +38,9 @@ const isRussian = t => {
   return /(^|\s)(что|как|это|где|когда|сегодня|сейчас|почему|который|россия|российск\w*|москва|москв\w*|путин\w*|смотреть|онлайн бесплатно|погода в|купить)(\s|$)/.test(s);
 };
 const parseVol = txt => {
-  const m = String(txt).match(/(\d+(?:[.,]\d+)?)\s*([KkМмMm]?)\+?\s*(?:searches|пошук|запит)/i) || String(txt).match(/(\d+(?:[.,]\d+)?)\s*([KkМмMm])\+/);
+  const m = String(txt).match(/(\d+(?:[.,]\d+)?)\s*([KkMmКкМм]?)\+/);
   if (!m) return 0;
-  const n = parseFloat(m[1].replace(",", "."));
-  return n * (/[Kk]/.test(m[2]) ? 1e3 : /[MmМм]/.test(m[2]) ? 1e6 : 1);
+  return parseFloat(m[1].replace(",", ".")) * (/[KkКк]/.test(m[2]) ? 1e3 : /[MmМм]/.test(m[2]) ? 1e6 : 1);
 };
 const pickTop = items => {
   const seen = new Set();
@@ -56,23 +55,26 @@ async function trendsPage() {
   try {
     const page = await browser.newPage({ viewport: { width: 1400, height: 1800 }, locale: "en-US" });
     await page.goto("https://trends.google.com/trending?geo=UA&hl=en-US&hours=24", { waitUntil: "networkidle", timeout: 60000 });
-    await page.waitForSelector("tbody tr", { timeout: 25000 }).catch(async () => {
+    await page.waitForSelector("tr", { timeout: 25000 }).catch(async () => {
       const info = await page.evaluate(() => ({ url: location.href, title: document.title, tr: document.querySelectorAll("tr").length, role: document.querySelectorAll('[role="row"]').length, text: document.body.innerText.replace(/\s+/g, " ").slice(0, 500) }));
-      console.log("Trends: сторінка без tbody tr →", JSON.stringify(info));
+      console.log("Trends: сторінка без рядків →", JSON.stringify(info));
       throw new Error("немає рядків таблиці");
     });
-    const all = [];
-    for (let pg = 0; pg < 8; pg++) {
-      const rows = await page.$$eval("tbody tr", trs => trs.map(tr => ({ cells: [...tr.querySelectorAll("td")].map(td => td.innerText.trim()) })));
-      for (const r of rows) {
-        const text = r.cells.join(" | ");
-        const title = (r.cells.find(c => c) || "").split("\n")[0].trim();
-        if (title) all.push({ title, n: parseVol(text), raw: text.replace(/\s+/g, " ").slice(0, 90) });
+    const all = [], seen = new Set();
+    for (let pg = 0; pg < 12; pg++) {
+      const rows = await page.$$eval("tr", trs => trs.map(tr => tr.innerText));
+      let added = 0;
+      for (const text of rows) {
+        const lines = text.split("\n").map(x => x.trim()).filter(Boolean);
+        const title = lines[0];
+        if (!title || seen.has(title) || !/\d\s*[KkMm]?\+/.test(text)) continue;
+        seen.add(title); added++;
+        all.push({ title, n: parseVol(text) });
       }
       const next = await page.$('button[aria-label*="next" i]:not([disabled])');
-      if (!next) break;
+      if (!next || !added) break;
       await next.click().catch(() => {});
-      await page.waitForTimeout(700);
+      await page.waitForTimeout(800);
     }
     console.log(`Trends (сторінка): ${all.length} рядків; зразок: ` + all.slice(0, 6).map(x => `${x.title} [${x.n}]`).join(" | "));
     if (!all.length || !all.some(x => x.n > 0)) throw new Error("не вдалося прочитати обсяги зі сторінки");
