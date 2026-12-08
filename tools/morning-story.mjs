@@ -108,36 +108,36 @@ export function storyHTML(d) {
 @font-face{font-family:O;font-weight:500;src:url(${font("onest-cyrillic-500-normal.woff2")}) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:O;font-weight:500;src:url(${font("onest-latin-500-normal.woff2")}) format("woff2")}
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1080px;height:1920px;overflow:hidden;background:#383e65;color:#fff;font:500 30px/1.35 O,sans-serif;position:relative}
+body{width:1080px;height:1920px;overflow:hidden;background:#383e65;color:#fff;font:500 34px/1.35 O,sans-serif;position:relative}
 .deco1{position:absolute;right:-240px;top:90px;width:640px;height:640px;border-radius:50%;border:2px dashed rgba(255,110,39,.45)}
 .deco2{position:absolute;left:-180px;bottom:180px;width:460px;height:460px;border-radius:50%;background:rgba(255,255,255,.04)}
 main{position:relative;padding:210px 80px 0;display:flex;flex-direction:column;gap:26px}
 .top{display:flex;justify-content:space-between;align-items:center}
-.brand{font:600 34px U,sans-serif}.brand i{font-style:normal;color:#ff6e27}
-.tag{font:600 22px U,sans-serif;letter-spacing:3px;background:#ff6e27;border-radius:999px;padding:10px 22px}
-.date{margin-top:8px}.date b{display:block;font:600 104px/1.02 U,sans-serif;letter-spacing:-2px}.date span{display:block;margin-top:10px;font-size:40px;color:#ffb48f}
+.brand{font:600 39px U,sans-serif}.brand i{font-style:normal;color:#ff6e27}
+.tag{font:600 25px U,sans-serif;letter-spacing:3px;background:#ff6e27;border-radius:999px;padding:10px 22px}
+.date{margin-top:8px}.date b{display:block;font:600 119px/1.02 U,sans-serif;letter-spacing:-2px}.date span{display:block;margin-top:10px;font-size:46px;color:#ffb48f}
 .rates{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .rate{background:#fff;color:#1a1d33;border-radius:32px;padding:24px 28px;display:grid;gap:4px;align-content:start}
-.rate .lbl,.word .lbl{font-size:23px;color:#6b6f8e;text-transform:uppercase;letter-spacing:2px}
-.rate b{font:600 50px U,sans-serif;color:#383e65;white-space:nowrap}.rate b i{font-style:normal;color:#ff6e27}
-.ch{font-size:25px;color:#6b6f8e}.ch.up{color:#1d8a4f}.ch.down{color:#d23a2b}.sub{font-size:22px;color:#6b6f8e}
+.rate .lbl,.word .lbl{font-size:26px;color:#6b6f8e;text-transform:uppercase;letter-spacing:2px}
+.rate b{font:600 57px U,sans-serif;color:#383e65;white-space:nowrap}.rate b i{font-style:normal;color:#ff6e27}
+.ch{font-size:28px;color:#6b6f8e}.ch.up{color:#1d8a4f}.ch.down{color:#d23a2b}.sub{font-size:25px;color:#6b6f8e}
 .card{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.14);border-radius:32px;padding:24px 28px}
-.card h2{font:600 24px U,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#ffb48f;margin-bottom:14px}
+.card h2{font:600 27px U,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#ffb48f;margin-bottom:14px}
 .trends{list-style:none;display:grid;gap:12px}.trends li{display:flex;gap:16px;align-items:center}
-.trends .n{flex:none;width:46px;height:46px;border-radius:50%;background:#ff6e27;display:grid;place-items:center;font:600 24px U,sans-serif}
-.trends .t{flex:1;font-size:32px;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
-.trends .tr{flex:none;font-size:22px;color:#c7cbe6}
+.trends .n{flex:none;width:46px;height:46px;border-radius:50%;background:#ff6e27;display:grid;place-items:center;font:600 27px U,sans-serif}
+.trends .t{flex:1;font-size:36px;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+.trends .tr{flex:none;font-size:25px;color:#c7cbe6}
 .arts{list-style:none;display:grid;gap:14px}.arts li{display:flex;gap:18px;align-items:center}
 .arts .ic{flex:none;width:84px;height:84px;border-radius:22px;background:radial-gradient(circle at 50% 45%,rgba(255,110,39,.45),rgba(255,110,39,0) 70%),#2c3154;display:grid;place-items:center}
 .arts .ic svg{width:74px;height:74px}
-.arts .t{font-size:28px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.arts .t{font-size:32px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .word{background:#fff;color:#1a1d33;border-radius:32px;padding:24px 28px;display:grid;gap:4px}
-.word .w{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}.word b{font:600 52px U,sans-serif;color:#383e65}.word .ipa{font-size:26px;color:#6b6f8e}
-.word .uk{font-size:32px;color:#e2581f}
-.foot{text-align:center;font-size:26px;color:#c7cbe6;margin-top:4px}
+.word .w{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}.word b{font:600 59px U,sans-serif;color:#383e65}.word .ipa{font-size:30px;color:#6b6f8e}
+.word .uk{font-size:36px;color:#e2581f}
+.foot{text-align:center;font-size:30px;color:#c7cbe6;margin-top:4px}
 </style></head><body><div class="deco1"></div><div class="deco2"></div><main>
 <div class="top"><span class="brand">Rodionactive<i>.</i></span><span class="tag">ДАЙДЖЕСТ</span></div>
-<div class="date"><b>${dd} ${MONTHS[m - 1]}</b><span>${wd} · доброго ранку!</span></div>
+<div class="date"><b>${dd} ${MONTHS[m - 1]}</b><span>${wd}</span></div>
 ${parts.join("\n")}
 <p class="foot">rodionactive.com</p>
 </main></body></html>`;
