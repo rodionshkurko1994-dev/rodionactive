@@ -8,13 +8,13 @@
 })(typeof self !== "undefined" ? self : this, function (SiteServices, SiteTools, SiteArt) {
   "use strict";
 
-  const ASSET_V = "202612091540";
+  const ASSET_V = "202612091800";
   const SITE = {
     indexnow: "12cba8b8fd8282671bc005a053c7c109",
     name: "Rodionactive",
     url: "https://rodionactive.com",
     locale: "uk_UA",
-    description: "Сайти під ключ, графічний дизайн, автоматизація процесів на базі Claude і переклади українською, англійською та російською. 50+ запущених сайтів, 8+ років досвіду.",
+    description: "Сайти під ключ, графічний дизайн, автоматизація на базі Claude і переклади UA, EN, RU. 50+ запущених сайтів, 8+ років досвіду.",
     shortDescription: "Сайти під ключ, графічний дизайн, автоматизація з Claude і переклади UA · EN · RU.",
     image: "/assets/img/og-image.png",
     logo: "/assets/img/logo-512.png",
@@ -283,7 +283,7 @@ ${html}
   // ---------- сторінка проєкту ----------
   function renderProject(p, projects, md) {
     const html = md(p.body || "");
-    const description = clip(p.summary || stripMd(p.body));
+    const description = clip(p.summary && p.summary.length < 110 ? `${p.summary}${/[.!?]$/.test(p.summary) ? "" : "."} ${(p.tags || []).length ? "Напрями: " + p.tags.slice(0, 4).join(", ") + ". " : ""}Проєкт із портфоліо ${SITE.name}.` : (p.summary || stripMd(p.body)));
     const path = projectUrl(p);
     const showCover = p.cover && !(p.body || "").includes(p.cover);
     const others = projects.filter(x => x !== p).slice(0, 3);
@@ -475,7 +475,7 @@ ${html}
         },
       ],
     }];
-    const head = headHTML({ title: `${SITE.name} — сайти під ключ, дизайн, автоматизація і переклади`, description: SITE.description, path: "/", jsonld });
+    const head = headHTML({ title: `${SITE.name} — сайти, дизайн, автоматизація, переклади`, description: SITE.description, path: "/", jsonld });
     html = replaceBlock(html, "head", head);
     html = replaceBlock(html, "header", headerHTML("home"));
     html = replaceBlock(html, "footer", footerHTML());
@@ -566,7 +566,7 @@ ${html}
         crumbs([["Головна", "/"], ["Послуги", "/services/"], [x.name, path]]),
       ],
     }];
-    const head = headHTML({ title: `${x.title} | ${SITE.name}`, description: x.description, path, image: serviceImg(x), jsonld });
+    const head = headHTML({ title: `${x.seoTitle || x.title} | ${SITE.name}`, description: x.description, path, image: serviceImg(x), jsonld });
     const body = `  <nav class="crumbs rise" aria-label="Навігація"><a href="/">Головна</a><span>/</span><a href="/services/">Послуги</a><span>/</span><span aria-current="page">${esc(x.name)}</span></nav>
   <header class="svc-hero">
     <div class="svc-hero-text">
@@ -772,7 +772,7 @@ ${html}
         crumbs([["Головна", "/"], ["Послуги", path]]),
       ],
     }];
-    const head = headHTML({ title: `Послуги: сайти, дизайн, автоматизація з Claude, переклади | ${SITE.name}`, description, path, jsonld });
+    const head = headHTML({ title: `Послуги: сайти, дизайн, автоматизація | ${SITE.name}`, description, path, jsonld });
     const body = `  <header class="article-head">
     <p class="eyebrow rise">Послуги</p>
     <h1 class="rise" style="--d:1">Що я можу зробити <span style="color:var(--orange)">для вас</span></h1>
@@ -833,7 +833,7 @@ ${html}
         crumbs([["Головна", "/"], ["Інструменти", "/instrumenty/"], [t.name, path]]),
       ],
     }];
-    const head = headHTML({ title: `${t.title} | ${SITE.name}`, description: t.description, path, image: toolImg(t), jsonld });
+    const head = headHTML({ title: `${t.seoTitle || t.title} | ${SITE.name}`, description: t.description, path, image: toolImg(t), jsonld });
     const body = `  <nav class="crumbs rise" aria-label="Навігація"><a href="/">Головна</a><span>/</span><a href="/instrumenty/">Інструменти</a><span>/</span><span aria-current="page">${esc(t.name)}</span></nav>
   <header class="tool-head">
     <p class="eyebrow rise" style="--d:1">${esc(t.code)} · безкоштовно</p>
@@ -886,7 +886,7 @@ ${html}
 
   function renderTools() {
     const path = "/instrumenty/";
-    const description = "Безкоштовні онлайн-інструменти: конструктор сайту-візитки, аудит сайту, генератор QR-кодів, калькулятор вартості сайту, статус сервісів (чи працює ChatGPT, Telegram, monobank) та індекс ринку фрілансу.";
+    const description = "Безкоштовні інструменти: конструктор сайту-візитки, аудит сайту, QR-коди, вартість сайту, статус сервісів і індекс ринку фрілансу.";
     const jsonld = [{
       "@context": "https://schema.org",
       "@graph": [
@@ -904,7 +904,7 @@ ${html}
         crumbs([["Головна", "/"], ["Інструменти", path]]),
       ],
     }];
-    const head = headHTML({ title: `Безкоштовні онлайн-інструменти: конструктор сайту, аудит сайту, QR-коди, вартість сайту, статус сервісів, ринок фрілансу | ${SITE.name}`, description, path, jsonld });
+    const head = headHTML({ title: `Безкоштовні онлайн-інструменти для сайтів | ${SITE.name}`, description, path, jsonld });
     const body = `  <header class="article-head">
     <p class="eyebrow rise">Інструменти</p>
     <h1 class="rise" style="--d:1">Безкоштовні <span style="color:var(--orange)">інструменти</span></h1>
@@ -1161,7 +1161,7 @@ ${html}
 
   function renderRating(r) {
     const path = RATING_PATH, st = ratingStats(r), label = ratingMonth(r.month);
-    const title = `Рейтинг швидкості сайтів України — ${label}`;
+    const title = `Рейтинг швидкості сайтів — ${label}`;
     const description = clip(`Наскільки швидко відкриваються на телефоні сайти банків, магазинів, доставки, медіа й держсервісів. ${st.ok.length} сайтів, оцінки Google Lighthouse, ${label}. Оновлюється щомісяця.`, 160);
     const top = st.ok.slice(0, 10), bottom = st.ok.slice(-10).reverse();
     const date = (r.generated || "").slice(0, 10);
@@ -1331,7 +1331,7 @@ ${st.ok.map(s => `          <tr data-cat="${esc(s.cat)}" data-rank="${s.rank}" d
     const path = isArchive ? `${EN_PATH}${date}/` : EN_PATH;
     const [y, m, d] = date.split("-").map(Number);
     const full = `${d} ${MONTHS[m - 1]} ${y}`;
-    const title = isArchive ? `Англійська на ${full}: 5 слів і 5 висловів з перекладом` : "Англійська щодня: 5 нових слів і 5 висловів з перекладом";
+    const title = isArchive ? `Англійська на ${full}: 5 слів і 5 висловів з перекладом` : "Англійська щодня: 5 слів і 5 висловів";
     const words = day.words.map(w => w.word).join(", ");
     const description = clip(isArchive
       ? `Слова дня ${full}: ${words}. Плюс 5 розмовних висловів з перекладом, транскрипцією і прикладами.`
