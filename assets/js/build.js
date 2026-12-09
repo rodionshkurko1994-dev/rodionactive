@@ -8,7 +8,7 @@
 })(typeof self !== "undefined" ? self : this, function (SiteServices, SiteTools, SiteArt) {
   "use strict";
 
-  const ASSET_V = "202612031210";
+  const ASSET_V = "202612091540";
   const SITE = {
     indexnow: "12cba8b8fd8282671bc005a053c7c109",
     name: "Rodionactive",
@@ -174,7 +174,7 @@ ${scripts.map(src => `<script src="${src}"></script>`).join("\n")}${scripts.leng
 
   // ---------- картки (та сама розмітка, що й у main.js) ----------
   function postRow(p) {
-    return `<a class="post-row reveal" href="${postUrl(p)}" data-tags="${esc((p.tags || []).join("|"))}">
+    return `<a class="post-row reveal" href="${postUrl(p)}" data-tags="${esc((p.tags || []).join("|"))}" data-s="${esc([p.title, p.excerpt, (p.tags || []).join(" ")].join(" ").toLowerCase())}">
       <time datetime="${esc(p.date)}">${fmtDate(p.date)}</time>
       <div>
         <h3>${esc(p.title)}</h3>
@@ -347,6 +347,7 @@ ${html}
           url: SITE.url + "/blog/",
           inLanguage: "uk",
           publisher: orgRef,
+          potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: SITE.url + "/blog/?q={search_term_string}" }, "query-input": "required name=search_term_string" },
           blogPost: posts.map(p => ({ "@type": "BlogPosting", headline: p.title.slice(0, 110), url: SITE.url + postUrl(p), datePublished: p.date, image: p.cover ? abs(p.cover) : undefined })),
         },
         crumbs([["Головна", "/"], ["Блог", "/blog/"]]),
@@ -384,12 +385,26 @@ ${html}
   </section>
 
   <section style="padding-top:40px">
+    <div class="bsearch" data-blog-search>
+      <label class="bsearch-box">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="sr-only">Пошук по блогу</span>
+        <input type="search" name="q" placeholder="Пошук по ${posts.length} статтях: наприклад, «штучний інтелект»" autocomplete="off" enterkeyhint="search" data-bs-input>
+        <kbd aria-hidden="true">/</kbd>
+        <button type="button" class="bsearch-clear" aria-label="Очистити пошук" data-bs-clear hidden>×</button>
+      </label>
+      <p class="bsearch-status" role="status" aria-live="polite" data-bs-status hidden></p>
+    </div>
     ${tags.length ? `<div class="filters" role="group" aria-label="Фільтр за темою" data-filter-group="tags" style="margin-bottom:28px">
       <button class="filter" type="button" aria-pressed="true" data-filter="">Усі</button>
       ${tags.map(t => `<button class="filter" type="button" aria-pressed="false" data-filter="${esc(t)}">#${esc(t)}</button>`).join("\n      ")}
     </div>` : ""}
     <div class="posts" data-filter-list="tags">
       ${posts.length ? posts.map(postRow).join("\n      ") : `<p class="empty">Перші статті вже в роботі.</p>`}
+    </div>
+    <div class="bsearch-empty" data-bs-empty hidden>
+      <p><b>Нічого не знайшлося.</b> Спробуйте коротше слово або іншу форму, наприклад «сайт» замість «сайтів».</p>
+      <button class="filter" type="button" data-bs-reset>Показати всі статті</button>
     </div>
   </section>`;
     return page({ head, page: "blog", body });
@@ -1516,6 +1531,8 @@ ${own.map(p => line(p.title, postUrl(p), clip(p.excerpt || p.description || "", 
     P.forEach(p => { files[`blog/${p.slug}/index.html`] = renderPost(p, P, markdown); });
     J.forEach(p => { files[`portfolio/${p.slug}/index.html`] = renderProject(p, J, markdown); });
     files["blog/index.html"] = renderBlog(P);
+    // повнотекстовий індекс для пошуку по блогу (вантажиться, коли користувач торкається пошуку)
+    files["blog/search.json"] = JSON.stringify(P.map(p => ({ u: postUrl(p), t: p.title, x: stripMd(p.body).slice(0, 2500).toLowerCase() })));
     files["portfolio/index.html"] = renderPortfolio(J);
     files["services/index.html"] = renderServices(P);
     files["instrumenty/index.html"] = renderTools();

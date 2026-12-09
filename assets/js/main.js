@@ -110,6 +110,62 @@ document.querySelectorAll("[data-filter-group]").forEach(group => {
   if (fromHash && group.querySelector(`[data-filter="${CSS.escape(fromHash)}"]`)) apply(fromHash);
 });
 
+// ----- пошук по блогу -----
+(() => {
+  const box = document.querySelector("[data-blog-search]");
+  const list = document.querySelector('[data-filter-list="tags"]');
+  if (!box || !list) return;
+  const input = box.querySelector("[data-bs-input]"), clear = box.querySelector("[data-bs-clear]"), status = box.querySelector("[data-bs-status]");
+  const empty = document.querySelector("[data-bs-empty]");
+  const rows = [...list.children].filter(el => el.matches("a"));
+  const original = rows.slice();
+  const norm = s => String(s || "").toLowerCase().replace(/ё/g, "е").replace(/[’ʼ`']/g, "'").replace(/[^\p{L}\p{N}']+/gu, " ").trim();
+  // грубий «корінь»: у словах з відмінками обрізаємо закінчення, щоб «статті» знаходило «стаття»
+  const stem = w => w.length > 5 ? w.slice(0, -2) : w.length > 4 ? w.slice(0, -1) : w;
+  const plural = n => n % 10 === 1 && n % 100 !== 11 ? "статтю" : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? "статті" : "статей";
+  rows.forEach(el => { el._s = " " + norm(el.dataset.s); el._t = " " + norm((el.querySelector("h3") || {}).textContent); el._x = ""; });
+  let index = null, loading = null;
+  const load = () => loading || (loading = fetch("/blog/search.json").then(r => r.json()).then(j => {
+    const byUrl = new Map(j.map(x => [x.u, x.x]));
+    rows.forEach(el => { el._x = " " + norm(byUrl.get(new URL(el.href, location.href).pathname) || ""); });
+    index = true; run();
+  }).catch(() => {}));
+  const run = () => {
+    const q = norm(input.value), words = q.split(" ").filter(Boolean).map(stem);
+    clear.hidden = !input.value;
+    let shown = 0;
+    const scored = rows.map(el => {
+      if (!words.length) return { el, score: 0, hit: true };
+      let score = 0;
+      for (const w of words) {
+        const k = " " + w; if (el._t.includes(k)) score += 6; else if (el._s.includes(k)) score += 3; else if (el._x.includes(k)) score += 1; else return { el, score: 0, hit: false };
+      }
+      if (el._t.includes(" " + q)) score += 5;
+      return { el, score, hit: true };
+    });
+    scored.forEach(r => { r.el.toggleAttribute("data-miss", !r.hit); if (r.hit && !r.el.hidden) { shown++; r.el.classList.add("in"); } });
+    // при пошуку — спершу найвлучніші, без запиту — повертаємо звичайний порядок (за датою)
+    (words.length ? scored.filter(r => r.hit).sort((a, b) => b.score - a.score || original.indexOf(a.el) - original.indexOf(b.el)).map(r => r.el) : original)
+      .forEach(el => list.appendChild(el));
+    status.hidden = !words.length;
+    if (words.length) status.textContent = shown ? `Знайдено ${shown} ${plural(shown)}` : "";
+    if (empty) empty.hidden = !(words.length && !shown);
+    try { const u = new URL(location.href); words.length ? u.searchParams.set("q", input.value.trim()) : u.searchParams.delete("q"); history.replaceState(null, "", u); } catch {}
+  };
+  input.addEventListener("focus", load, { once: true });
+  input.addEventListener("input", () => { load(); run(); });
+  clear.addEventListener("click", () => { input.value = ""; run(); input.focus(); });
+  box.addEventListener("keydown", e => { if (e.key === "Escape" && input.value) { input.value = ""; run(); } });
+  document.addEventListener("keydown", e => {
+    if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName) && !e.metaKey && !e.ctrlKey) { e.preventDefault(); input.focus(); }
+  });
+  document.querySelector("[data-bs-reset]") && document.querySelector("[data-bs-reset]").addEventListener("click", () => { input.value = ""; run(); document.querySelector('[data-filter=""]') && document.querySelector('[data-filter=""]').click(); });
+  // фільтр за тегом змінює видимість і лічильник
+  document.querySelectorAll("[data-filter-group='tags']").forEach(g => g.addEventListener("click", () => setTimeout(run, 0)));
+  const q0 = new URLSearchParams(location.search).get("q");
+  if (q0) { input.value = q0; load(); run(); }
+})();
+
 // ----- герой: слово, що перекладається -----
 const swap = document.querySelector("[data-swap]");
 if (swap) {
