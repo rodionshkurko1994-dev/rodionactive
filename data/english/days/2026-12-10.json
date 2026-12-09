@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-10",
+ "source": "claude",
+ "words": [
+  {
+   "word": "supermarket",
+   "ipa": "/ˈsuːpəmɑːkɪt/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "супермаркет",
+   "example": "I stopped at the supermarket after work.",
+   "example_uk": "Я зайшов до супермаркету після роботи."
+  },
+  {
+   "word": "cancel",
+   "ipa": "/ˈkænsl/",
+   "pos": "verb",
+   "level": "A2",
+   "uk": "скасувати",
+   "example": "I had to cancel my appointment.",
+   "example_uk": "Мені довелося скасувати свій запис."
+  },
+  {
+   "word": "journey",
+   "ipa": "/ˈdʒɜːni/",
+   "pos": "noun",
+   "level": "B1",
+   "uk": "подорож, поїздка",
+   "example": "The journey from Lviv to Kyiv took six hours.",
+   "example_uk": "Дорога зі Львова до Києва зайняла шість годин."
+  },
+  {
+   "word": "overdue",
+   "ipa": "/ˌəʊvəˈdjuː/",
+   "pos": "adjective",
+   "level": "B1",
+   "uk": "прострочений",
+   "example": "My library book is two weeks overdue.",
+   "example_uk": "Моя книжка з бібліотеки прострочена на два тижні."
+  },
+  {
+   "word": "inconvenient",
+   "ipa": "/ˌɪnkənˈviːniənt/",
+   "pos": "adjective",
+   "level": "B2",
+   "uk": "незручний",
+   "example": "Is this an inconvenient time to call?",
+   "example_uk": "Зараз незручний час для дзвінка?"
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "Could I have a receipt?",
+   "level": "A2",
+   "uk": "Можна чек?",
+   "usage": "Кажуть у магазині чи кафе, коли просять чек після оплати.",
+   "example": "Could I have a receipt, please?",
+   "example_uk": "Можна чек, будь ласка?"
+  },
+  {
+   "phrase": "What time does it start?",
+   "level": "A2",
+   "uk": "О котрій це починається?",
+   "usage": "Запитують про початок фільму, зустрічі чи заходу.",
+   "example": "What time does the film start?",
+   "example_uk": "О котрій починається фільм?"
+  },
+  {
+   "phrase": "I'll be right back.",
+   "level": "B1",
+   "uk": "Я зараз повернуся.",
+   "usage": "Кажуть, коли ненадовго виходять із розмови чи кімнати.",
+   "example": "Wait here, I'll be right back.",
+   "example_uk": "Зачекай тут, я зараз повернуся."
+  },
+  {
+   "phrase": "It's a good idea to book ahead.",
+   "level": "B1",
+   "uk": "Краще забронювати наперед.",
+   "usage": "Радять так у розмові про поїздки, готелі чи столики.",
+   "example": "It's a good idea to book ahead in summer.",
+   "example_uk": "Влітку краще бронювати наперед."
+  },
+  {
+   "phrase": "Let's cross that bridge when we come to it.",
+   "level": "B2",
+   "uk": "Будемо вирішувати проблему, коли вона виникне.",
+   "usage": "Кажуть, коли не хочуть хвилюватися про можливі труднощі завчасно.",
+   "example": "Plans may change, but let's cross that bridge when we come to it.",
+   "example_uk": "Плани можуть змінитися, але вирішуватимемо це, коли настане."
+  }
+ ]
+}
