@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-11",
+ "source": "claude",
+ "words": [
+  {
+   "word": "battery",
+   "ipa": "/ˈbætəri/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "батарея, акумулятор",
+   "example": "My phone battery is almost dead.",
+   "example_uk": "Акумулятор мого телефона майже сів."
+  },
+  {
+   "word": "proud",
+   "ipa": "/praʊd/",
+   "pos": "adjective",
+   "level": "A2",
+   "uk": "гордий, сповнений гордості",
+   "example": "I'm really proud of my daughter.",
+   "example_uk": "Я дуже пишаюся своєю донькою."
+  },
+  {
+   "word": "warranty",
+   "ipa": "/ˈwɒrənti/",
+   "pos": "noun",
+   "level": "B1",
+   "uk": "гарантія",
+   "example": "The laptop comes with a two-year warranty.",
+   "example_uk": "На ноутбук дають дворічну гарантію."
+  },
+  {
+   "word": "departure",
+   "ipa": "/dɪˈpɑːtʃə(r)/",
+   "pos": "noun",
+   "level": "B1",
+   "uk": "відправлення, виліт",
+   "example": "Check the departure time on your ticket.",
+   "example_uk": "Перевірте час відправлення на квитку."
+  },
+  {
+   "word": "procrastinate",
+   "ipa": "/prəˈkræstɪneɪt/",
+   "pos": "verb",
+   "level": "B2",
+   "uk": "зволікати, відкладати на потім",
+   "example": "I tend to procrastinate before a big task.",
+   "example_uk": "Я схильний зволікати перед великим завданням."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "Sounds good!",
+   "level": "A2",
+   "uk": "Чудово! Мене влаштовує.",
+   "usage": "Кажуть, коли охоче погоджуються на пропозицію.",
+   "example": "Pizza tonight? Sounds good!",
+   "example_uk": "Піца сьогодні ввечері? Чудово!"
+  },
+  {
+   "phrase": "Where's the nearest cash machine?",
+   "level": "A2",
+   "uk": "Де найближчий банкомат?",
+   "usage": "Запитують у місті, коли потрібно зняти готівку.",
+   "example": "Excuse me, where's the nearest cash machine?",
+   "example_uk": "Перепрошую, де найближчий банкомат?"
+  },
+  {
+   "phrase": "I've changed my mind.",
+   "level": "B1",
+   "uk": "Я передумав.",
+   "usage": "Кажуть, коли вирішили інакше, ніж планували.",
+   "example": "I've changed my mind, I'll have tea instead.",
+   "example_uk": "Я передумав, краще вип'ю чаю."
+  },
+  {
+   "phrase": "I've got a sore throat.",
+   "level": "B1",
+   "uk": "У мене болить горло.",
+   "usage": "Кажуть лікареві, фармацевту чи колегам, коли болить горло.",
+   "example": "I've got a sore throat, so I'll work from home.",
+   "example_uk": "У мене болить горло, тож я попрацюю з дому."
+  },
+  {
+   "phrase": "I'm in two minds about it.",
+   "level": "B2",
+   "uk": "Я вагаюся щодо цього.",
+   "usage": "Кажуть, коли ніяк не можуть обрати між двома варіантами.",
+   "example": "The job offer is good, but I'm in two minds about it.",
+   "example_uk": "Пропозиція роботи хороша, але я вагаюся."
+  }
+ ]
+}
