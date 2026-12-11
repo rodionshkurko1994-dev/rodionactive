@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-12",
+ "source": "claude",
+ "words": [
+  {
+   "word": "lend",
+   "ipa": "/lend/",
+   "pos": "verb",
+   "level": "A2",
+   "uk": "позичати (комусь), давати в борг",
+   "example": "Can you lend me your umbrella until tomorrow?",
+   "example_uk": "Можеш позичити мені парасольку до завтра?"
+  },
+  {
+   "word": "crowded",
+   "ipa": "/ˈkraʊdɪd/",
+   "pos": "adjective",
+   "level": "A2",
+   "uk": "людний, переповнений",
+   "example": "The metro was really crowded this morning.",
+   "example_uk": "Метро сьогодні вранці було геть переповнене."
+  },
+  {
+   "word": "deliver",
+   "ipa": "/dɪˈlɪvə/",
+   "pos": "verb",
+   "level": "B1",
+   "uk": "доставляти",
+   "example": "They deliver groceries to your door within an hour.",
+   "example_uk": "Вони доставляють продукти до дверей протягом години."
+  },
+  {
+   "word": "annoying",
+   "ipa": "/əˈnɔɪɪŋ/",
+   "pos": "adjective",
+   "level": "B1",
+   "uk": "дратівливий, набридливий",
+   "example": "The notifications on my phone are so annoying.",
+   "example_uk": "Сповіщення на моєму телефоні так дратують."
+  },
+  {
+   "word": "benefit",
+   "ipa": "/ˈbenɪfɪt/",
+   "pos": "noun",
+   "level": "B2",
+   "uk": "користь, перевага, пільга",
+   "example": "Working from home has many benefits for parents.",
+   "example_uk": "Робота з дому має багато переваг для батьків."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "What do you do?",
+   "level": "A2",
+   "uk": "Чим ти займаєшся?",
+   "usage": "Так запитують про роботу під час знайомства.",
+   "example": "What do you do? I work as a designer.",
+   "example_uk": "Чим ти займаєшся? Я працюю дизайнером."
+  },
+  {
+   "phrase": "I'm on a diet.",
+   "level": "A2",
+   "uk": "Я на дієті.",
+   "usage": "Так пояснюють, чому відмовляються від їжі чи десерту.",
+   "example": "No cake for me, thanks. I'm on a diet.",
+   "example_uk": "Мені без торта, дякую. Я на дієті."
+  },
+  {
+   "phrase": "Let's keep in touch.",
+   "level": "B1",
+   "uk": "Давай підтримувати зв'язок.",
+   "usage": "Кажуть на прощання, щоб не втратити контакт.",
+   "example": "It was great meeting you. Let's keep in touch.",
+   "example_uk": "Було приємно познайомитись. Давай підтримувати зв'язок."
+  },
+  {
+   "phrase": "I can't make up my mind.",
+   "level": "B1",
+   "uk": "Я не можу визначитися.",
+   "usage": "Кажуть, коли важко зробити вибір.",
+   "example": "I can't make up my mind about which laptop to buy.",
+   "example_uk": "Не можу визначитися, який ноутбук купити."
+  },
+  {
+   "phrase": "It's out of order.",
+   "level": "B2",
+   "uk": "Не працює (про пристрій).",
+   "usage": "Так кажуть про зламаний автомат, ліфт чи банкомат.",
+   "example": "Sorry, the coffee machine is out of order today.",
+   "example_uk": "Вибачте, кавоапарат сьогодні не працює."
+  }
+ ]
+}
