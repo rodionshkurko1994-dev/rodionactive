@@ -8,7 +8,7 @@
 })(typeof self !== "undefined" ? self : this, function (SiteServices, SiteTools, SiteArt) {
   "use strict";
 
-  const ASSET_V = "202612112400";
+  const ASSET_V = "202612120000";
   const SITE = {
     indexnow: "12cba8b8fd8282671bc005a053c7c109",
     name: "Rodionactive",
