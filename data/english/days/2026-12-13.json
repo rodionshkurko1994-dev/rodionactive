@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-13",
+ "source": "claude",
+ "words": [
+  {
+   "word": "tidy",
+   "ipa": "/ˈtaɪdi/",
+   "pos": "adjective",
+   "level": "A2",
+   "uk": "охайний, прибраний",
+   "example": "My desk is tidy, so I can find everything.",
+   "example_uk": "У мене на столі порядок, тож я все легко знаходжу."
+  },
+  {
+   "word": "arrive",
+   "ipa": "/əˈraɪv/",
+   "pos": "verb",
+   "level": "A2",
+   "uk": "прибувати, приїжджати",
+   "example": "Our train will arrive in Lviv at seven.",
+   "example_uk": "Наш потяг прибуде до Львова о сьомій."
+  },
+  {
+   "word": "insurance",
+   "ipa": "/ɪnˈʃʊərəns/",
+   "pos": "noun",
+   "level": "B1",
+   "uk": "страхування, страховка",
+   "example": "Do you have travel insurance for this trip?",
+   "example_uk": "У тебе є туристична страховка на цю поїздку?"
+  },
+  {
+   "word": "encourage",
+   "ipa": "/ɪnˈkʌrɪdʒ/",
+   "pos": "verb",
+   "level": "B1",
+   "uk": "заохочувати, підбадьорювати",
+   "example": "Good teachers encourage students to ask questions.",
+   "example_uk": "Хороші вчителі заохочують учнів ставити запитання."
+  },
+  {
+   "word": "efficient",
+   "ipa": "/ɪˈfɪʃnt/",
+   "pos": "adjective",
+   "level": "B2",
+   "uk": "ефективний, економний",
+   "example": "This heater is small but very efficient.",
+   "example_uk": "Цей обігрівач маленький, але дуже економний."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "Just a moment, please.",
+   "level": "A2",
+   "uk": "Хвилинку, будь ласка.",
+   "usage": "Так просять трохи зачекати, наприклад по телефону чи біля каси.",
+   "example": "Just a moment, please. I'll check your order.",
+   "example_uk": "Хвилинку, будь ласка. Я перевірю ваше замовлення."
+  },
+  {
+   "phrase": "I'd love to!",
+   "level": "A2",
+   "uk": "Залюбки!, З радістю!",
+   "usage": "Так радо приймають запрошення чи пропозицію.",
+   "example": "Coffee after work? I'd love to!",
+   "example_uk": "Кави після роботи? Залюбки!"
+  },
+  {
+   "phrase": "I'm running out of time.",
+   "level": "B1",
+   "uk": "У мене закінчується час.",
+   "usage": "Кажуть, коли до дедлайну чи виходу лишається зовсім мало часу.",
+   "example": "I'm running out of time, so let's be quick.",
+   "example_uk": "У мене закінчується час, тож давай швиденько."
+  },
+  {
+   "phrase": "Don't take it personally.",
+   "level": "B1",
+   "uk": "Не бери це на свій рахунок.",
+   "usage": "Кажуть, щоб людина не ображалася на критику чи відмову.",
+   "example": "He's just tired, so don't take it personally.",
+   "example_uk": "Він просто втомлений, тож не бери це на свій рахунок."
+  },
+  {
+   "phrase": "Let's not jump to conclusions.",
+   "level": "B2",
+   "uk": "Не поспішаймо з висновками.",
+   "usage": "Кажуть, коли ще бракує фактів, щоб щось стверджувати.",
+   "example": "Let's not jump to conclusions before we see the report.",
+   "example_uk": "Не поспішаймо з висновками, поки не побачимо звіт."
+  }
+ ]
+}
