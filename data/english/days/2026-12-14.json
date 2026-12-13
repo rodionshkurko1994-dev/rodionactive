@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-14",
+ "source": "claude",
+ "words": [
+  {
+   "word": "carry",
+   "ipa": "/ˈkæri/",
+   "pos": "verb",
+   "level": "A2",
+   "uk": "нести, носити з собою",
+   "example": "Can you carry this box to the car?",
+   "example_uk": "Можеш віднести цю коробку в машину?"
+  },
+  {
+   "word": "quiet",
+   "ipa": "/ˈkwaɪət/",
+   "pos": "adjective",
+   "level": "A2",
+   "uk": "тихий, спокійний",
+   "example": "We found a quiet café near the park.",
+   "example_uk": "Ми знайшли тиху кав'ярню біля парку."
+  },
+  {
+   "word": "deposit",
+   "ipa": "/dɪˈpɒzɪt/",
+   "pos": "noun",
+   "level": "B1",
+   "uk": "застава, завдаток",
+   "example": "We paid a deposit for the flat in Kyiv.",
+   "example_uk": "Ми внесли заставу за квартиру в Києві."
+  },
+  {
+   "word": "relieved",
+   "ipa": "/rɪˈliːvd/",
+   "pos": "adjective",
+   "level": "B1",
+   "uk": "той, кому відлягло від серця; заспокоєний",
+   "example": "I was relieved when she finally called.",
+   "example_uk": "Мені відлягло від серця, коли вона нарешті подзвонила."
+  },
+  {
+   "word": "compatible",
+   "ipa": "/kəmˈpætəbl/",
+   "pos": "adjective",
+   "level": "B2",
+   "uk": "сумісний",
+   "example": "Is this charger compatible with my phone?",
+   "example_uk": "Ця зарядка сумісна з моїм телефоном?"
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "How long does it take?",
+   "level": "A2",
+   "uk": "Скільки часу це займає?",
+   "usage": "Так питають про тривалість дороги, ремонту чи іншої справи.",
+   "example": "How long does it take to get to Odesa?",
+   "example_uk": "Скільки часу займає дорога до Одеси?"
+  },
+  {
+   "phrase": "That's fine with me.",
+   "level": "A2",
+   "uk": "Мене це влаштовує.",
+   "usage": "Кажуть, коли погоджуються з пропозицією чи планом.",
+   "example": "Meet at six? That's fine with me.",
+   "example_uk": "Зустрінемося о шостій? Мене це влаштовує."
+  },
+  {
+   "phrase": "I'd rather not.",
+   "level": "B1",
+   "uk": "Я б краще не робив цього.",
+   "usage": "Так увічливо відмовляються від пропозиції чи прохання.",
+   "example": "Another slice of cake? I'd rather not, thanks.",
+   "example_uk": "Ще шматочок торта? Мабуть, ні, дякую."
+  },
+  {
+   "phrase": "I'm coming down with something.",
+   "level": "B1",
+   "uk": "Здається, я захворюю.",
+   "usage": "Кажуть, коли відчувають перші ознаки застуди чи іншої недуги.",
+   "example": "I'm coming down with something, so I'll work from home.",
+   "example_uk": "Здається, я захворюю, тож працюватиму з дому."
+  },
+  {
+   "phrase": "Better safe than sorry.",
+   "level": "B2",
+   "uk": "Краще перестрахуватися, ніж потім шкодувати.",
+   "usage": "Кажуть, пояснюючи, чому варто бути обережним.",
+   "example": "Save a copy of the file. Better safe than sorry.",
+   "example_uk": "Збережи копію файлу. Краще перестрахуватися."
+  }
+ ]
+}
