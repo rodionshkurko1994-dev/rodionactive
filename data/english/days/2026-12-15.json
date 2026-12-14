@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-15",
+ "source": "claude",
+ "words": [
+  {
+   "word": "weigh",
+   "ipa": "/weɪ/",
+   "pos": "verb",
+   "level": "A2",
+   "uk": "зважувати, важити",
+   "example": "Could you weigh these apples, please?",
+   "example_uk": "Зважте, будь ласка, ці яблука."
+  },
+  {
+   "word": "comfortable",
+   "ipa": "/ˈkʌmftəbl/",
+   "pos": "adjective",
+   "level": "A2",
+   "uk": "зручний, затишний",
+   "example": "These shoes are comfortable for long walks.",
+   "example_uk": "Це взуття зручне для довгих прогулянок."
+  },
+  {
+   "word": "destination",
+   "ipa": "/ˌdestɪˈneɪʃn/",
+   "pos": "noun",
+   "level": "B1",
+   "uk": "пункт призначення",
+   "example": "Lviv is a popular destination for a weekend.",
+   "example_uk": "Львів — популярне місце для поїздки на вихідні."
+  },
+  {
+   "word": "apologise",
+   "ipa": "/əˈpɒlədʒaɪz/",
+   "pos": "verb",
+   "level": "B1",
+   "uk": "вибачатися, перепрошувати",
+   "example": "I want to apologise for the late reply.",
+   "example_uk": "Хочу перепросити за пізню відповідь."
+  },
+  {
+   "word": "troubleshoot",
+   "ipa": "/ˈtrʌblʃuːt/",
+   "pos": "verb",
+   "level": "B2",
+   "uk": "шукати й усувати несправності",
+   "example": "Our IT guy can troubleshoot the printer remotely.",
+   "example_uk": "Наш айтішник може віддалено розібратися з принтером."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "What time do you close?",
+   "level": "A2",
+   "uk": "О котрій ви зачиняєтеся?",
+   "usage": "Так питають у крамниці, кав'ярні чи аптеці про кінець робочого дня.",
+   "example": "What time do you close on Sundays?",
+   "example_uk": "О котрій ви зачиняєтеся в неділю?"
+  },
+  {
+   "phrase": "I'm sorry to hear that.",
+   "level": "A2",
+   "uk": "Мені шкода це чути.",
+   "usage": "Кажуть, щоб висловити співчуття, коли хтось ділиться неприємною новиною.",
+   "example": "You lost your job? I'm sorry to hear that.",
+   "example_uk": "Ти залишився без роботи? Мені шкода це чути."
+  },
+  {
+   "phrase": "I'm on it.",
+   "level": "B1",
+   "uk": "Уже займаюся цим.",
+   "usage": "Так відповідають на прохання чи завдання, за яке беруться одразу.",
+   "example": "Can you check the order? Sure, I'm on it.",
+   "example_uk": "Перевіриш замовлення? Так, уже займаюся."
+  },
+  {
+   "phrase": "Can you fill me in?",
+   "level": "B1",
+   "uk": "Можеш ввести мене в курс справ?",
+   "usage": "Кажуть, коли пропустили щось і хочуть дізнатися подробиці.",
+   "example": "I missed the meeting. Can you fill me in?",
+   "example_uk": "Я пропустив нараду. Введеш мене в курс справ?"
+  },
+  {
+   "phrase": "It costs an arm and a leg.",
+   "level": "B2",
+   "uk": "Це коштує шалених грошей.",
+   "usage": "Кажуть про щось надзвичайно дороге.",
+   "example": "Fixing this old car costs an arm and a leg.",
+   "example_uk": "Ремонт цієї старої машини коштує шалених грошей."
+  }
+ ]
+}
