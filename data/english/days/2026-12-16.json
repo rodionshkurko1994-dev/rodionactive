@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-16",
+ "source": "claude",
+ "words": [
+  {
+   "word": "lift",
+   "ipa": "/lɪft/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "ліфт",
+   "example": "The lift in our building is out of order.",
+   "example_uk": "Ліфт у нашому будинку не працює."
+  },
+  {
+   "word": "sleepy",
+   "ipa": "/ˈsliːpi/",
+   "pos": "adjective",
+   "level": "A2",
+   "uk": "сонний",
+   "example": "I always feel sleepy after a big lunch.",
+   "example_uk": "Після щільного обіду мені завжди хочеться спати."
+  },
+  {
+   "word": "convenient",
+   "ipa": "/kənˈviːniənt/",
+   "pos": "adjective",
+   "level": "B1",
+   "uk": "зручний, слушний",
+   "example": "Is Friday convenient for you?",
+   "example_uk": "Вам зручно в п'ятницю?"
+  },
+  {
+   "word": "forecast",
+   "ipa": "/ˈfɔːkɑːst/",
+   "pos": "noun",
+   "level": "B1",
+   "uk": "прогноз",
+   "example": "The weather forecast promises snow tomorrow.",
+   "example_uk": "Прогноз погоди обіцяє завтра сніг."
+  },
+  {
+   "word": "implement",
+   "ipa": "/ˈɪmplɪment/",
+   "pos": "verb",
+   "level": "B2",
+   "uk": "впроваджувати, реалізовувати",
+   "example": "We plan to implement the new system in January.",
+   "example_uk": "Ми плануємо впровадити нову систему в січні."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "What's the Wi-Fi password?",
+   "level": "A2",
+   "uk": "Який пароль від Wi-Fi?",
+   "usage": "Так питають у кафе, готелі чи в гостях.",
+   "example": "Excuse me, what's the Wi-Fi password?",
+   "example_uk": "Перепрошую, який пароль від Wi-Fi?"
+  },
+  {
+   "phrase": "Do you take cards?",
+   "level": "A2",
+   "uk": "Ви приймаєте картки?",
+   "usage": "Так уточнюють у магазині чи кафе, чи можна платити карткою.",
+   "example": "Do you take cards, or only cash?",
+   "example_uk": "Ви приймаєте картки чи лише готівку?"
+  },
+  {
+   "phrase": "I'll sort it out.",
+   "level": "B1",
+   "uk": "Я це владнаю.",
+   "usage": "Так кажуть, коли беруть на себе розв'язання проблеми.",
+   "example": "Don't worry, I'll sort it out today.",
+   "example_uk": "Не хвилюйся, я владнаю це сьогодні."
+  },
+  {
+   "phrase": "It's a bit pricey.",
+   "level": "B1",
+   "uk": "Трохи задороге.",
+   "usage": "Так м'яко кажуть, що ціна завелика.",
+   "example": "The hotel is nice, but it's a bit pricey.",
+   "example_uk": "Готель гарний, але трохи задорогий."
+  },
+  {
+   "phrase": "That's the last straw.",
+   "level": "B2",
+   "uk": "Це вже остання крапля.",
+   "usage": "Так кажуть, коли терпіння скінчилося через ще одну неприємність.",
+   "example": "He was late again, and that was the last straw.",
+   "example_uk": "Він знову спізнився, і це була остання крапля."
+  }
+ ]
+}
