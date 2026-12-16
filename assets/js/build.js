@@ -8,7 +8,7 @@
 })(typeof self !== "undefined" ? self : this, function (SiteServices, SiteTools, SiteArt) {
   "use strict";
 
-  const ASSET_V = "202612120000";
+  const ASSET_V = "202612161100";
   const SITE = {
     indexnow: "12cba8b8fd8282671bc005a053c7c109",
     name: "Rodionactive",
@@ -795,7 +795,7 @@ ${html}
 
   // ---------- розділ «Інструменти» ----------
   const { TOOLS, ILLU: TOOL_ILLU } = SiteTools || { TOOLS: [], ILLU: {} };
-  const TOOLS_UPDATED = "2026-11-25";
+  const TOOLS_UPDATED = "2026-12-16";
   const toolUrl = t => `/instrumenty/${t.slug}/`;
   const toolImg = t => `assets/img/tools/${t.slug}.png`;
 
@@ -880,13 +880,13 @@ ${html}
     <p class="eyebrow">Інші інструменти</p>
     <div>${others.map(s => `<a class="svc-other" href="${toolUrl(s)}"><span>${esc(s.code)}</span><b>${esc(s.name)}</b><i aria-hidden="true">→</i></a>`).join("")}${RATING_ON ? `<a class="svc-other" href="${RATING_PATH}"><span>РЕЙТИНГ</span><b>Рейтинг швидкості сайтів України</b><i aria-hidden="true">→</i></a>` : ""}<a class="svc-other" href="/services/"><span>ПОСЛУГИ</span><b>Сайти, дизайн, автоматизація</b><i aria-hidden="true">→</i></a></div>
   </nav>`;
-    const scripts = (t.app === "qr" ? ["/assets/js/vendor/qr-code-styling.js"] : t.app === "builder" ? [`/assets/js/builder.js?v=${ASSET_V}`] : []).concat([`/assets/js/tools-app.js?v=${ASSET_V}`]);
+    const scripts = (t.app === "qr" ? ["/assets/js/vendor/qr-code-styling.js"] : t.app === "builder" ? [`/assets/js/builder.js?v=${ASSET_V}`] : t.app === "fop" ? [`/assets/js/fop.js?v=${ASSET_V}`] : []).concat([`/assets/js/tools-app.js?v=${ASSET_V}`]);
     return page({ head, page: "tools", body, scripts });
   }
 
   function renderTools() {
     const path = "/instrumenty/";
-    const description = "Безкоштовні інструменти: конструктор сайту-візитки, аудит сайту, QR-коди, вартість сайту, статус сервісів і індекс ринку фрілансу.";
+    const description = "Безкоштовні інструменти: конструктор сайту-візитки, аудит сайту, документи для ФОП, QR-коди, вартість сайту, статус сервісів і індекс ринку фрілансу.";
     const jsonld = [{
       "@context": "https://schema.org",
       "@graph": [

@@ -851,6 +851,6 @@
   // для перевірки в Node
   if (typeof module === "object" && module.exports) module.exports = { auParse, auExtra };
 
-  const APPS = { builder: el => window.RodionBuilder && window.RodionBuilder.mount(el), qr: qrTool, site: siteCalc, status: statusTool, freelance: freelanceTool, audit: auditTool };
+  const APPS = { builder: el => window.RodionBuilder && window.RodionBuilder.mount(el), fop: el => window.RodionFop && window.RodionFop.mount(el), qr: qrTool, site: siteCalc, status: statusTool, freelance: freelanceTool, audit: auditTool };
   $$("[data-tool-app]").forEach(el => { const f = APPS[el.dataset.toolApp]; if (f) f(el); });
 })();
