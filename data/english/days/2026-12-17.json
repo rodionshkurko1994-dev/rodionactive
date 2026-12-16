@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-17",
+ "source": "claude",
+ "words": [
+  {
+   "word": "spill",
+   "ipa": "/spɪl/",
+   "pos": "verb",
+   "level": "A2",
+   "uk": "розлити, пролити, розсипати",
+   "example": "Careful, don't spill borscht on your white shirt.",
+   "example_uk": "Обережно, не пролий борщ на білу сорочку."
+  },
+  {
+   "word": "polite",
+   "ipa": "/pəˈlaɪt/",
+   "pos": "adjective",
+   "level": "A2",
+   "uk": "ввічливий, чемний",
+   "example": "The waiter in Lviv was very polite and friendly.",
+   "example_uk": "Офіціант у Львові був дуже ввічливий і привітний."
+  },
+  {
+   "word": "estimate",
+   "ipa": "/ˈestɪmət/",
+   "pos": "noun",
+   "level": "B1",
+   "uk": "орієнтовна оцінка, кошторис",
+   "example": "Can you give me an estimate for the car service?",
+   "example_uk": "Можете дати орієнтовний кошторис на обслуговування авто?"
+  },
+  {
+   "word": "embarrassed",
+   "ipa": "/ɪmˈbærəst/",
+   "pos": "adjective",
+   "level": "B1",
+   "uk": "збентежений, зніяковілий",
+   "example": "I was so embarrassed when I forgot his name.",
+   "example_uk": "Мені було так ніяково, коли я забув його ім'я."
+  },
+  {
+   "word": "glitch",
+   "ipa": "/ɡlɪtʃ/",
+   "pos": "noun",
+   "level": "B2",
+   "uk": "збій, невелика несправність",
+   "example": "A glitch in the app charged me twice.",
+   "example_uk": "Через збій у застосунку з мене списали гроші двічі."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "Have you got a minute?",
+   "level": "A2",
+   "uk": "Маєш хвилинку?",
+   "usage": "Коли хочеш коротко поговорити з кимось або про щось попросити.",
+   "example": "Have you got a minute? I need your advice.",
+   "example_uk": "Маєш хвилинку? Мені потрібна твоя порада."
+  },
+  {
+   "phrase": "What size are you?",
+   "level": "A2",
+   "uk": "Який у тебе розмір?",
+   "usage": "Коли купуєш комусь одяг чи взуття або допомагаєш обрати.",
+   "example": "What size are you? I'll bring another jacket.",
+   "example_uk": "Який у вас розмір? Я принесу іншу куртку."
+  },
+  {
+   "phrase": "I lost track of time.",
+   "level": "B1",
+   "uk": "Я не помітив, як минув час.",
+   "usage": "Коли за справою чи розмовою забуваєш стежити за годинником.",
+   "example": "Sorry I'm late, I lost track of time.",
+   "example_uk": "Вибач за запізнення, я не помітив, як минув час."
+  },
+  {
+   "phrase": "I owe you one.",
+   "level": "B1",
+   "uk": "Я твій боржник.",
+   "usage": "Коли хтось зробив тобі послугу і ти хочеш колись віддячити.",
+   "example": "Thanks for covering my shift, I owe you one.",
+   "example_uk": "Дякую, що підмінив мене на зміні, я твій боржник."
+  },
+  {
+   "phrase": "Can I take a rain check?",
+   "level": "B2",
+   "uk": "Можемо перенести на інший раз?",
+   "usage": "Коли відхиляєш запрошення зараз, але хочеш скористатися ним пізніше.",
+   "example": "I'm shattered tonight. Can I take a rain check?",
+   "example_uk": "Я сьогодні без сил. Можемо перенести на інший раз?"
+  }
+ ]
+}
