@@ -172,8 +172,19 @@
   .wk-body { max-width: none; overflow-wrap: anywhere; }
   .btn:disabled { opacity: .4; }
   @media (max-width: 700px) { .tabs { flex-wrap: wrap; border-radius: 20px; } }
-  .dash { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 12px; padding-block: 12px; height: calc(100dvh - var(--top-h, 74px)); min-height: 420px; }
+  .dash { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: 12px; padding-block: 12px; height: calc(100dvh - var(--top-h, 74px)); min-height: 420px; }
   .dash[hidden] { display: none; }
+  .db-col { display: flex; flex-direction: column; gap: 12px; min-height: 0; min-width: 0; }
+  .db-col > .db-card:first-child:has([data-body=articles]) { flex: 0 0 auto; max-height: 60%; }
+  .db-col > .db-card:has(.db-stats) { flex: 0 0 auto; }
+  .db-modal { width: min(720px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 18px; background: #fff; color: var(--ink); box-shadow: 0 20px 60px rgb(20 25 50 / .25); overflow: hidden; }
+  .db-modal[open] { display: flex; flex-direction: column; }
+  .db-modal::backdrop { background: rgb(30 36 66 / .4); }
+  .db-mh { display: flex; gap: 12px; align-items: flex-start; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+  .db-mh h3 { margin: 0; flex: 1; font-size: 1.1rem; line-height: 1.35; overflow-wrap: anywhere; }
+  .db-mh button { border: 0; background: var(--mist); border-radius: 50%; width: 32px; height: 32px; cursor: pointer; color: var(--navy); flex: none; }
+  .db-mb { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 16px 20px 20px; overflow-y: auto; min-height: 0; align-content: start; }
+  .db-mb .spacer { flex: 1; }
   .db-card { padding: 0; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
   .db-card .db-h { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
   .db-card .db-h b { font-family: var(--f-display); font-weight: 600; font-size: .95rem; }
@@ -193,13 +204,13 @@
   .db-tiles div { background: var(--mist); border-radius: 10px; padding: 8px; display: grid; gap: 2px; min-width: 0; }
   .db-tiles span { font-size: .7rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .db-tiles b { font-family: var(--f-display); font-weight: 600; font-size: 1.2rem; color: var(--navy); font-variant-numeric: tabular-nums; }
-  .db-bars { flex: 1; min-height: 70px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .db-bars { height: 112px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
   .db-bars div { display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 0; }
   .db-bars b { font: 500 .7rem var(--f-mono); color: var(--navy); }
   .db-bars i { flex: 1; width: 100%; display: flex; align-items: flex-end; min-height: 0; }
   .db-bars u { display: block; width: 100%; background: var(--navy); border-radius: 4px 4px 0 0; min-height: 2px; }
   .db-bars small { font: 400 .65rem var(--f-mono); color: var(--muted); white-space: nowrap; }
-  @media (max-width: 900px) { .dash { grid-template-columns: 1fr; grid-template-rows: none; height: auto; } .db-card { max-height: 360px; } }
+  @media (max-width: 900px) { .dash { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; height: auto; min-height: 0; } .db-col { display: contents; } .db-card { max-height: 360px; } }
 </style>
 </head>
 <body>
@@ -272,8 +283,8 @@
 <script src="../assets/js/tools.js?v=202611261720"></script>
 <script src="../assets/js/art.js?v=202611301250"></script>
 <script src="../assets/js/build.js?v=202611301250"></script>
-<script src="stats.js?v=202612171105"></script>
+<script src="stats.js?v=202612171112"></script>
 <script src="admin.js?v=202612171105b"></script>
-<script src="work.js?v=202612171105b"></script>
+<script src="work.js?v=202612171112"></script>
 </body>
 </html>

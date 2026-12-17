@@ -76,9 +76,9 @@
     }
     const scroll = {}; dash.querySelectorAll("[data-body]").forEach(x => scroll[x.dataset.body] = x.scrollTop);
     let stats = dash.querySelector("#db-stats");
-    dash.innerHTML = card("bills", "Законопроекти", "", b) + card("articles", "Статті", "", ar)
-      + `<div class="panel db-card"><div class="db-h"><b>Відвідування</b><small>7 днів</small><button type="button" data-go="stats">Детальніше →</button></div><div class="db-body db-stats" id="db-stats"></div></div>`
-      + card("alerts", "Сповіщення", fresh() ? `<span class="st-badge">${fresh()}</span>` : "", al);
+    dash.innerHTML = `<div class="db-col">${card("bills", "Законопроекти", "", b)}
+      <div class="panel db-card"><div class="db-h"><b>Відвідування</b><small>7 днів</small><button type="button" data-go="stats">Детальніше →</button></div><div class="db-body db-stats" id="db-stats"></div></div></div>
+      <div class="db-col">${card("articles", "Статті", "", ar)}${card("alerts", "Сповіщення", fresh() ? `<span class="st-badge">${fresh()}</span>` : "", al)}</div>`;
     dash.querySelectorAll("[data-body]").forEach(x => x.scrollTop = scroll[x.dataset.body] || 0);
     if (stats) dash.querySelector("#db-stats").replaceWith(stats);
   }
@@ -197,12 +197,70 @@
     } catch (e) { msg.textContent = "Вбудований перекладач не спрацював. Скористайтеся Google Перекладачем."; }
   }
 
-  async function act(fn) { try { await fn(); } catch (e) { toast(e.message, true); } render(); }
+  // ---------- спливаюче вікно з деталями (дашборд) ----------
+  const modal = document.createElement("dialog");
+  modal.className = "db-modal";
+  document.body.appendChild(modal);
+  let shown = null; // { kind, id }
+  function modalHtml(kind, id) {
+    const x = data && data[kind].items.find(i => i.id === id); if (!x) return null;
+    const link = u => safeUrl(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">Картка на сайті Ради ↗</a>` : "";
+    const del = w => `<button class="btn small danger" type="button" data-w="${w}" data-id="${esc(id)}">${armed === id ? "Точно видалити?" : "Видалити"}</button>`;
+    let title, body;
+    if (kind === "bills") {
+      title = `Законопроект № ${esc(x.number)}`;
+      body = `${x.step ? `<div><span class="ld-tag">Крок ${esc(x.step)}</span></div>` : ""}
+        ${x.title ? `<p class="wk-p">${esc(x.title)}</p>` : ""}
+        ${x.status || x.lastStage ? `<div class="wk-status">${esc(x.status || x.lastStage)}</div>` : ""}
+        ${x.error ? `<div class="st-warn">${esc(x.error)}</div>` : ""}
+        <small class="wk-muted">${[x.lastStageDate && esc(x.lastStageDate), x.checkedAt && "перевірено " + when(x.checkedAt)].filter(Boolean).join(" · ")}</small>
+        ${x.prevStatus && x.changedAt ? `<small class="wk-muted">Було: ${esc(x.prevStatus)} · змінено ${when(x.changedAt)}</small>` : ""}
+        ${billForm(x)}
+        ${(x.history || []).length ? `<div><div class="wk-lbl">Дати та стан проходження</div><table class="st-table wk-hist">${x.history.map(h => `<tr><td>${esc(h.date)}</td><td>${esc(h.stage)}</td></tr>`).join("")}</table></div>` : ""}`;
+    } else if (kind === "alerts") {
+      title = `Новий законопроект № ${esc(x.number)}`;
+      body = `<div class="wk-top">${x.regDate ? `<small class="wk-muted">від ${esc(x.regDate)}</small>` : ""}${(x.steps || []).map(s => `<span class="ld-tag">Крок ${esc(s.step)}${s.name ? ` · ${esc(s.name)}` : ""}</span>`).join("")}</div>
+        <p class="wk-p">${esc(x.title)}</p>
+        ${x.reason ? `<div><div class="wk-lbl">Чому це важливо</div><p class="wk-p">${esc(x.reason)}</p></div>` : ""}
+        ${x.initiator ? `<div><div class="wk-lbl">Ініціатор</div><p class="wk-p">${esc(x.initiator)}</p></div>` : ""}
+        <div class="wk-row">${link(x.url)}<span class="spacer"></span>${del("alert-del")}</div>`;
+    } else {
+      const posted = (window.__adminPosts() || []).some(p => p.sourceId === id), used = data.articles.used[id];
+      title = esc(x.title);
+      body = `<div class="wk-top"><span class="ld-tag">${esc(x.topic)}</span>${posted || used ? `<span class="ld-tag ok">Опубліковано</span>` : ""}</div>
+        ${x.lead ? `<p class="wk-p wk-muted">${esc(x.lead)}</p>` : ""}
+        <div class="prose wk-body">${DOMPurify.sanitize(marked.parse(String(x.text || "")))}</div>
+        ${(x.sources || []).length ? `<div><div class="wk-lbl">Джерела</div><ol>${x.sources.filter(s => safeUrl(s.url)).map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name || s.url)}</a></li>`).join("")}</ol></div>` : ""}
+        <div class="wk-row"><button class="btn small" type="button" data-w="art-copy" data-id="${esc(id)}">Копіювати текст</button>
+        ${posted ? "" : `<button class="btn small ghost" type="button" data-w="art-used" data-id="${esc(id)}">${used ? "Зняти позначку" : "Позначити опублікованою"}</button>`}</div>`;
+    }
+    return `<div class="db-mh"><h3>${title}</h3><button type="button" data-close aria-label="Закрити">✕</button></div><div class="db-mb">${body}</div>`;
+  }
+  function renderModal() {
+    if (!shown) return;
+    const html = modalHtml(shown.kind, shown.id);
+    if (!html) return modal.close();
+    const top = (modal.querySelector(".db-mb") || {}).scrollTop || 0;
+    modal.innerHTML = html;
+    modal.querySelector(".db-mb").scrollTop = top;
+  }
+  function openModal(kind, id) {
+    shown = { kind, id }; armed = null;
+    modal.innerHTML = "";
+    renderModal();
+    if (shown && !modal.open) modal.showModal();
+    const a = kind === "alerts" && data.alerts.items.find(i => i.id === id);
+    if (a && !a.seen) act(() => mutate("alerts", d => d.items.forEach(x => { if (x.id === id) x.seen = true; })));
+  }
+  modal.addEventListener("close", () => { shown = null; armed = null; });
+
+  async function act(fn) { try { await fn(); } catch (e) { toast(e.message, true); } render(); renderModal(); }
   function confirmed(id) {
     if (armed === id) { armed = null; return true; }
-    armed = id; render(); setTimeout(() => { if (armed === id) { armed = null; if (view !== "notes") render(); } }, 3500); return false;
+    armed = id; render(); renderModal(); setTimeout(() => { if (armed === id) { armed = null; if (view !== "notes") render(); renderModal(); } }, 3500); return false;
   }
-  root.addEventListener("click", async e => {
+  const onClick = async e => {
+    if (e.currentTarget === modal && (e.target === modal || e.target.closest("[data-close]"))) return modal.close();
     const v = e.target.closest("[data-view-w]");
     if (v) { view = v.dataset.viewW; openId = null; armed = null; return render(); }
     const b = e.target.closest("[data-w]"); if (!b) return;
@@ -227,14 +285,16 @@
     if (w === "tr-dir") { dir = id; return render(); }
     if (w === "tr-run") return runTranslate();
     if (w === "tr-copy" && trOut) { try { await navigator.clipboard.writeText(trOut); toast("Скопійовано"); } catch { toast("Не вдалося скопіювати", true); } }
-  });
+  };
+  root.addEventListener("click", onClick);
+  modal.addEventListener("click", onClick);
   root.addEventListener("input", e => {
     if (e.target.id !== "wk-notes") return;
     data.notes.text = e.target.value; noteDirty = true;
     q("#wk-notes-msg").textContent = "Зберігаю…";
     clearTimeout(noteTimer); noteTimer = setTimeout(saveNotes, 1500);
   });
-  root.addEventListener("submit", e => {
+  const onSubmit = e => {
     const f = e.target.closest("[data-bill]"); if (!f) return;
     e.preventDefault();
     const fd = new FormData(f), id = f.dataset.bill;
@@ -251,12 +311,15 @@
       if (!id) openId = null;
       toast("Збережено");
     });
-  });
+  };
+  root.addEventListener("submit", onSubmit);
+  modal.addEventListener("submit", onSubmit);
   dash.addEventListener("click", e => {
     const b = e.target.closest("[data-go]"); if (!b) return;
     const k = b.dataset.go;
+    if (b.dataset.id) return openModal(k, b.dataset.id);
     q(`.tab[data-tab="${k === "stats" ? "stats" : "work"}"]`).click();
-    if (k !== "stats") { view = k; openId = b.dataset.id || null; render(); }
+    if (k !== "stats") { view = k; openId = null; render(); }
   });
 
   addEventListener("beforeunload", e => { if (noteDirty) { e.preventDefault(); e.returnValue = ""; } });
