@@ -90,11 +90,23 @@
     }
     const scroll = {}; dash.querySelectorAll("[data-body]").forEach(x => scroll[x.dataset.body] = x.scrollTop);
     let stats = dash.querySelector("#db-stats");
-    dash.innerHTML = `<div class="db-col">${card("bills", "Законопроекти", "", b)}</div>
+    const mini = dash.querySelector(".db-mini"), focused = mini && mini.contains(document.activeElement) && document.activeElement;
+    dash.innerHTML = `<div class="db-col">${card("bills", "Законопроекти", "", b)}<div class="db-mini">
+        <div class="panel db-card"><div class="db-h"><b>Примітки</b><small id="wk-notes-msg"></small></div><div class="db-body"><textarea id="wk-notes" placeholder="Номери, дзвінки, думки…" disabled></textarea></div></div>
+        <div class="panel db-card"><div class="db-h"><b>Переклад</b><button type="button" data-tr="dir"></button></div><div class="db-body">
+          <textarea id="wk-tr-in" placeholder="Встав або напиши текст…"></textarea>
+          <div class="wk-out" id="wk-tr-out" hidden></div><small id="wk-tr-msg"></small>
+          <div class="wk-row"><button class="btn small" type="button" data-tr="run">Перекласти</button><button class="btn small ghost" type="button" data-tr="copy" hidden>Копіювати</button><a class="btn small ghost" id="wk-tr-g" target="_blank" rel="noopener" title="Відкрити в Google Перекладачі">Google ↗</a></div>
+        </div></div></div></div>
       <div class="db-col">${card("articles", "Статті", "", ar)}
       <div class="panel db-card"><div class="db-h"><b>Відвідування</b><small>7 днів</small><button type="button" data-go="stats">Детальніше →</button></div><div class="db-body db-stats" id="db-stats"></div></div></div>`;
     dash.querySelectorAll("[data-body]").forEach(x => x.scrollTop = scroll[x.dataset.body] || 0);
     if (stats) dash.querySelector("#db-stats").replaceWith(stats);
+    if (mini) { dash.querySelector(".db-mini").replaceWith(mini); if (focused) focused.focus(); }
+    const ta = q("#wk-notes");
+    if (data && !error) { ta.disabled = false; if (!noteDirty && document.activeElement !== ta) ta.value = data.notes.text || ""; }
+    else ta.disabled = true;
+    trUi();
   }
 
   function render() {
@@ -107,11 +119,10 @@
       return;
     }
     if (!data) { root.innerHTML = `<div class="panel st-msg">Завантаження…</div>`; return; }
-    root.innerHTML = `<div class="st-views" role="tablist">${Object.entries(views).map(([k, n]) =>
+    root.innerHTML = `<div class="st-views" role="tablist">${Object.entries(views).filter(([k]) => k !== "notes" && k !== "translate").map(([k, n]) =>
       `<button type="button" role="tab" data-view-w="${k}" aria-selected="${k === view}">${n}${k === "alerts" && fresh() ? `<span class="st-badge">${fresh()}</span>` : ""}</button>`).join("")}
       <span class="spacer"></span><button class="btn small ghost" type="button" data-w="reload">Оновити</button></div>
-      <div class="wk">${({ bills, alerts, articles, notes, translate })[view]()}</div>`;
-    if (view === "translate") bindTranslate();
+      <div class="wk">${({ bills, alerts, articles })[view]()}</div>`;
   }
 
   function bills() {
@@ -171,46 +182,51 @@
     </div>`; }).join("") || `<p class="wk-muted">Нових статей поки немає. Вони готуються о 12:00 і 19:00.</p>`}`;
   }
 
-  function notes() {
-    return `<div class="panel wk-card"><textarea id="wk-notes" class="wk-ta wk-notes" placeholder="Швидкі примітки: номери, дзвінки, думки…">${esc(data.notes.text)}</textarea><small class="wk-muted" id="wk-notes-msg">Зберігається автоматично</small></div>`;
-  }
   async function saveNotes() {
     clearTimeout(noteTimer); noteTimer = null;
     const text = data.notes.text, msg = () => q("#wk-notes-msg");
     try {
       await mutate("notes", v => { v.text = text; v.updatedAt = new Date().toISOString(); });
       noteDirty = !!noteTimer;
+      if (noteTimer) data.notes.text = q("#wk-notes").value;
       if (msg()) msg().textContent = "Збережено";
-    } catch (e) { if (msg()) msg().textContent = "Не вдалося зберегти: " + e.message; }
+    } catch (e) { if (msg()) msg().textContent = "Не збережено: " + e.message; }
   }
 
-  let dir = "uk-en", trText = "", trOut = "";
-  function translate() {
-    return `<div class="panel wk-card"><div class="wk-row">
-      ${[["uk-en", "UA → EN"], ["en-uk", "EN → UA"]].map(([k, n]) => `<button class="btn small${k === dir ? "" : " ghost"}" type="button" data-w="tr-dir" data-id="${k}">${n}</button>`).join("")}</div>
-      <textarea id="wk-tr-in" class="wk-ta" placeholder="Встав або напиши текст…">${esc(trText)}</textarea>
-      <div class="wk-row"><button class="btn small" type="button" data-w="tr-run">Перекласти</button>
-      <a class="btn small ghost" id="wk-tr-g" target="_blank" rel="noopener">Відкрити в Google Перекладачі ↗</a>
-      <button class="btn small ghost" type="button" data-w="tr-copy">Копіювати</button></div>
-      <div class="wk-out" id="wk-tr-out">${esc(trOut)}</div><small class="wk-muted" id="wk-tr-msg"></small></div>`;
+  let dir = "uk-en", trOut = "";
+  function trUi() {
+    const [s, t] = dir.split("-");
+    dash.querySelector('[data-tr="dir"]').textContent = dir === "uk-en" ? "UA → EN ⇄" : "EN → UA ⇄";
+    q("#wk-tr-g").href = `https://translate.google.com/?sl=${s}&tl=${t}&op=translate`;
+    q("#wk-tr-out").hidden = dash.querySelector('[data-tr="copy"]').hidden = !trOut;
+    q("#wk-tr-out").textContent = trOut;
   }
-  function gLink() {
-    const [s, t] = dir.split("-"); q("#wk-tr-g").href = `https://translate.google.com/?sl=${s}&tl=${t}&op=translate`;
-  }
-  function bindTranslate() { gLink(); q("#wk-tr-in").addEventListener("input", e => trText = e.target.value); }
   async function runTranslate() {
-    const msg = q("#wk-tr-msg"), out = q("#wk-tr-out");
-    if (!trText.trim()) return;
-    if (!("Translator" in self)) { msg.textContent = "Цей браузер не має вбудованого перекладача. Відкрийте в Chrome на комп'ютері або скористайтеся Google Перекладачем."; return; }
+    const msg = q("#wk-tr-msg"), text = q("#wk-tr-in").value;
+    if (!text.trim()) return;
+    if (!("Translator" in self)) { msg.textContent = "Цей браузер не має вбудованого перекладача, натисни «Google»."; return; }
     const [sourceLanguage, targetLanguage] = dir.split("-");
-    msg.textContent = "Перекладаю… (перший раз Chrome може завантажувати мовний пакет)";
+    msg.textContent = "Перекладаю…";
     try {
       const t = await Translator.create({ sourceLanguage, targetLanguage });
       const parts = [];
-      for (const line of trText.split("\n")) parts.push(line.trim() ? await t.translate(line) : "");
-      trOut = out.textContent = parts.join("\n"); msg.textContent = "";
-    } catch (e) { msg.textContent = "Вбудований перекладач не спрацював. Скористайтеся Google Перекладачем."; }
+      for (const line of text.split("\n")) parts.push(line.trim() ? await t.translate(line) : "");
+      trOut = parts.join("\n"); msg.textContent = ""; trUi();
+    } catch (e) { msg.textContent = "Перекладач не спрацював, натисни «Google»."; }
   }
+  dash.addEventListener("click", async e => {
+    const b = e.target.closest("[data-tr]"); if (!b) return;
+    if (b.dataset.tr === "dir") { dir = dir === "uk-en" ? "en-uk" : "uk-en"; trOut = ""; trUi(); }
+    if (b.dataset.tr === "run") runTranslate();
+    if (b.dataset.tr === "copy") { try { await navigator.clipboard.writeText(trOut); toast("Скопійовано"); } catch { toast("Не вдалося скопіювати", true); } }
+  });
+  dash.addEventListener("input", e => {
+    if (e.target.id === "wk-tr-in") { trOut = ""; return trUi(); }
+    if (e.target.id !== "wk-notes" || !data) return;
+    data.notes.text = e.target.value; noteDirty = true;
+    q("#wk-notes-msg").textContent = "Зберігаю…";
+    clearTimeout(noteTimer); noteTimer = setTimeout(saveNotes, 1500);
+  });
 
   // ---------- спливаюче вікно з деталями (дашборд) ----------
   const modal = document.createElement("dialog");
@@ -297,18 +313,9 @@
     if (w === "art-copy") {
       try { await navigator.clipboard.writeText(plain(data.articles.items.find(a => a.id === id))); toast("Скопійовано"); } catch { toast("Не вдалося скопіювати", true); }
     }
-    if (w === "tr-dir") { dir = id; return render(); }
-    if (w === "tr-run") return runTranslate();
-    if (w === "tr-copy" && trOut) { try { await navigator.clipboard.writeText(trOut); toast("Скопійовано"); } catch { toast("Не вдалося скопіювати", true); } }
   };
   root.addEventListener("click", onClick);
   modal.addEventListener("click", onClick);
-  root.addEventListener("input", e => {
-    if (e.target.id !== "wk-notes") return;
-    data.notes.text = e.target.value; noteDirty = true;
-    q("#wk-notes-msg").textContent = "Зберігаю…";
-    clearTimeout(noteTimer); noteTimer = setTimeout(saveNotes, 1500);
-  });
   const onSubmit = e => {
     const f = e.target.closest("[data-bill]"); if (!f) return;
     e.preventDefault();
@@ -335,7 +342,10 @@
     const k = b.dataset.go;
     if (b.dataset.id) return openModal(k, b.dataset.id);
     q(`.tab[data-tab="${k === "stats" ? "stats" : "work"}"]`).click();
-    if (k !== "stats") { view = k; openId = null; render(); }
+    if (k !== "stats") {
+      view = k; openId = null; render();
+      document.querySelectorAll(".a-top [data-tab]").forEach(x => x.setAttribute("aria-selected", x.dataset.tab === "dash"));
+    }
   };
   dash.addEventListener("click", onGo);
   alMenu.addEventListener("click", onGo);
