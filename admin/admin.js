@@ -77,7 +77,9 @@ async function gh(path, opts = {}) {
 async function readFile(kind) {
   const r = await gh(`/contents/${FILES[kind]}?ref=${encodeURIComponent(state.cfg.branch)}`);
   state.sha[kind] = r.sha;
-  return JSON.parse(fromB64(r.content));
+  // Файли понад 1 МБ Contents API віддає з порожнім content — читаємо їх через Blobs API (до 100 МБ)
+  const b64 = r.content || (await gh(`/git/blobs/${r.sha}`)).content;
+  return JSON.parse(fromB64(b64));
 }
 
 // Зберігає дані й одразу перебудовує сторінки сайту (статті, проєкти, sitemap, RSS)
