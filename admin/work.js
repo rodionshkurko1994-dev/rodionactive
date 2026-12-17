@@ -86,20 +86,25 @@
     else {
       b = data.bills.items.slice().sort((x, y) => (x.order ?? 1e9) - (y.order ?? 1e9)).map(x => row("bills", x.id, `№ ${esc(x.number)}${x.step ? ` · крок ${esc(x.step)}` : ""}`, x.error || x.status || x.lastStage || "Ще не перевірено", x.changedAt && Date.now() - new Date(x.changedAt) < 3 * 864e5)).join("") || `<span class="muted">Законопроектів поки немає.</span>`;
       const posted = new Set((window.__adminPosts() || []).map(p => p.sourceId).filter(Boolean));
-      ar = (data.articles.items || []).map(a => row("articles", a.id, `${esc(a.topic)}${posted.has(a.id) || data.articles.used[a.id] ? " · опубліковано" : ""}`, a.title)).join("") || `<span class="muted">Нових статей поки немає.</span>`;
+      ar = (data.articles.items || []).map(a => {
+        const done = posted.has(a.id), wait = !done && pending()[a.id];
+        const btn = done || data.articles.used[a.id] ? `<span class="db-done">✓ опубліковано</span>`
+          : `<button type="button" class="btn small db-pub" data-pub="${esc(a.id)}"${wait ? " disabled" : ""}>${wait ? "Публікується…" : "Опублікувати"}</button>`;
+        return `<div class="db-art">${row("articles", a.id, esc(a.topic), a.title)}${btn}</div>`;
+      }).join("") || `<span class="muted">Нових статей поки немає.</span>`;
     }
     const scroll = {}; dash.querySelectorAll("[data-body]").forEach(x => scroll[x.dataset.body] = x.scrollTop);
     let stats = dash.querySelector("#db-stats");
     const mini = dash.querySelector(".db-mini"), focused = mini && mini.contains(document.activeElement) && document.activeElement;
-    dash.innerHTML = `<div class="db-col">${card("bills", "Законопроекти", "", b)}<div class="db-mini">
+    dash.innerHTML = `<div class="db-col">${card("bills", "Законопроекти", "", b)}${card("articles", "Статті", "", ar)}</div>
+      <div class="db-col"><div class="panel db-card"><div class="db-h"><b>Відвідування</b><small>7 днів</small><button type="button" data-go="stats">Детальніше →</button></div><div class="db-body db-stats" id="db-stats"></div></div></div>
+      <div class="db-col db-mini">
         <div class="panel db-card"><div class="db-h"><b>Примітки</b><small id="wk-notes-msg"></small></div><div class="db-body"><textarea id="wk-notes" placeholder="Номери, дзвінки, думки…" disabled></textarea></div></div>
         <div class="panel db-card"><div class="db-h"><b>Переклад</b><button type="button" data-tr="dir"></button></div><div class="db-body">
           <textarea id="wk-tr-in" placeholder="Встав або напиши текст…"></textarea>
           <div class="wk-out" id="wk-tr-out" hidden></div><small id="wk-tr-msg"></small>
           <div class="wk-row"><button class="btn small" type="button" data-tr="run">Перекласти</button><button class="btn small ghost" type="button" data-tr="copy" hidden>Копіювати</button><a class="btn small ghost" id="wk-tr-g" target="_blank" rel="noopener" title="Відкрити в Google Перекладачі">Google ↗</a></div>
-        </div></div></div></div>
-      <div class="db-col">${card("articles", "Статті", "", ar)}
-      <div class="panel db-card"><div class="db-h"><b>Відвідування</b><small>7 днів</small><button type="button" data-go="stats">Детальніше →</button></div><div class="db-body db-stats" id="db-stats"></div></div></div>`;
+        </div></div></div>`;
     dash.querySelectorAll("[data-body]").forEach(x => x.scrollTop = scroll[x.dataset.body] || 0);
     if (stats) dash.querySelector("#db-stats").replaceWith(stats);
     if (mini) { dash.querySelector(".db-mini").replaceWith(mini); if (focused) focused.focus(); }
@@ -109,8 +114,47 @@
     trUi();
   }
 
+  // ---------- публікація статті кнопкою: запускає GitHub Action, далі чекаємо появи статті в posts.json ----------
+  const PEND = "rodionactive-publishing", WAIT = 10 * 60e3;
+  function pending() {
+    try { return Object.fromEntries(Object.entries(JSON.parse(localStorage.getItem(PEND) || "{}")).filter(x => Date.now() - x[1] < WAIT)); } catch { return {}; }
+  }
+  function setPending(id, on) {
+    const p = pending(); if (on) p[id] = Date.now(); else delete p[id];
+    try { localStorage.setItem(PEND, JSON.stringify(p)); } catch {}
+  }
+  let pollTimer = null;
+  function poll() {
+    if (pollTimer || !Object.keys(pending()).length) return;
+    pollTimer = setTimeout(async () => {
+      try {
+        const posts = await readFile("posts");
+        state.data.posts = posts;
+        for (const id of Object.keys(pending())) {
+          const p = posts.find(x => x.sourceId === id);
+          if (p) { setPending(id, false); toast(`Опубліковано: ${p.title}`); }
+        }
+      } catch {}
+      pollTimer = null; renderDash(); poll();
+    }, 15000);
+  }
+  async function publishArticle(id) {
+    const a = data.articles.items.find(x => x.id === id); if (!a || pending()[id]) return;
+    setPending(id, true); renderDash();
+    const { title, lead, metaDescription, tags, text, sources } = a;
+    try {
+      await gh(`/dispatches`, { method: "POST", body: JSON.stringify({ event_type: "publish-article", client_payload: { article: { id, title, lead, metaDescription, tags, text, sources } } }) });
+      toast("Публікацію запущено. За 3–5 хвилин стаття буде в блозі й у Telegram.");
+      poll();
+    } catch (e) { setPending(id, false); renderDash(); toast("Не вдалося запустити публікацію: " + e.message, true); }
+  }
+  dash.addEventListener("click", e => {
+    const b = e.target.closest("[data-pub]"); if (b) publishArticle(b.dataset.pub);
+  });
+
   function render() {
     renderDash();
+    poll();
     renderAlerts();
     if (error) {
       root.innerHTML = `<div class="panel st-msg"><b>${error.status === 0 ? "Спершу підключіть GitHub у «Налаштуваннях»." : esc(error.message)}</b>

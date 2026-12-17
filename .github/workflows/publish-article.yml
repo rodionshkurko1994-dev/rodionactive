@@ -1,0 +1,53 @@
+name: Публікація статті з адмінки
+
+# Запускається кнопкою «Опублікувати» на дашборді адмінки (repository_dispatch).
+# Робить те саме, що автопублікатор: tools/publish-article.mjs → коміт у main → пост у Telegram-канал.
+
+on:
+  repository_dispatch:
+    types: [publish-article]
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Залежності та браузер для обкладинки
+        run: |
+          npm ci --no-audit --no-fund
+          npm i --no-save --no-audit --no-fund marked@12.0.2 playwright@1
+          npx playwright install --with-deps chromium
+      - name: Публікація
+        env:
+          ARTICLE: ${{ toJSON(github.event.client_payload.article) }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          printf '%s' "$ARTICLE" > "$RUNNER_TEMP/article.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            git clean -qfd -e node_modules
+            code=0
+            node tools/publish-article.mjs "$RUNNER_TEMP/article.json" || code=$?
+            if [ "$code" = 3 ]; then echo "Ця стаття вже опублікована"; exit 0; fi
+            if [ "$code" != 0 ]; then exit "$code"; fi
+            slug=$(node -p 'require("./data/posts.json")[0].slug')
+            git add -A -- . ':!node_modules' ':!package.json' ':!package-lock.json'
+            git commit -q -m "Блог: $(node -p 'require("./data/posts.json")[0].title')"
+            if git push -q origin HEAD:main; then
+              gh workflow run telegram.yml --ref main -f slug="$slug"
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
