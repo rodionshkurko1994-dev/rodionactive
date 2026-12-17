@@ -1,0 +1,14 @@
+{
+  "name": "Rodionactive Адмінка",
+  "short_name": "Rodionactive",
+  "id": "/admin/",
+  "start_url": "/admin/",
+  "scope": "/admin/",
+  "display": "standalone",
+  "background_color": "#f4f5f9",
+  "theme_color": "#383e65",
+  "icons": [
+    { "src": "../assets/img/logo-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "../assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
