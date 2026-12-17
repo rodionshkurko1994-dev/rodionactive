@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-18",
+ "source": "claude",
+ "words": [
+  {
+   "word": "blanket",
+   "ipa": "/ˈblæŋkɪt/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "ковдра, плед",
+   "example": "Can I have another blanket? It's cold on this train.",
+   "example_uk": "Можна мені ще одну ковдру? У цьому поїзді холодно."
+  },
+  {
+   "word": "empty",
+   "ipa": "/ˈempti/",
+   "pos": "adjective",
+   "level": "A2",
+   "uk": "порожній",
+   "example": "My phone is charged, but the power bank is empty.",
+   "example_uk": "Телефон заряджений, а павербанк порожній."
+  },
+  {
+   "word": "leak",
+   "ipa": "/liːk/",
+   "pos": "verb",
+   "level": "B1",
+   "uk": "протікати, просочуватися",
+   "example": "The radiator started to leak in the middle of the night.",
+   "example_uk": "Батарея почала протікати посеред ночі."
+  },
+  {
+   "word": "curious",
+   "ipa": "/ˈkjʊəriəs/",
+   "pos": "adjective",
+   "level": "B1",
+   "uk": "допитливий, зацікавлений",
+   "example": "I'm curious how you learnt Polish so quickly.",
+   "example_uk": "Мені цікаво, як ти так швидко вивчив польську."
+  },
+  {
+   "word": "workaround",
+   "ipa": "/ˈwɜːkəraʊnd/",
+   "pos": "noun",
+   "level": "B2",
+   "uk": "обхідне рішення, спосіб обійти проблему",
+   "example": "We found a workaround until the developers fix the bug.",
+   "example_uk": "Ми знайшли обхідне рішення, поки розробники не виправлять помилку."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "What are you up to?",
+   "level": "A2",
+   "uk": "Чим займаєшся?",
+   "usage": "Коли невимушено питаєш, що людина робить або планує.",
+   "example": "What are you up to this weekend?",
+   "example_uk": "Які в тебе плани на ці вихідні?"
+  },
+  {
+   "phrase": "It doesn't matter.",
+   "level": "A2",
+   "uk": "Це не має значення.",
+   "usage": "Коли хочеш сказати, що щось неважливе або тебе не турбує.",
+   "example": "Bus or taxi? It doesn't matter to me.",
+   "example_uk": "Автобус чи таксі? Для мене це не має значення."
+  },
+  {
+   "phrase": "We're on the same page.",
+   "level": "B1",
+   "uk": "Ми однаково це розуміємо.",
+   "usage": "Коли підтверджуєш, що ви з кимось однаково бачите план чи ситуацію.",
+   "example": "Let's check the brief so we're on the same page.",
+   "example_uk": "Перегляньмо бриф, щоб ми однаково все розуміли."
+  },
+  {
+   "phrase": "It's out of my hands.",
+   "level": "B1",
+   "uk": "Це від мене не залежить.",
+   "usage": "Коли вирішення питання залежить уже від інших людей чи обставин.",
+   "example": "I've sent all the documents, so it's out of my hands.",
+   "example_uk": "Я надіслав усі документи, далі це від мене не залежить."
+  },
+  {
+   "phrase": "Let's not reinvent the wheel.",
+   "level": "B2",
+   "uk": "Не винаходьмо велосипед.",
+   "usage": "Коли пропонуєш скористатися готовим рішенням замість робити все з нуля.",
+   "example": "There's a good template already, let's not reinvent the wheel.",
+   "example_uk": "Уже є хороший шаблон, не винаходьмо велосипед."
+  }
+ ]
+}
