@@ -8,7 +8,7 @@
 })(typeof self !== "undefined" ? self : this, function (SiteServices, SiteTools, SiteArt) {
   "use strict";
 
-  const ASSET_V = "202612171250";
+  const ASSET_V = "202612171415";
   const SITE = {
     indexnow: "12cba8b8fd8282671bc005a053c7c109",
     name: "Rodionactive",
@@ -258,11 +258,13 @@ ${(p.tags || []).map(t => `<meta property="article:tag" content="${esc(t)}">`).j
       <h1 class="rise" style="--d:2">${esc(p.title)}</h1>
       ${p.excerpt && !leadRepeats ? `<p class="lead rise" style="--d:3">${esc(p.excerpt)}</p>` : ""}
     </header>
-    ${p.cover ? `<figure class="article-cover rise" style="--d:4"><img src="${esc(rel(p.cover))}" alt="${esc(p.title)}" fetchpriority="high" decoding="async"></figure>` : ""}
     <div class="post-layout">
+      <div class="post-main">
+      ${p.cover ? `<figure class="article-cover rise" style="--d:4"><img src="${esc(rel(p.cover))}" alt="${esc(p.title)}" fetchpriority="high" decoding="async"></figure>` : ""}
       <div class="prose">
 ${html}
         ${postEnd(p)}
+      </div>
       </div>
       ${aside.length ? `<aside class="post-aside" aria-labelledby="aside-title" data-fit-aside>
         <h2 id="aside-title" class="eyebrow">Інші статті</h2>

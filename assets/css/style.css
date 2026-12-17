@@ -373,10 +373,12 @@ figure.article-cover { margin: 0; }
 
 /* ---------- стаття: текст + превʼю інших статей справа ---------- */
 .post-layout { display: block; }
+.post-main { min-width: 0; max-width: 68ch; font-size: 1.08rem; }
+.post-main .article-cover + .prose { padding-top: 32px; }
 .post-aside { display: none; }
 @media (min-width: 1000px) {
   .post-layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(260px, 26vw, 330px); gap: clamp(40px, 4.5vw, 64px); align-items: start; }
-  .post-aside { display: grid; gap: 28px; align-content: start; padding-block: 40px 80px; }
+  .post-aside { display: grid; gap: 28px; align-content: start; padding-block: 0 80px; }
   .post-aside .eyebrow { margin: 0; font-family: var(--f-mono); font-size: var(--step--1); font-weight: 400; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
   .related { display: none; }
 }
@@ -1510,6 +1512,7 @@ a.art-tile:hover .art-tile-stage img { transform: rotate(-4deg) scale(1.04); }
 /* широкі екрани: стаття займає всю ширину */
 @media (min-width: 1440px) {
   .post-layout { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+  .post-main { max-width: none; }
   .prose { max-width: none; font-size: clamp(1.15rem, .72vw, 1.6rem); }
   .post-aside { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
   .post-aside .eyebrow { grid-column: 1 / -1; }
