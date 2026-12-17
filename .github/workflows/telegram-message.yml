@@ -6,6 +6,9 @@ on:
       text:
         description: "Текст поста для @rodionactive_online"
         required: true
+      edit_id:
+        description: "Номер наявного поста, якщо треба його відредагувати"
+        required: false
 
 permissions: {}
 
@@ -22,12 +25,16 @@ jobs:
         env:
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TEXT: ${{ inputs.text }}
+          EDIT_ID: ${{ inputs.edit_id }}
         run: |
           node -e '
-          fetch(`https://api.telegram.org/bot${process.env.TOKEN}/sendMessage`, {
+          const id = process.env.EDIT_ID;
+          const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+          const text = esc(process.env.TEXT.trim()) + "\n\n<a href=\"https://t.me/rodionactive_online\">Rodionactive</a>";
+          fetch(`https://api.telegram.org/bot${process.env.TOKEN}/${id ? "editMessageText" : "sendMessage"}`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ chat_id: "@rodionactive_online", text: process.env.TEXT, link_preview_options: { is_disabled: true } }),
+            body: JSON.stringify({ chat_id: "@rodionactive_online", message_id: id ? Number(id) : undefined, text, parse_mode: "HTML", link_preview_options: { is_disabled: true } }),
           }).then(r => r.json()).then(r => {
             if (!r.ok) { console.error("Telegram: " + r.description); process.exit(1); }
             console.log("https://t.me/rodionactive_online/" + r.result.message_id);
