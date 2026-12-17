@@ -254,11 +254,8 @@
   .db-bars u { display: block; width: 100%; background: var(--navy); border-radius: 4px 4px 0 0; min-height: 2px; }
   .db-bars small { font: 400 .65rem var(--f-mono); color: var(--muted); white-space: nowrap; }
   @media (max-width: 900px) { .dash { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; height: auto; min-height: 0; } .db-col { display: contents; } .db-card { max-height: 360px; } }
-  .xmas { display: none; position: fixed; right: 1.5vw; bottom: 0; height: min(58vh, 62vw); width: auto; z-index: 5; opacity: .3; pointer-events: none; }
+  .xmas { display: none; position: fixed; right: 1.5vw; bottom: 0; height: min(64vh, 66vw); width: auto; z-index: 5; opacity: .42; pointer-events: none; }
   #dash:not([hidden]) + .xmas { display: block; }
-  .xl { animation: xl 2.4s ease-in-out infinite; }
-  @keyframes xl { 0%, 100% { opacity: .3; filter: hue-rotate(0deg); } 50% { opacity: 1; filter: hue-rotate(70deg); } }
-  @media (prefers-reduced-motion: reduce) { .xl { animation: none; } }
   @media (max-width: 900px) { .xmas { height: 34vh; opacity: .22; } }
 </style>
 </head>
@@ -320,47 +317,7 @@
   <section id="work" class="stats-view" hidden></section>
 
   <section id="dash" class="dash"></section>
-  <svg class="xmas" viewBox="0 0 300 430" aria-hidden="true">
-    <rect x="134" y="376" width="32" height="44" rx="6" fill="#7a5137"/>
-    <path fill="#1f7a4d" d="M150 40 214 140 184 134 246 242 206 232 284 384Q150 410 16 384L94 232 54 242 116 134 86 140Z"/>
-    <path fill="#2b9a63" opacity=".55" d="M150 40 150 396Q80 398 16 384L94 232 54 242 116 134 86 140Z"/>
-    <path fill="#ffc94a" d="m150 6 10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3Z"/>
-    <g class="xl" style="color:#f26a2e;animation-delay:-1.95s;animation-duration:1.92s"><circle cx="137" cy="86" r="13" fill="currentColor" opacity=".28"/><circle cx="137" cy="86" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#ffc94a;animation-delay:-0.17s;animation-duration:2.61s"><circle cx="161" cy="90" r="13" fill="currentColor" opacity=".28"/><circle cx="161" cy="90" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#e5484d;animation-delay:-0.21s;animation-duration:1.95s"><circle cx="117" cy="127" r="13" fill="currentColor" opacity=".28"/><circle cx="117" cy="127" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#3fa9f5;animation-delay:-0.37s;animation-duration:2.16s"><circle cx="149" cy="134" r="13" fill="currentColor" opacity=".28"/><circle cx="149" cy="134" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#c77dff;animation-delay:-1.73s;animation-duration:2.43s"><circle cx="178" cy="136" r="13" fill="currentColor" opacity=".28"/><circle cx="178" cy="136" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#f26a2e;animation-delay:-2.58s;animation-duration:2.26s"><circle cx="139" cy="158" r="13" fill="currentColor" opacity=".28"/><circle cx="139" cy="158" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#ffc94a;animation-delay:-0.93s;animation-duration:3.11s"><circle cx="162" cy="159" r="13" fill="currentColor" opacity=".28"/><circle cx="162" cy="159" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#e5484d;animation-delay:-1.92s;animation-duration:2.40s"><circle cx="102" cy="197" r="13" fill="currentColor" opacity=".28"/><circle cx="102" cy="197" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#3fa9f5;animation-delay:-0.18s;animation-duration:2.13s"><circle cx="136" cy="188" r="13" fill="currentColor" opacity=".28"/><circle cx="136" cy="188" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#c77dff;animation-delay:-0.94s;animation-duration:2.74s"><circle cx="167" cy="195" r="13" fill="currentColor" opacity=".28"/><circle cx="167" cy="195" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#f26a2e;animation-delay:-2.38s;animation-duration:2.92s"><circle cx="192" cy="192" r="13" fill="currentColor" opacity=".28"/><circle cx="192" cy="192" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#ffc94a;animation-delay:-1.58s;animation-duration:3.20s"><circle cx="115" cy="237" r="13" fill="currentColor" opacity=".28"/><circle cx="115" cy="237" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#e5484d;animation-delay:-2.94s;animation-duration:1.99s"><circle cx="153" cy="232" r="13" fill="currentColor" opacity=".28"/><circle cx="153" cy="232" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#3fa9f5;animation-delay:-0.46s;animation-duration:2.58s"><circle cx="181" cy="241" r="13" fill="currentColor" opacity=".28"/><circle cx="181" cy="241" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#c77dff;animation-delay:-2.29s;animation-duration:2.72s"><circle cx="83" cy="271" r="13" fill="currentColor" opacity=".28"/><circle cx="83" cy="271" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#f26a2e;animation-delay:-2.09s;animation-duration:2.75s"><circle cx="125" cy="265" r="13" fill="currentColor" opacity=".28"/><circle cx="125" cy="265" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#ffc94a;animation-delay:-2.52s;animation-duration:3.31s"><circle cx="151" cy="267" r="13" fill="currentColor" opacity=".28"/><circle cx="151" cy="267" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#e5484d;animation-delay:-0.18s;animation-duration:2.92s"><circle cx="180" cy="271" r="13" fill="currentColor" opacity=".28"/><circle cx="180" cy="271" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#3fa9f5;animation-delay:-2.47s;animation-duration:2.26s"><circle cx="212" cy="277" r="13" fill="currentColor" opacity=".28"/><circle cx="212" cy="277" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#c77dff;animation-delay:-0.07s;animation-duration:2.54s"><circle cx="102" cy="309" r="13" fill="currentColor" opacity=".28"/><circle cx="102" cy="309" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#f26a2e;animation-delay:-0.18s;animation-duration:3.03s"><circle cx="130" cy="299" r="13" fill="currentColor" opacity=".28"/><circle cx="130" cy="299" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#ffc94a;animation-delay:-1.17s;animation-duration:3.19s"><circle cx="160" cy="301" r="13" fill="currentColor" opacity=".28"/><circle cx="160" cy="301" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#e5484d;animation-delay:-1.65s;animation-duration:3.21s"><circle cx="191" cy="305" r="13" fill="currentColor" opacity=".28"/><circle cx="191" cy="305" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#3fa9f5;animation-delay:-0.84s;animation-duration:2.46s"><circle cx="78" cy="345" r="13" fill="currentColor" opacity=".28"/><circle cx="78" cy="345" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#c77dff;animation-delay:-2.87s;animation-duration:2.04s"><circle cx="102" cy="345" r="13" fill="currentColor" opacity=".28"/><circle cx="102" cy="345" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#f26a2e;animation-delay:-0.70s;animation-duration:2.58s"><circle cx="130" cy="333" r="13" fill="currentColor" opacity=".28"/><circle cx="130" cy="333" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#ffc94a;animation-delay:-0.01s;animation-duration:2.47s"><circle cx="167" cy="334" r="13" fill="currentColor" opacity=".28"/><circle cx="167" cy="334" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#e5484d;animation-delay:-2.86s;animation-duration:2.90s"><circle cx="194" cy="339" r="13" fill="currentColor" opacity=".28"/><circle cx="194" cy="339" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#3fa9f5;animation-delay:-2.03s;animation-duration:1.89s"><circle cx="227" cy="340" r="13" fill="currentColor" opacity=".28"/><circle cx="227" cy="340" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#c77dff;animation-delay:-2.62s;animation-duration:3.08s"><circle cx="71" cy="371" r="13" fill="currentColor" opacity=".28"/><circle cx="71" cy="371" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#f26a2e;animation-delay:-0.31s;animation-duration:2.81s"><circle cx="98" cy="364" r="13" fill="currentColor" opacity=".28"/><circle cx="98" cy="364" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#ffc94a;animation-delay:-0.63s;animation-duration:2.06s"><circle cx="127" cy="358" r="13" fill="currentColor" opacity=".28"/><circle cx="127" cy="358" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#e5484d;animation-delay:-0.00s;animation-duration:2.04s"><circle cx="165" cy="358" r="13" fill="currentColor" opacity=".28"/><circle cx="165" cy="358" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#3fa9f5;animation-delay:-0.08s;animation-duration:3.20s"><circle cx="195" cy="364" r="13" fill="currentColor" opacity=".28"/><circle cx="195" cy="364" r="5.5" fill="currentColor"/></g>
-    <g class="xl" style="color:#c77dff;animation-delay:-0.76s;animation-duration:2.36s"><circle cx="236" cy="360" r="13" fill="currentColor" opacity=".28"/><circle cx="236" cy="360" r="5.5" fill="currentColor"/></g>
-  </svg>
+  <img class="xmas" src="xmas.svg?v=2" alt="" aria-hidden="true">
 
   <div class="a-main" id="workspace" hidden>
     <div id="gridView">
