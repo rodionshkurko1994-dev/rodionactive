@@ -1,0 +1,237 @@
+/* Rodionactive — вкладка «Робота»: законопроекти, сповіщення, статті, примітки, переклад.
+   Дані лежать у ПРИВАТНОМУ репозиторії rodionactive-data (цей репозиторій публічний, сюди їх класти не можна).
+   Доступ — тим самим токеном, що й у блогу. Файли: work/{bills,alerts,articles,notes}.json */
+(function () {
+  "use strict";
+  const REPO = "rodionactive-data";
+  const q = s => document.querySelector(s);
+  const root = q("#work");
+  const views = { bills: "Законопроекти", alerts: "Сповіщення", articles: "Статті", notes: "Примітки", translate: "Переклад" };
+  const empty = { bills: { items: [] }, alerts: { items: [] }, articles: { items: [], used: {} }, notes: { text: "" } };
+  let view = "bills", data = null, error = null, openId = null, loading = false, noteTimer = null, noteDirty = false, armed = null;
+
+  const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+  const when = iso => { const d = new Date(iso); return iso && !isNaN(d) ? d.toLocaleString("uk-UA", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : ""; };
+  const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
+
+  async function api(path, opts = {}) {
+    const r = await fetch(`https://api.github.com/repos/${state.cfg.owner}/${REPO}${path}`, {
+      cache: "no-store", ...opts,
+      headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${state.cfg.token}`, "X-GitHub-Api-Version": "2022-11-28" },
+    });
+    if (!r.ok) {
+      const e = new Error({ 401: "Токен недійсний або прострочений.", 403: "Токен не має права запису в rodionactive-data.", 404: "Немає доступу до rodionactive-data." }[r.status] || `GitHub відповів ${r.status}`);
+      e.status = r.status; throw e;
+    }
+    return r.json();
+  }
+  async function read(kind) {
+    let r;
+    try { r = await api(`/contents/work/${kind}.json`); }
+    catch (e) { if (e.status === 404) return { value: structuredClone(empty[kind]), sha: null }; throw e; }
+    const b64 = r.content || (await api(`/git/blobs/${r.sha}`)).content;
+    return { value: { ...structuredClone(empty[kind]), ...JSON.parse(fromB64(b64)) }, sha: r.sha };
+  }
+  // Зміна завжди накладається на свіжу версію файлу: у ці ж файли пишуть автоматизації.
+  let queue = Promise.resolve();
+  function mutate(kind, fn) {
+    const run = async () => {
+      for (let i = 0; i < 4; i++) {
+        const { value, sha } = await read(kind);
+        fn(value);
+        try {
+          await api(`/contents/work/${kind}.json`, { method: "PUT", body: JSON.stringify({ message: `Адмінка: ${views[kind].toLowerCase()}`, content: toB64(JSON.stringify(value, null, 1) + "\n"), ...(sha ? { sha } : {}) }) });
+          data[kind] = value; return value;
+        } catch (e) { if (e.status !== 409 && e.status !== 422) throw e; }
+      }
+      throw new Error("Файл постійно змінюється, спробуйте за хвилину.");
+    };
+    const p = queue.then(run); queue = p.catch(() => {}); return p;
+  }
+
+  async function load() {
+    if (loading) return;
+    error = null;
+    if (!state.cfg.token) { error = { status: 0 }; return render(); }
+    loading = true; if (!data) render();
+    try {
+      await api("");
+      const kinds = Object.keys(empty), all = await Promise.all(kinds.map(read));
+      data = Object.fromEntries(kinds.map((k, i) => [k, all[i].value]));
+    } catch (e) { error = e; }
+    loading = false; render();
+  }
+
+  const fresh = () => data ? data.alerts.items.filter(a => !a.seen).length : 0;
+  function render() {
+    if (error) {
+      root.innerHTML = `<div class="panel st-msg"><b>${error.status === 0 ? "Спершу підключіть GitHub у «Налаштуваннях»." : esc(error.message)}</b>
+        ${error.status === 404 || error.status === 403 ? `<span>1. Створіть приватний репозиторій <a href="https://github.com/new?name=${REPO}&visibility=private" target="_blank" rel="noopener">${REPO}</a> (з README).<br>2. Додайте його до токена адмінки: <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">налаштування токенів</a> → Edit → Repository access. Contents: Read and write.</span>` : ""}
+        <div><button class="btn small" type="button" data-w="reload">Перевірити ще раз</button></div></div>`;
+      return;
+    }
+    if (!data) { root.innerHTML = `<div class="panel st-msg">Завантаження…</div>`; return; }
+    root.innerHTML = `<div class="st-views" role="tablist">${Object.entries(views).map(([k, n]) =>
+      `<button type="button" role="tab" data-view-w="${k}" aria-selected="${k === view}">${n}${k === "alerts" && fresh() ? `<span class="st-badge">${fresh()}</span>` : ""}</button>`).join("")}
+      <span class="spacer"></span><button class="btn small ghost" type="button" data-w="reload">Оновити</button></div>
+      <div class="wk">${({ bills, alerts, articles, notes, translate })[view]()}</div>`;
+    if (view === "translate") bindTranslate();
+  }
+
+  function bills() {
+    const list = data.bills.items.slice().sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9));
+    return `<div><button class="btn small" type="button" data-w="bill-new">+ Додати законопроект</button></div>
+    ${openId === "new" ? `<div class="panel wk-card">${billForm({})}</div>` : ""}
+    ${list.map((x, i) => `<div class="panel wk-card">
+      <div class="wk-top"><b>№ ${esc(x.number)}</b>${x.step ? `<span class="ld-tag">Крок ${esc(x.step)}</span>` : ""}${x.changedAt && Date.now() - new Date(x.changedAt) < 3 * 864e5 ? `<span class="st-badge">Новий стан</span>` : ""}
+        <span class="spacer"></span>
+        <button class="btn small ghost" type="button" data-w="bill-move" data-id="${esc(x.id)}" data-d="-1" ${i ? "" : "disabled"} aria-label="Вище">↑</button>
+        <button class="btn small ghost" type="button" data-w="bill-move" data-id="${esc(x.id)}" data-d="1" ${i < list.length - 1 ? "" : "disabled"} aria-label="Нижче">↓</button>
+        <button class="btn small ghost" type="button" data-w="bill-open" data-id="${esc(x.id)}">${openId === x.id ? "Згорнути" : "Відкрити"}</button></div>
+      ${x.status || x.lastStage ? `<div class="wk-status">${esc(x.status || x.lastStage)}</div>` : ""}
+      ${x.error ? `<div class="st-warn">${esc(x.error)}</div>` : ""}
+      <small class="wk-muted">${[x.lastStageDate && esc(x.lastStageDate), x.checkedAt && "перевірено " + when(x.checkedAt)].filter(Boolean).join(" · ")}</small>
+      ${openId === x.id ? `${x.title ? `<p class="wk-p">${esc(x.title)}</p>` : ""}
+        ${x.prevStatus && x.changedAt ? `<small class="wk-muted">Було: ${esc(x.prevStatus)} · змінено ${when(x.changedAt)}</small>` : ""}
+        ${billForm(x)}
+        ${(x.history || []).length ? `<div><div class="wk-lbl">Дати та стан проходження</div><table class="st-table wk-hist">${x.history.map(h => `<tr><td>${esc(h.date)}</td><td>${esc(h.stage)}</td></tr>`).join("")}</table></div>` : ""}` : ""}
+    </div>`).join("") || `<p class="wk-muted">Законопроектів поки немає.</p>`}`;
+  }
+  function billForm(x) {
+    const link = safeUrl(x.url || x.foundUrl);
+    return `<form class="wk-form" data-bill="${esc(x.id || "")}">
+      <div class="row"><label class="field"><span class="lbl">Номер</span><input type="text" name="number" value="${esc(x.number)}" required></label>
+      <label class="field"><span class="lbl">Крок Плану України</span><input type="text" name="step" value="${esc(x.step)}"></label></div>
+      <label class="field"><span class="lbl">Посилання на картку на сайті Ради</span><input type="url" name="url" value="${esc(x.url)}" placeholder="https://itd.rada.gov.ua/billInfo/Bills/Card/…">${link ? `<small><a href="${esc(link)}" target="_blank" rel="noopener">Відкрити картку ↗</a></small>` : ""}</label>
+      <label class="field"><span class="lbl">Позиція ЄК</span><textarea name="ecPosition" class="wk-ta">${esc(x.ecPosition)}</textarea></label>
+      <div class="wk-row"><button class="btn small">${x.id ? "Зберегти" : "Додати"}</button>${x.id ? `<button class="btn small danger" type="button" data-w="bill-del" data-id="${esc(x.id)}">${armed === x.id ? "Точно видалити?" : "Видалити"}</button>` : `<button class="btn small ghost" type="button" data-w="bill-new">Скасувати</button>`}</div>
+    </form>`;
+  }
+
+  function alerts() {
+    const list = data.alerts.items.slice().sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+    return `${fresh() ? `<div><button class="btn small" type="button" data-w="alerts-seen">Позначити всі прочитаними</button></div>` : ""}
+    ${list.map(a => `<div class="panel wk-card${a.seen ? "" : " wk-new"}">
+      <div class="wk-top"><b>№ ${esc(a.number)}</b>${a.regDate ? `<small class="wk-muted">від ${esc(a.regDate)}</small>` : ""}${(a.steps || []).map(s => `<span class="ld-tag" title="${esc(s.name)}">Крок ${esc(s.step)}</span>`).join("")}<span class="spacer"></span>
+        <button class="btn small danger" type="button" data-w="alert-del" data-id="${esc(a.id)}">${armed === a.id ? "Точно видалити?" : "Видалити"}</button></div>
+      <p class="wk-p">${esc(a.title)}</p>
+      ${a.reason ? `<small class="wk-muted">${esc(a.reason)}</small>` : ""}
+      <small class="wk-muted">${esc(a.initiator)} ${safeUrl(a.url) ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">Картка на сайті Ради ↗</a>` : ""}</small>
+    </div>`).join("") || `<p class="wk-muted">Сповіщень немає. Нові законопроекти перевіряються по буднях о 09:00 і 12:00.</p>`}`;
+  }
+
+  const plain = a => (a.title ? a.title + "\n\n" : "") + String(a.text || "").replace(/^##\s*/gm, "");
+  function articles() {
+    const d = data.articles, posted = new Set((window.__adminPosts() || []).map(p => p.sourceId).filter(Boolean));
+    return `${d.updatedAt ? `<small class="wk-muted">Оновлено ${when(d.updatedAt)}</small>` : ""}
+    ${(d.items || []).map(a => { const done = posted.has(a.id) || d.used[a.id]; return `<div class="panel wk-card">
+      <div class="wk-top"><span class="ld-tag">${esc(a.topic)}</span>${done ? `<span class="ld-tag ok">Опубліковано</span>` : ""}</div>
+      <b>${esc(a.title)}</b><p class="wk-p wk-muted">${esc(a.lead)}</p>
+      <div class="wk-row"><button class="btn small" type="button" data-w="art-open" data-id="${esc(a.id)}">${openId === a.id ? "Згорнути" : "Читати"}</button>
+        <button class="btn small ghost" type="button" data-w="art-copy" data-id="${esc(a.id)}">Копіювати текст</button>
+        ${posted.has(a.id) ? "" : `<button class="btn small ghost" type="button" data-w="art-used" data-id="${esc(a.id)}">${d.used[a.id] ? "Зняти позначку" : "Позначити опублікованою"}</button>`}</div>
+      ${openId === a.id ? `<div class="prose wk-body">${DOMPurify.sanitize(marked.parse(String(a.text || "")))}</div>
+        ${(a.sources || []).length ? `<div><div class="wk-lbl">Джерела</div><ol>${a.sources.filter(s => safeUrl(s.url)).map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name || s.url)}</a></li>`).join("")}</ol></div>` : ""}` : ""}
+    </div>`; }).join("") || `<p class="wk-muted">Нових статей поки немає. Вони готуються о 12:00 і 19:00.</p>`}`;
+  }
+
+  function notes() {
+    return `<div class="panel wk-card"><textarea id="wk-notes" class="wk-ta wk-notes" placeholder="Швидкі примітки: номери, дзвінки, думки…">${esc(data.notes.text)}</textarea><small class="wk-muted" id="wk-notes-msg">Зберігається автоматично</small></div>`;
+  }
+  async function saveNotes() {
+    clearTimeout(noteTimer); noteTimer = null;
+    const text = data.notes.text, msg = () => q("#wk-notes-msg");
+    try {
+      await mutate("notes", v => { v.text = text; v.updatedAt = new Date().toISOString(); });
+      noteDirty = !!noteTimer;
+      if (msg()) msg().textContent = "Збережено";
+    } catch (e) { if (msg()) msg().textContent = "Не вдалося зберегти: " + e.message; }
+  }
+
+  let dir = "uk-en", trText = "", trOut = "";
+  function translate() {
+    return `<div class="panel wk-card"><div class="wk-row">
+      ${[["uk-en", "UA → EN"], ["en-uk", "EN → UA"]].map(([k, n]) => `<button class="btn small${k === dir ? "" : " ghost"}" type="button" data-w="tr-dir" data-id="${k}">${n}</button>`).join("")}</div>
+      <textarea id="wk-tr-in" class="wk-ta" placeholder="Встав або напиши текст…">${esc(trText)}</textarea>
+      <div class="wk-row"><button class="btn small" type="button" data-w="tr-run">Перекласти</button>
+      <a class="btn small ghost" id="wk-tr-g" target="_blank" rel="noopener">Відкрити в Google Перекладачі ↗</a>
+      <button class="btn small ghost" type="button" data-w="tr-copy">Копіювати</button></div>
+      <div class="wk-out" id="wk-tr-out">${esc(trOut)}</div><small class="wk-muted" id="wk-tr-msg"></small></div>`;
+  }
+  function gLink() {
+    const [s, t] = dir.split("-"); q("#wk-tr-g").href = `https://translate.google.com/?sl=${s}&tl=${t}&op=translate`;
+  }
+  function bindTranslate() { gLink(); q("#wk-tr-in").addEventListener("input", e => trText = e.target.value); }
+  async function runTranslate() {
+    const msg = q("#wk-tr-msg"), out = q("#wk-tr-out");
+    if (!trText.trim()) return;
+    if (!("Translator" in self)) { msg.textContent = "Цей браузер не має вбудованого перекладача. Відкрийте в Chrome на комп'ютері або скористайтеся Google Перекладачем."; return; }
+    const [sourceLanguage, targetLanguage] = dir.split("-");
+    msg.textContent = "Перекладаю… (перший раз Chrome може завантажувати мовний пакет)";
+    try {
+      const t = await Translator.create({ sourceLanguage, targetLanguage });
+      const parts = [];
+      for (const line of trText.split("\n")) parts.push(line.trim() ? await t.translate(line) : "");
+      trOut = out.textContent = parts.join("\n"); msg.textContent = "";
+    } catch (e) { msg.textContent = "Вбудований перекладач не спрацював. Скористайтеся Google Перекладачем."; }
+  }
+
+  async function act(fn) { try { await fn(); } catch (e) { toast(e.message, true); } render(); }
+  function confirmed(id) {
+    if (armed === id) { armed = null; return true; }
+    armed = id; render(); setTimeout(() => { if (armed === id) { armed = null; if (view !== "notes") render(); } }, 3500); return false;
+  }
+  root.addEventListener("click", async e => {
+    const v = e.target.closest("[data-view-w]");
+    if (v) { view = v.dataset.viewW; openId = null; armed = null; return render(); }
+    const b = e.target.closest("[data-w]"); if (!b) return;
+    const id = b.dataset.id, w = b.dataset.w;
+    if (w === "reload") { if (noteDirty) await saveNotes(); return load(); }
+    if (w === "bill-new") { openId = openId === "new" ? null : "new"; return render(); }
+    if (w === "bill-open" || w === "art-open") { openId = openId === id ? null : id; return render(); }
+    if (w === "bill-del") { if (confirmed(id)) act(() => mutate("bills", d => { d.items = d.items.filter(x => x.id !== id); })); return; }
+    if (w === "alert-del") { if (confirmed(id)) act(() => mutate("alerts", d => { d.items = d.items.filter(x => x.id !== id); })); return; }
+    if (w === "alerts-seen") return act(() => mutate("alerts", d => d.items.forEach(x => { x.seen = true; })));
+    if (w === "bill-move") return act(() => mutate("bills", d => {
+      d.items.sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9));
+      const i = d.items.findIndex(x => x.id === id), j = i + Number(b.dataset.d);
+      if (i < 0 || j < 0 || j >= d.items.length) return;
+      [d.items[i], d.items[j]] = [d.items[j], d.items[i]];
+      d.items.forEach((x, n) => { x.order = (n + 1) * 10; });
+    }));
+    if (w === "art-used") return act(() => mutate("articles", d => { if (d.used[id]) delete d.used[id]; else d.used[id] = new Date().toISOString(); }));
+    if (w === "art-copy") {
+      try { await navigator.clipboard.writeText(plain(data.articles.items.find(a => a.id === id))); toast("Скопійовано"); } catch { toast("Не вдалося скопіювати", true); }
+    }
+    if (w === "tr-dir") { dir = id; return render(); }
+    if (w === "tr-run") return runTranslate();
+    if (w === "tr-copy" && trOut) { try { await navigator.clipboard.writeText(trOut); toast("Скопійовано"); } catch { toast("Не вдалося скопіювати", true); } }
+  });
+  root.addEventListener("input", e => {
+    if (e.target.id !== "wk-notes") return;
+    data.notes.text = e.target.value; noteDirty = true;
+    q("#wk-notes-msg").textContent = "Зберігаю…";
+    clearTimeout(noteTimer); noteTimer = setTimeout(saveNotes, 1500);
+  });
+  root.addEventListener("submit", e => {
+    const f = e.target.closest("[data-bill]"); if (!f) return;
+    e.preventDefault();
+    const fd = new FormData(f), id = f.dataset.bill;
+    const patch = { number: fd.get("number").trim(), step: fd.get("step").trim(), url: fd.get("url").trim(), ecPosition: fd.get("ecPosition") };
+    if (!patch.number) return toast("Вкажіть номер законопроекту", true);
+    if (patch.url && !/^https?:\/\/([^/\s]+\.)?rada\.gov\.ua\//i.test(patch.url)) return toast("Посилання має вести на сайт rada.gov.ua", true);
+    f.querySelector("button").disabled = true;
+    act(async () => {
+      await mutate("bills", d => {
+        const x = d.items.find(b => b.id === id);
+        if (id && x) { if (patch.url !== (x.url || "")) { x.error = ""; x.checkedAt = ""; } Object.assign(x, patch); }
+        else if (!id) d.items.push({ id: uid(), ...patch, created: new Date().toISOString(), order: Math.max(0, ...d.items.map(b => b.order || 0)) + 10 });
+      });
+      if (!id) openId = null;
+      toast("Збережено");
+    });
+  });
+  addEventListener("beforeunload", e => { if (noteDirty) { e.preventDefault(); e.returnValue = ""; } });
+
+  window.AdminWork = { show: () => { if (!noteDirty) load(); else render(); } };
+})();

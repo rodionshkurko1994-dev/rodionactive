@@ -155,6 +155,23 @@
   .ld-dl div { display: grid; gap: 2px; } .ld-dl dt { font: 500 .72rem var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); } .ld-dl dd { margin: 0; }
   @media (max-width: 900px) { .st-grid2 { grid-template-columns: 1fr; } .ld-item summary { grid-template-columns: 1fr auto; } .ld-dl { grid-template-columns: 1fr; } }
   @media (max-width: 900px) { .st-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .st-grid3 { grid-template-columns: 1fr; } }
+  .wk { display: grid; gap: 14px; max-width: 900px; }
+  .wk-card { padding: 16px 18px; display: grid; gap: 10px; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  .wk-new { box-shadow: inset 3px 0 0 var(--orange); }
+  .wk-top, .wk-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .wk-top .spacer { flex: 1; }
+  .wk-status { font-weight: 500; color: var(--navy); }
+  .wk-muted { color: var(--muted); }
+  .wk-p { margin: 0; overflow-wrap: anywhere; }
+  .wk-lbl { font: 500 .75rem var(--f-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 6px; }
+  .wk-hist td:first-child { white-space: nowrap; width: 100px; }
+  .wk-form { display: grid; gap: 12px; }
+  textarea.wk-ta { font-family: var(--f-body); min-height: 110px; }
+  textarea.wk-notes { min-height: 50vh; }
+  .wk-out { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 60px; background: var(--mist); border-radius: 10px; padding: 12px; }
+  .wk-body { max-width: none; overflow-wrap: anywhere; }
+  .btn:disabled { opacity: .4; }
+  @media (max-width: 700px) { .tabs { flex-wrap: wrap; border-radius: 20px; } }
 </style>
 </head>
 <body>
@@ -166,6 +183,7 @@
       <button class="tab" role="tab" aria-selected="false" data-tab="projects">Портфоліо</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="stats">Статистика</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="leads">Заявки</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="work">Робота</button>
     </div>
     <span class="spacer"></span>
     <span class="status" id="status">Не підключено</span>
@@ -203,6 +221,8 @@
 
   <section id="stats" class="stats-view" hidden></section>
 
+  <section id="work" class="stats-view" hidden></section>
+
   <div class="a-main" id="workspace">
     <aside class="panel">
       <div class="list-head"><b id="listTitle">Пости</b><button class="btn small" id="newItem" type="button">+ Новий</button></div>
@@ -222,6 +242,7 @@
 <script src="../assets/js/art.js?v=202611301250"></script>
 <script src="../assets/js/build.js?v=202611301250"></script>
 <script src="stats.js?v=202611261720"></script>
-<script src="admin.js?v=202612171050"></script>
+<script src="admin.js?v=202612171110"></script>
+<script src="work.js?v=202612171110"></script>
 </body>
 </html>

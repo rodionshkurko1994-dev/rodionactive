@@ -479,13 +479,16 @@ $("#logout").addEventListener("click", async () => {
 window.__adminPosts = () => state.data.posts || [];
 document.querySelectorAll("[data-tab]").forEach(t => t.addEventListener("click", () => {
   const isStats = t.dataset.tab === "stats" || t.dataset.tab === "leads";
-  const statsOpen = !$("#stats").hidden;
+  const statsOpen = !$("#stats").hidden || !$("#work").hidden;
   if (!isStats && t.dataset.tab === state.tab && !statsOpen) return;
   if (state.dirty && !leaveOk()) return;
   document.querySelectorAll("[data-tab]").forEach(x => x.setAttribute("aria-selected", x === t));
+  const isWork = t.dataset.tab === "work";
   $("#stats").hidden = !isStats;
-  $("#workspace").hidden = isStats;
-  $("#bannerBox").hidden = isStats;
+  $("#work").hidden = !isWork;
+  $("#workspace").hidden = isStats || isWork;
+  $("#bannerBox").hidden = isStats || isWork;
+  if (isWork) { window.AdminWork && AdminWork.show(); return; }
   if (isStats) { window.AdminStats && AdminStats.show(t.dataset.tab === "leads" ? "leads" : "visits"); return; }
   state.tab = t.dataset.tab;
   state.current = null; state.draft = null; state.dirty = false;
