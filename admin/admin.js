@@ -218,25 +218,30 @@ function renderBanner() {
   box.querySelector("[data-open-settings]")?.addEventListener("click", () => openSettings());
 }
 
+let pageViewMap = null;
+const EYE = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
 function renderList() {
   const list = state.data[state.tab];
   if (!list) return;
-  $("#listTitle").textContent = state.tab === "posts" ? "Пости" : "Проєкти";
+  const isPost = state.tab === "posts";
+  $("#listTitle").textContent = isPost ? "Статті" : "Проєкти";
+  $("#listCount").textContent = list.length || "";
   const sorted = list.map((x, i) => [x, i]).sort((a, b) => (b[0].date || "").localeCompare(a[0].date || ""));
   $("#items").innerHTML = sorted.length ? sorted.map(([x, i]) => `
-    <li><button class="item" data-i="${i}" aria-current="${state.current === i}">
-      <strong>${esc(x.title || "Без назви")}</strong>
-      <small><span>${fmtDate(x.date)}</span>${state.tab === "projects" ? `<span>${esc(x.category)}</span>` : ""}${x.draft ? '<span class="tag-draft">чернетка</span>' : ""}</small>
-    </button></li>`).join("") : `<li class="empty" style="padding:16px">Поки порожньо. Натисніть «+ Новий».</li>`;
+    <li><button class="cc" type="button" data-i="${i}" title="${esc(x.title)}">
+      <span class="cc-img">${x.cover ? `<img src="${esc(previewSrc(x.cover))}" alt="" loading="lazy">` : ""}${x.draft ? "<em>чернетка</em>" : ""}</span>
+      <span class="cc-txt"><strong>${esc(x.title || "Без назви")}</strong>
+        <small title="Перегляди за весь час">${EYE}${pageViewMap ? (pageViewMap[`/${isPost ? "blog" : "portfolio"}/${x.slug}/`] || 0).toLocaleString("uk-UA") : "—"}</small></span>
+    </button></li>`).join("") : `<li class="empty">Поки порожньо. Натисніть «+ Новий».</li>`;
 }
 
-function renderEmptyEditor() {
-  $("#editorPanel").innerHTML = `<div class="empty-editor">
-    <h2>${state.tab === "posts" ? "Оберіть пост" : "Оберіть проєкт"}</h2>
-    <p>Виберіть запис зліва, щоб редагувати, або створіть новий.</p>
-    <button class="btn" type="button" data-new>${state.tab === "posts" ? "Написати пост" : "Додати проєкт"} <span class="arr">→</span></button>
-  </div>`;
-  $("[data-new]").addEventListener("click", newItem);
+async function loadViews() {
+  const S = window.AdminStats, btn = $("#viewsLogin");
+  if (!S) return;
+  if (!S.signedIn()) { pageViewMap = null; btn.hidden = false; S.prepare(); return; }
+  btn.hidden = true;
+  try { pageViewMap = await S.pageViews(); renderList(); }
+  catch { btn.hidden = false; S.prepare(); }
 }
 
 function field(id, label, value, { type = "text", hint = "", attrs = "" } = {}) {
@@ -245,7 +250,8 @@ function field(id, label, value, { type = "text", hint = "", attrs = "" } = {}) 
 
 function renderEditor() {
   const d = state.draft, isPost = state.tab === "posts", isNew = state.current === -1;
-  if (!d) return renderEmptyEditor();
+  $("#gridView").hidden = !!d; $("#editView").hidden = !d;
+  if (!d) { $("#editorPanel").innerHTML = ""; return; }
   $("#editorPanel").innerHTML = `
   <form class="editor" id="form" autocomplete="off">
     <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
@@ -303,6 +309,7 @@ function renderEditor() {
 function renderAll() {
   if (state.tab === "dash") { if (window.AdminWork && AdminWork.dash && !$("#dash").hidden) AdminWork.dash(); return; }
   renderList(); renderEditor();
+  if (!state.draft) loadViews();
 }
 
 // ---------- редактор ----------
@@ -484,7 +491,7 @@ window.__adminPosts = () => state.data.posts || [];
 document.querySelectorAll("[data-tab]").forEach(t => t.addEventListener("click", () => {
   const isStats = t.dataset.tab === "stats" || t.dataset.tab === "leads";
   const statsOpen = !$("#stats").hidden || !$("#work").hidden || !$("#dash").hidden;
-  if (!isStats && t.dataset.tab === state.tab && !statsOpen) return;
+  if (!isStats && t.dataset.tab === state.tab && !statsOpen && !state.draft) return;
   if (state.dirty && !leaveOk()) return;
   document.querySelectorAll("[data-tab]").forEach(x => x.setAttribute("aria-selected", x === t));
   const isWork = t.dataset.tab === "work", isDash = t.dataset.tab === "dash";
@@ -506,6 +513,14 @@ $("#items").addEventListener("click", e => {
   openItem(Number(b.dataset.i));
 });
 $("#newItem").addEventListener("click", newItem);
+$("#backToGrid").addEventListener("click", () => {
+  if (state.dirty && !leaveOk()) return;
+  state.current = null; state.draft = null; state.dirty = false;
+  renderAll();
+});
+$("#viewsLogin").addEventListener("click", async () => {
+  try { await AdminStats.signIn(); loadViews(); } catch (e) { toast(e.message, true); }
+});
 addEventListener("beforeunload", e => { if (state.dirty) { e.preventDefault(); e.returnValue = ""; } });
 
 connect();

@@ -176,6 +176,18 @@
     }
   }
 
+  // ---------- перегляди по сторінках за весь час (картки блогу й портфоліо) ----------
+  let viewsCache = null;
+  async function pageViews() {
+    if (!signedIn()) return null;
+    if (viewsCache && Date.now() - viewsCache.at < 3e5) return viewsCache.map;
+    const j = await ga({ requests: [{ dateRanges: [{ startDate: "2020-01-01", endDate: "today" }], dimensions: [{ name: "pagePath" }], metrics: [{ name: "screenPageViews" }], limit: 10000 }] });
+    const map = {};
+    rowsOf((j.reports || [])[0]).forEach(r => { const k = norm(r.d[0]); map[k] = (map[k] || 0) + r.m[0]; });
+    viewsCache = { at: Date.now(), map };
+    return map;
+  }
+
   // ---------- Search Console ----------
   async function loadSearch() {
     const end = new Date(); const start = new Date(); start.setDate(start.getDate() - (state.days - 1));
@@ -489,7 +501,9 @@
   }
 
   window.AdminStats = {
-    mini,
+    mini, pageViews, signedIn,
+    prepare: () => loadGis().then(initClient).catch(() => {}),
+    signIn: async () => { await loadGis(); await signIn(); },
     show(view) {
       if (!$s("#stats .st-head")) shell();
       if (view && view !== state.view) setView(view); else load();
