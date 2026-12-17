@@ -1,0 +1,35 @@
+name: Пост у Telegram
+
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: "Текст поста для @rodionactive_online"
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: telegram
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Публікація в канал
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TEXT: ${{ inputs.text }}
+        run: |
+          node -e '
+          fetch(`https://api.telegram.org/bot${process.env.TOKEN}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ chat_id: "@rodionactive_online", text: process.env.TEXT, link_preview_options: { is_disabled: true } }),
+          }).then(r => r.json()).then(r => {
+            if (!r.ok) { console.error("Telegram: " + r.description); process.exit(1); }
+            console.log("https://t.me/rodionactive_online/" + r.result.message_id);
+          }).catch(() => { console.error("Помилка запиту до Telegram"); process.exit(1); });
+          '
