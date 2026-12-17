@@ -62,29 +62,44 @@
     loading = false; render();
   }
 
+  const row = (k, id, top, text, mark) => `<button type="button" class="db-row${mark ? " db-new" : ""}" data-go="${k}" data-id="${esc(id)}"><small>${top}</small><span>${esc(text)}</span></button>`;
+  const al = q("#alerts"), alBtn = al.querySelector(".al-btn"), alMenu = q("#al-menu");
+  function renderAlerts() {
+    const n = fresh(), badge = alBtn.querySelector(".st-badge");
+    badge.hidden = !n; badge.textContent = n;
+    let html = `<span class="muted">${error ? esc(error.status === 0 ? "Підключіть GitHub у «Налаштуваннях»." : error.message) : "Завантаження…"}</span>`;
+    if (data && !error) html = data.alerts.items.slice().sort((x, y) => String(y.createdAt || "").localeCompare(String(x.createdAt || ""))).map(a => row("alerts", a.id, `№ ${esc(a.number)}${(a.steps || []).length ? ` · крок ${esc(a.steps.map(s => s.step).join(", "))}` : ""}`, a.title, !a.seen)).join("") || `<span class="muted">Сповіщень немає.</span>`;
+    const top = (alMenu.querySelector(".al-list") || {}).scrollTop || 0;
+    alMenu.innerHTML = `<div class="al-h"><b>Нові законопроекти</b><button type="button" data-go="alerts">Усі →</button></div><div class="al-list">${html}</div>`;
+    alMenu.querySelector(".al-list").scrollTop = top;
+  }
+  const toggleAlerts = open => { alMenu.hidden = !open; alBtn.setAttribute("aria-expanded", open); };
+  alBtn.addEventListener("click", () => { toggleAlerts(alMenu.hidden); if (!data && !loading) load(); });
+  document.addEventListener("click", e => { if (!alMenu.hidden && e.composedPath().indexOf(al) < 0) toggleAlerts(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") toggleAlerts(false); });
+
   const fresh = () => data ? data.alerts.items.filter(a => !a.seen).length : 0;
   function renderDash() {
     const card = (k, title, meta, html) => `<div class="panel db-card"><div class="db-h"><b>${title}</b>${meta}<button type="button" data-go="${k}">Усі →</button></div><div class="db-body" data-body="${k}">${html}</div></div>`;
-    let b, ar, al;
-    if (error || !data) b = ar = al = `<span class="muted">${error ? esc(error.status === 0 ? "Підключіть GitHub у «Налаштуваннях»." : error.message) : "Завантаження…"}</span>`;
+    let b, ar;
+    if (error || !data) b = ar = `<span class="muted">${error ? esc(error.status === 0 ? "Підключіть GitHub у «Налаштуваннях»." : error.message) : "Завантаження…"}</span>`;
     else {
-      const row = (k, id, top, text, mark) => `<button type="button" class="db-row${mark ? " db-new" : ""}" data-go="${k}" data-id="${esc(id)}"><small>${top}</small><span>${esc(text)}</span></button>`;
       b = data.bills.items.slice().sort((x, y) => (x.order ?? 1e9) - (y.order ?? 1e9)).map(x => row("bills", x.id, `№ ${esc(x.number)}${x.step ? ` · крок ${esc(x.step)}` : ""}`, x.error || x.status || x.lastStage || "Ще не перевірено", x.changedAt && Date.now() - new Date(x.changedAt) < 3 * 864e5)).join("") || `<span class="muted">Законопроектів поки немає.</span>`;
       const posted = new Set((window.__adminPosts() || []).map(p => p.sourceId).filter(Boolean));
       ar = (data.articles.items || []).map(a => row("articles", a.id, `${esc(a.topic)}${posted.has(a.id) || data.articles.used[a.id] ? " · опубліковано" : ""}`, a.title)).join("") || `<span class="muted">Нових статей поки немає.</span>`;
-      al = data.alerts.items.slice().sort((x, y) => String(y.createdAt || "").localeCompare(String(x.createdAt || ""))).map(a => row("alerts", a.id, `№ ${esc(a.number)}${(a.steps || []).length ? ` · крок ${esc(a.steps.map(s => s.step).join(", "))}` : ""}`, a.title, !a.seen)).join("") || `<span class="muted">Сповіщень немає.</span>`;
     }
     const scroll = {}; dash.querySelectorAll("[data-body]").forEach(x => scroll[x.dataset.body] = x.scrollTop);
     let stats = dash.querySelector("#db-stats");
-    dash.innerHTML = `<div class="db-col">${card("bills", "Законопроекти", "", b)}
-      <div class="panel db-card"><div class="db-h"><b>Відвідування</b><small>7 днів</small><button type="button" data-go="stats">Детальніше →</button></div><div class="db-body db-stats" id="db-stats"></div></div></div>
-      <div class="db-col">${card("articles", "Статті", "", ar)}${card("alerts", "Сповіщення", fresh() ? `<span class="st-badge">${fresh()}</span>` : "", al)}</div>`;
+    dash.innerHTML = `<div class="db-col">${card("bills", "Законопроекти", "", b)}</div>
+      <div class="db-col">${card("articles", "Статті", "", ar)}
+      <div class="panel db-card"><div class="db-h"><b>Відвідування</b><small>7 днів</small><button type="button" data-go="stats">Детальніше →</button></div><div class="db-body db-stats" id="db-stats"></div></div></div>`;
     dash.querySelectorAll("[data-body]").forEach(x => x.scrollTop = scroll[x.dataset.body] || 0);
     if (stats) dash.querySelector("#db-stats").replaceWith(stats);
   }
 
   function render() {
     renderDash();
+    renderAlerts();
     if (error) {
       root.innerHTML = `<div class="panel st-msg"><b>${error.status === 0 ? "Спершу підключіть GitHub у «Налаштуваннях»." : esc(error.message)}</b>
         ${error.status === 404 || error.status === 403 ? `<span>1. Створіть приватний репозиторій <a href="https://github.com/new?name=${REPO}&visibility=private" target="_blank" rel="noopener">${REPO}</a> (з README).<br>2. Додайте його до токена адмінки: <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">налаштування токенів</a> → Edit → Repository access. Contents: Read and write.</span>` : ""}
@@ -314,13 +329,16 @@
   };
   root.addEventListener("submit", onSubmit);
   modal.addEventListener("submit", onSubmit);
-  dash.addEventListener("click", e => {
+  const onGo = e => {
     const b = e.target.closest("[data-go]"); if (!b) return;
+    toggleAlerts(false);
     const k = b.dataset.go;
     if (b.dataset.id) return openModal(k, b.dataset.id);
     q(`.tab[data-tab="${k === "stats" ? "stats" : "work"}"]`).click();
     if (k !== "stats") { view = k; openId = null; render(); }
-  });
+  };
+  dash.addEventListener("click", onGo);
+  alMenu.addEventListener("click", onGo);
 
   addEventListener("beforeunload", e => { if (noteDirty) { e.preventDefault(); e.returnValue = ""; } });
 
