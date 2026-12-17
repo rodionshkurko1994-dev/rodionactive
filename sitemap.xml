@@ -186,6 +186,13 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://rodionactive.com/blog/gpt-6-3-astra-mozhlyvosti-eksperymenty-z-merezhi-ta-potentsial/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://rodionactive.com/assets/uploads/20261217-gpt-6-3-astra-mozhlyvosti-eksperymenty-z-merezhi-t.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://rodionactive.com/blog/openai-prosyt-ssha-stvoryty-nahliadacha-za-shi-z-pravom-halmuvaty-mode/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
