@@ -5,7 +5,7 @@
   "use strict";
   const REPO = "rodionactive-data";
   const q = s => document.querySelector(s);
-  const root = q("#work");
+  const root = q("#work"), dash = q("#dash");
   const views = { bills: "Законопроекти", alerts: "Сповіщення", articles: "Статті", notes: "Примітки", translate: "Переклад" };
   const empty = { bills: { items: [] }, alerts: { items: [] }, articles: { items: [], used: {} }, notes: { text: "" } };
   let view = "bills", data = null, error = null, openId = null, loading = false, noteTimer = null, noteDirty = false, armed = null;
@@ -63,7 +63,28 @@
   }
 
   const fresh = () => data ? data.alerts.items.filter(a => !a.seen).length : 0;
+  function renderDash() {
+    const card = (k, title, meta, html) => `<div class="panel db-card"><div class="db-h"><b>${title}</b>${meta}<button type="button" data-go="${k}">Усі →</button></div><div class="db-body" data-body="${k}">${html}</div></div>`;
+    let b, ar, al;
+    if (error || !data) b = ar = al = `<span class="muted">${error ? esc(error.status === 0 ? "Підключіть GitHub у «Налаштуваннях»." : error.message) : "Завантаження…"}</span>`;
+    else {
+      const row = (k, id, top, text, mark) => `<button type="button" class="db-row${mark ? " db-new" : ""}" data-go="${k}" data-id="${esc(id)}"><small>${top}</small><span>${esc(text)}</span></button>`;
+      b = data.bills.items.slice().sort((x, y) => (x.order ?? 1e9) - (y.order ?? 1e9)).map(x => row("bills", x.id, `№ ${esc(x.number)}${x.step ? ` · крок ${esc(x.step)}` : ""}`, x.error || x.status || x.lastStage || "Ще не перевірено", x.changedAt && Date.now() - new Date(x.changedAt) < 3 * 864e5)).join("") || `<span class="muted">Законопроектів поки немає.</span>`;
+      const posted = new Set((window.__adminPosts() || []).map(p => p.sourceId).filter(Boolean));
+      ar = (data.articles.items || []).map(a => row("articles", a.id, `${esc(a.topic)}${posted.has(a.id) || data.articles.used[a.id] ? " · опубліковано" : ""}`, a.title)).join("") || `<span class="muted">Нових статей поки немає.</span>`;
+      al = data.alerts.items.slice().sort((x, y) => String(y.createdAt || "").localeCompare(String(x.createdAt || ""))).map(a => row("alerts", a.id, `№ ${esc(a.number)}${(a.steps || []).length ? ` · крок ${esc(a.steps.map(s => s.step).join(", "))}` : ""}`, a.title, !a.seen)).join("") || `<span class="muted">Сповіщень немає.</span>`;
+    }
+    const scroll = {}; dash.querySelectorAll("[data-body]").forEach(x => scroll[x.dataset.body] = x.scrollTop);
+    let stats = dash.querySelector("#db-stats");
+    dash.innerHTML = card("bills", "Законопроекти", "", b) + card("articles", "Статті", "", ar)
+      + `<div class="panel db-card"><div class="db-h"><b>Відвідування</b><small>7 днів</small><button type="button" data-go="stats">Детальніше →</button></div><div class="db-body db-stats" id="db-stats"></div></div>`
+      + card("alerts", "Сповіщення", fresh() ? `<span class="st-badge">${fresh()}</span>` : "", al);
+    dash.querySelectorAll("[data-body]").forEach(x => x.scrollTop = scroll[x.dataset.body] || 0);
+    if (stats) dash.querySelector("#db-stats").replaceWith(stats);
+  }
+
   function render() {
+    renderDash();
     if (error) {
       root.innerHTML = `<div class="panel st-msg"><b>${error.status === 0 ? "Спершу підключіть GitHub у «Налаштуваннях»." : esc(error.message)}</b>
         ${error.status === 404 || error.status === 403 ? `<span>1. Створіть приватний репозиторій <a href="https://github.com/new?name=${REPO}&visibility=private" target="_blank" rel="noopener">${REPO}</a> (з README).<br>2. Додайте його до токена адмінки: <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">налаштування токенів</a> → Edit → Repository access. Contents: Read and write.</span>` : ""}
@@ -231,7 +252,22 @@
       toast("Збережено");
     });
   });
+  dash.addEventListener("click", e => {
+    const b = e.target.closest("[data-go]"); if (!b) return;
+    const k = b.dataset.go;
+    q(`.tab[data-tab="${k === "stats" ? "stats" : "work"}"]`).click();
+    if (k !== "stats") { view = k; openId = b.dataset.id || null; render(); }
+  });
+
   addEventListener("beforeunload", e => { if (noteDirty) { e.preventDefault(); e.returnValue = ""; } });
 
   window.AdminWork = { show: () => { if (!noteDirty) load(); else render(); } };
+  function showDash() {
+    document.documentElement.style.setProperty("--top-h", document.querySelector(".a-top").offsetHeight + "px");
+    AdminWork.show();
+    const box = dash.querySelector("#db-stats");
+    if (box && window.AdminStats) AdminStats.mini(box);
+  }
+  AdminWork.dash = showDash;
+  if (!dash.hidden) { render(); showDash(); }
 })();

@@ -10,7 +10,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 
 const state = {
   cfg: loadCfg(),
-  tab: "posts",
+  tab: "dash",
   data: { posts: [], projects: [] },
   sha: { posts: null, projects: null },
   connected: false,
@@ -220,6 +220,7 @@ function renderBanner() {
 
 function renderList() {
   const list = state.data[state.tab];
+  if (!list) return;
   $("#listTitle").textContent = state.tab === "posts" ? "Пости" : "Проєкти";
   const sorted = list.map((x, i) => [x, i]).sort((a, b) => (b[0].date || "").localeCompare(a[0].date || ""));
   $("#items").innerHTML = sorted.length ? sorted.map(([x, i]) => `
@@ -299,7 +300,10 @@ function renderEditor() {
   bindEditor();
 }
 
-function renderAll() { renderList(); renderEditor(); }
+function renderAll() {
+  if (state.tab === "dash") { if (window.AdminWork && AdminWork.dash && !$("#dash").hidden) AdminWork.dash(); return; }
+  renderList(); renderEditor();
+}
 
 // ---------- редактор ----------
 function readForm() {
@@ -479,15 +483,17 @@ $("#logout").addEventListener("click", async () => {
 window.__adminPosts = () => state.data.posts || [];
 document.querySelectorAll("[data-tab]").forEach(t => t.addEventListener("click", () => {
   const isStats = t.dataset.tab === "stats" || t.dataset.tab === "leads";
-  const statsOpen = !$("#stats").hidden || !$("#work").hidden;
+  const statsOpen = !$("#stats").hidden || !$("#work").hidden || !$("#dash").hidden;
   if (!isStats && t.dataset.tab === state.tab && !statsOpen) return;
   if (state.dirty && !leaveOk()) return;
   document.querySelectorAll("[data-tab]").forEach(x => x.setAttribute("aria-selected", x === t));
-  const isWork = t.dataset.tab === "work";
+  const isWork = t.dataset.tab === "work", isDash = t.dataset.tab === "dash";
+  $("#dash").hidden = !isDash;
   $("#stats").hidden = !isStats;
   $("#work").hidden = !isWork;
-  $("#workspace").hidden = isStats || isWork;
-  $("#bannerBox").hidden = isStats || isWork;
+  $("#workspace").hidden = isStats || isWork || isDash;
+  $("#bannerBox").hidden = isStats || isWork || isDash;
+  if (isDash) { AdminWork.dash(); return; }
   if (isWork) { window.AdminWork && AdminWork.show(); return; }
   if (isStats) { window.AdminStats && AdminStats.show(t.dataset.tab === "leads" ? "leads" : "visits"); return; }
   state.tab = t.dataset.tab;

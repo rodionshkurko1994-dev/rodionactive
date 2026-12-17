@@ -141,6 +141,41 @@
     return { a: a.reports || [], b: b.reports || [], live };
   }
 
+  // ---------- компактний блок для дашборда (останні 7 днів) ----------
+  async function mini(box) {
+    const login = note => {
+      box.innerHTML = `<div class="db-login">${note ? `<small class="st-warn">${esc(note)}</small>` : ""}<span class="muted">Статистика береться з Google Analytics. Вхід діє близько години.</span><button class="btn small" type="button">Увійти через Google</button></div>`;
+      loadGis().then(initClient).catch(() => {});
+      box.querySelector("button").onclick = async () => {
+        try { await loadGis(); await signIn(); mini(box); } catch (e) { login(e.message); }
+      };
+    };
+    if (!signedIn()) return login();
+    if (!box.querySelector(".db-tiles")) box.innerHTML = `<span class="muted">Завантажую…</span>`;
+    const R = { startDate: "6daysAgo", endDate: "today" };
+    try {
+      const [j, live] = await Promise.all([
+        ga({ requests: [
+          { dateRanges: [R], metrics: [{ name: "activeUsers" }, { name: "screenPageViews" }] },
+          { dateRanges: [R], dimensions: [{ name: "date" }], metrics: [{ name: "activeUsers" }], orderBys: [{ dimension: { dimensionName: "date" } }] },
+          { dateRanges: [R], metrics: [{ name: "eventCount" }], dimensionFilter: inList("eventName", ["generate_lead"]) },
+        ] }),
+        gapi(`https://analyticsdata.googleapis.com/v1beta/properties/${CFG.ga4}:runRealtimeReport`, { metrics: [{ name: "activeUsers" }] }).catch(() => null),
+      ]);
+      const [tot, days, leads] = (j.reports || []).map(rowsOf);
+      const m = (tot[0] || { m: [] }).m, by = Object.fromEntries(days.map(r => [gaDay(r.d[0]), r.m[0]]));
+      const list = []; const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - 6);
+      for (let i = 0; i < 7; i++) { const k = isoDay(d); list.push([k, by[k] || 0]); d.setDate(d.getDate() + 1); }
+      const mx = Math.max(1, ...list.map(x => x[1]));
+      const t = (label, v) => `<div><span>${label}</span><b>${num(v)}</b></div>`;
+      box.innerHTML = `<div class="db-tiles">${t("Відвідувачі", m[0])}${t("Перегляди", m[1])}${t("Заявки", (leads[0] || { m: [0] }).m[0])}${t(`<i class="st-live"></i>Зараз`, live && live.rows && live.rows[0] ? live.rows[0].metricValues[0].value : 0)}</div>
+        <div class="db-bars">${list.map(([k, v]) => `<div title="${dayLabel(k)}: ${num(v)} відвідувачів"><b>${num(v)}</b><i><u style="height:${Math.round(v / mx * 100)}%"></u></i><small>${dayLabel(k)}</small></div>`).join("")}</div>`;
+    } catch (e) {
+      if (e instanceof AuthError) login("Сеанс Google завершився, увійдіть ще раз.");
+      else box.innerHTML = `<span class="muted">Не вдалося завантажити: ${esc(e.message)}</span>`;
+    }
+  }
+
   // ---------- Search Console ----------
   async function loadSearch() {
     const end = new Date(); const start = new Date(); start.setDate(start.getDate() - (state.days - 1));
@@ -454,6 +489,7 @@
   }
 
   window.AdminStats = {
+    mini,
     show(view) {
       if (!$s("#stats .st-head")) shell();
       if (view && view !== state.view) setView(view); else load();
