@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-19",
+ "source": "claude",
+ "words": [
+  {
+   "word": "scarf",
+   "ipa": "/skɑːf/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "шарф",
+   "example": "Take a scarf, it's windy outside.",
+   "example_uk": "Візьми шарф, надворі вітряно."
+  },
+  {
+   "word": "cheerful",
+   "ipa": "/ˈtʃɪəfəl/",
+   "pos": "adjective",
+   "level": "A2",
+   "uk": "бадьорий, життєрадісний",
+   "example": "Our new neighbour is always cheerful in the morning.",
+   "example_uk": "Наш новий сусід уранці завжди бадьорий."
+  },
+  {
+   "word": "invoice",
+   "ipa": "/ˈɪnvɔɪs/",
+   "pos": "noun",
+   "level": "B1",
+   "uk": "рахунок-фактура, рахунок",
+   "example": "I'll send you the invoice by email today.",
+   "example_uk": "Я надішлю вам рахунок електронною поштою сьогодні."
+  },
+  {
+   "word": "upgrade",
+   "ipa": "/ʌpˈɡreɪd/",
+   "pos": "verb",
+   "level": "B1",
+   "uk": "оновити, покращити",
+   "example": "I want to upgrade my phone before the trip.",
+   "example_uk": "Я хочу оновити телефон перед поїздкою."
+  },
+  {
+   "word": "overbook",
+   "ipa": "/ˌəʊvəˈbʊk/",
+   "pos": "verb",
+   "level": "B2",
+   "uk": "продавати більше місць, ніж є",
+   "example": "The airline overbooked the flight, so some passengers waited.",
+   "example_uk": "Авіакомпанія продала забагато квитків, тож частина пасажирів чекала."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "What's the catch?",
+   "level": "A2",
+   "uk": "У чому підступ?",
+   "usage": "Так питають, коли пропозиція здається надто вигідною.",
+   "example": "It's free for a year? What's the catch?",
+   "example_uk": "Безкоштовно цілий рік? У чому підступ?"
+  },
+  {
+   "phrase": "Do you need a lift?",
+   "level": "A2",
+   "uk": "Вас підвезти?",
+   "usage": "Так пропонують підвезти когось машиною.",
+   "example": "It's late. Do you need a lift home?",
+   "example_uk": "Пізно вже. Вас підвезти додому?"
+  },
+  {
+   "phrase": "Let's get the ball rolling.",
+   "level": "B1",
+   "uk": "Давайте починати.",
+   "usage": "Це кажуть, коли пора розпочинати справу чи проєкт.",
+   "example": "Everyone's here, so let's get the ball rolling.",
+   "example_uk": "Усі на місці, тож давайте починати."
+  },
+  {
+   "phrase": "I'm all ears.",
+   "level": "B1",
+   "uk": "Я уважно слухаю.",
+   "usage": "Так кажуть, коли готові вислухати співрозмовника.",
+   "example": "Tell me what happened. I'm all ears.",
+   "example_uk": "Розкажи, що сталося. Я уважно слухаю."
+  },
+  {
+   "phrase": "It's a blessing in disguise.",
+   "level": "B2",
+   "uk": "Не було б щастя, та нещастя допомогло.",
+   "usage": "Так кажуть про невдачу, яка згодом виявилась на користь.",
+   "example": "Losing that job was a blessing in disguise.",
+   "example_uk": "Втрата тієї роботи виявилась на користь."
+  }
+ ]
+}
