@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-20",
+ "source": "claude",
+ "words": [
+  {
+   "word": "elevator",
+   "ipa": "/ˈelɪveɪtə/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "ліфт",
+   "example": "The elevator is out of order, so use the stairs.",
+   "example_uk": "Ліфт не працює, тож скористайтеся сходами."
+  },
+  {
+   "word": "dentist",
+   "ipa": "/ˈdentɪst/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "стоматолог, зубний лікар",
+   "example": "I have an appointment with the dentist on Monday.",
+   "example_uk": "У мене в понеділок запис до стоматолога."
+  },
+  {
+   "word": "resign",
+   "ipa": "/rɪˈzaɪn/",
+   "pos": "verb",
+   "level": "B1",
+   "uk": "звільнятися (за власним бажанням), подавати у відставку",
+   "example": "She decided to resign and start her own business.",
+   "example_uk": "Вона вирішила звільнитися й започаткувати власну справу."
+  },
+  {
+   "word": "shortage",
+   "ipa": "/ˈʃɔːtɪdʒ/",
+   "pos": "noun",
+   "level": "B1",
+   "uk": "брак, дефіцит",
+   "example": "There is a shortage of parking spaces downtown.",
+   "example_uk": "У центрі міста бракує місць для паркування."
+  },
+  {
+   "word": "straightforward",
+   "ipa": "/ˌstreɪtˈfɔːwəd/",
+   "pos": "adjective",
+   "level": "B2",
+   "uk": "простий, зрозумілий, безпосередній",
+   "example": "The setup process was surprisingly straightforward.",
+   "example_uk": "Процес налаштування виявився напрочуд простим."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "Is it far from here?",
+   "level": "A2",
+   "uk": "Це далеко звідси?",
+   "usage": "Так запитують, коли хочуть дізнатися, чи можна дійти пішки.",
+   "example": "Is it far from here? I forgot my map.",
+   "example_uk": "Це далеко звідси? Я забув мапу."
+  },
+  {
+   "phrase": "I'd like to book a table.",
+   "level": "A2",
+   "uk": "Я хотів би забронювати столик.",
+   "usage": "Так починають розмову з рестораном, коли замовляють місце наперед.",
+   "example": "I'd like to book a table for four at seven.",
+   "example_uk": "Я хотів би забронювати столик на чотирьох на сьому."
+  },
+  {
+   "phrase": "It's a long shot.",
+   "level": "B1",
+   "uk": "Шансів мало, але спробувати можна.",
+   "usage": "Кажуть про задум, який навряд чи вдасться.",
+   "example": "It's a long shot, but let's apply anyway.",
+   "example_uk": "Шансів мало, але все одно подаймо заявку."
+  },
+  {
+   "phrase": "Let's agree to disagree.",
+   "level": "B1",
+   "uk": "Залишімося при своїй думці.",
+   "usage": "Так завершують суперечку, коли кожен лишається при своєму.",
+   "example": "We'll never convince each other, so let's agree to disagree.",
+   "example_uk": "Ми не переконаємо одне одного, тож залишімося при своїй думці."
+  },
+  {
+   "phrase": "The ball is in your court.",
+   "level": "B2",
+   "uk": "Тепер твоя черга діяти, рішення за тобою.",
+   "usage": "Кажуть, коли наступний крок має зробити співрозмовник.",
+   "example": "I've sent my offer, so the ball is in your court.",
+   "example_uk": "Я надіслав свою пропозицію, тож тепер рішення за вами."
+  }
+ ]
+}
