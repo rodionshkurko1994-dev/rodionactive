@@ -1,0 +1,383 @@
+{
+ "checked": "2026-12-19T10:13:56.169Z",
+ "services": [
+  {
+   "id": "chatgpt",
+   "name": "ChatGPT і OpenAI",
+   "group": "ai",
+   "kind": "statuspage",
+   "url": "https://status.openai.com",
+   "state": "ok",
+   "since": "2026-12-18T20:53:48.054Z",
+   "lastKnown": "2026-12-19T10:13:56.169Z"
+  },
+  {
+   "id": "claude",
+   "name": "Claude",
+   "group": "ai",
+   "kind": "statuspage",
+   "url": "https://status.claude.com",
+   "state": "ok",
+   "since": "2026-12-11T15:57:18.041Z",
+   "lastKnown": "2026-12-19T10:13:56.169Z"
+  },
+  {
+   "id": "gemini",
+   "name": "Gemini",
+   "group": "ai",
+   "kind": "probe",
+   "url": "https://gemini.google.com/",
+   "state": "ok",
+   "since": "2026-11-20T14:45:57.206Z",
+   "latency": 164,
+   "lastKnown": "2026-12-19T10:13:56.169Z"
+  },
+  {
+   "id": "telegram",
+   "name": "Telegram",
+   "group": "social",
+   "kind": "probe",
+   "url": "https://web.telegram.org/",
+   "state": "ok",
+   "since": "2026-11-20T14:44:06.465Z",
+   "latency": 553,
+   "lastKnown": "2026-12-19T10:13:56.169Z"
+  },
+  {
+   "id": "instagram",
+   "name": "Instagram",
+   "group": "social",
+   "kind": "probe",
+   "url": "https://www.instagram.com/",
+   "state": "ok",
+   "since": "2026-11-20T14:44:06.465Z",
+   "latency": 427,
+   "lastKnown": "2026-12-19T10:13:56.169Z"
+  },
+  {
+   "id": "whatsapp",
+   "name": "WhatsApp",
+   "group": "social",
+   "kind": "probe",
+   "url": "https://web.whatsapp.com/",
+   "state": "ok",
+   "since": "2026-11-20T14:44:06.465Z",
+   "latency": 367,
+   "lastKnown": "2026-12-19T10:13:56.169Z"
+  },
+  {
+   "id": "youtube",
+   "name": "YouTube",
+   "group": "social",
+   "kind": "probe",
+   "url": "https://www.youtube.com/",
+   "state": "ok",
+   "since": "2026-11-20T14:44:06.465Z",
+   "latency": 288,
+   "lastKnown": "2026-12-19T10:13:56.169Z"
+  },
+  {
+   "id": "discord",
+   "name": "Discord",
+   "group": "social",
+   "kind": "statuspage",
+   "url": "https://discordstatus.com",
+   "state": "ok",
+   "since": "2026-12-14T21:14:16.526Z",
+   "lastKnown": "2026-12-19T10:13:56.169Z"
+  },
+  {
+   "id": "monobank",
+   "name": "monobank",
+   "group": "ua",
+   "kind": "probe",
+   "url": "https://www.monobank.ua/",
+   "state": "ok",
+   "since": "2026-11-20T14:44:06.465Z",
+   "latency": 647,
+   "lastKnown": "2026-12-19T10:13:56.169Z"
+  },
+  {
+   "id": "privatbank",
+   "name": "ПриватБанк",
+   "group": "ua",
+   "kind": "probe",
+   "url": "https://privatbank.ua/",
+   "state": "ok",
+   "since": "2026-11-20T14:44:06.465Z",
+   "latency": 739,
+   "lastKnown": "2026-12-19T10:13:56.169Z"
+  },
+  {
+   "id": "novaposhta",
+   "name": "Нова пошта",
+   "group": "ua",
+   "kind": "probe",
+   "url": "https://novaposhta.ua/",
+   "state": "ok",
+   "since": "2026-11-20T14:44:06.465Z",
+   "latency": 1028,
+   "lastKnown": "2026-12-19T10:13:56.169Z"
+  },
+  {
+   "id": "olx",
+   "name": "OLX",
+   "group": "ua",
+   "kind": "probe",
+   "url": "https://www.olx.ua/",
+   "state": "ok",
+   "since": "2026-11-20T14:44:06.465Z",
+   "latency": 547,
+   "lastKnown": "2026-12-19T10:13:56.169Z"
+  },
+  {
+   "id": "github",
+   "name": "GitHub",
+   "group": "work",
+   "kind": "statuspage",
+   "url": "https://www.githubstatus.com",
+   "state": "ok",
+   "since": "2026-12-14T02:15:50.904Z",
+   "lastKnown": "2026-12-19T10:13:56.169Z"
+  },
+  {
+   "id": "cloudflare",
+   "name": "Cloudflare",
+   "group": "work",
+   "kind": "statuspage",
+   "url": "https://www.cloudflarestatus.com",
+   "state": "degraded",
+   "since": "2026-11-25T13:43:46.570Z",
+   "incidents": [
+    {
+     "name": "Incorrect geo location for some Cloudflare WARP users",
+     "impact": "minor",
+     "started": "2026-12-18T07:25:49.797Z",
+     "url": "https://www.cloudflarestatus.com/incidents/qknwl1v68721"
+    },
+    {
+     "name": "Changes to Cloudflare Workers are not producing Event Subscription events",
+     "impact": "minor",
+     "started": "2026-11-10T01:53:58.905Z",
+     "url": "https://www.cloudflarestatus.com/incidents/0ocqieaifg7h"
+    }
+   ],
+   "components": [
+    "Albuquerque, United States - (ABQ)",
+    "Arica, Chile - (ARI)",
+    "Annaba, Algeria - (AAE)",
+    "Belo Horizonte, Brazil - (CNF)"
+   ],
+   "lastKnown": "2026-12-19T10:13:56.169Z"
+  },
+  {
+   "id": "zoom",
+   "name": "Zoom",
+   "group": "work",
+   "kind": "statuspage",
+   "url": "https://status.zoom.us",
+   "state": "maintenance",
+   "since": "2026-12-19T10:10:52.007Z",
+   "components": [
+    "Zoom Meetings",
+    "Zoom Phone",
+    "Zoom Rooms",
+    "Zoom Contact Center"
+   ],
+   "lastKnown": "2026-12-19T10:13:56.169Z"
+  },
+  {
+   "id": "figma",
+   "name": "Figma",
+   "group": "work",
+   "kind": "statuspage",
+   "url": "https://status.figma.com",
+   "state": "ok",
+   "since": "2026-11-20T14:44:06.465Z",
+   "lastKnown": "2026-12-19T10:13:56.169Z"
+  },
+  {
+   "id": "canva",
+   "name": "Canva",
+   "group": "work",
+   "kind": "statuspage",
+   "url": "https://www.canvastatus.com",
+   "state": "ok",
+   "since": "2026-11-23T03:42:50.047Z",
+   "lastKnown": "2026-12-19T10:13:56.169Z"
+  },
+  {
+   "id": "dropbox",
+   "name": "Dropbox",
+   "group": "work",
+   "kind": "statuspage",
+   "url": "https://status.dropbox.com",
+   "state": "ok",
+   "since": "2026-12-14T17:46:49.912Z",
+   "lastKnown": "2026-12-19T10:13:56.169Z"
+  }
+ ],
+ "log": [
+  {
+   "id": "zoom",
+   "name": "Zoom",
+   "from": "degraded",
+   "to": "maintenance",
+   "at": "2026-12-19T10:10:52.007Z"
+  },
+  {
+   "id": "zoom",
+   "name": "Zoom",
+   "from": "maintenance",
+   "to": "degraded",
+   "at": "2026-12-19T04:26:37.060Z"
+  },
+  {
+   "id": "zoom",
+   "name": "Zoom",
+   "from": "degraded",
+   "to": "maintenance",
+   "at": "2026-12-18T23:59:53.705Z"
+  },
+  {
+   "id": "chatgpt",
+   "name": "ChatGPT і OpenAI",
+   "from": "degraded",
+   "to": "ok",
+   "at": "2026-12-18T20:53:48.054Z"
+  },
+  {
+   "id": "chatgpt",
+   "name": "ChatGPT і OpenAI",
+   "from": "ok",
+   "to": "degraded",
+   "at": "2026-12-18T16:51:53.793Z"
+  },
+  {
+   "id": "chatgpt",
+   "name": "ChatGPT і OpenAI",
+   "from": "degraded",
+   "to": "ok",
+   "at": "2026-12-18T11:16:21.441Z"
+  },
+  {
+   "id": "chatgpt",
+   "name": "ChatGPT і OpenAI",
+   "from": "ok",
+   "to": "degraded",
+   "at": "2026-12-18T05:11:53.730Z"
+  },
+  {
+   "id": "chatgpt",
+   "name": "ChatGPT і OpenAI",
+   "from": "degraded",
+   "to": "ok",
+   "at": "2026-12-16T15:29:53.508Z"
+  },
+  {
+   "id": "zoom",
+   "name": "Zoom",
+   "from": "maintenance",
+   "to": "degraded",
+   "at": "2026-12-16T00:33:20.060Z"
+  },
+  {
+   "id": "chatgpt",
+   "name": "ChatGPT і OpenAI",
+   "from": "ok",
+   "to": "degraded",
+   "at": "2026-12-15T13:34:33.612Z"
+  },
+  {
+   "id": "discord",
+   "name": "Discord",
+   "from": "degraded",
+   "to": "ok",
+   "at": "2026-12-14T21:14:16.526Z"
+  },
+  {
+   "id": "dropbox",
+   "name": "Dropbox",
+   "from": "degraded",
+   "to": "ok",
+   "at": "2026-12-14T17:46:49.912Z"
+  },
+  {
+   "id": "discord",
+   "name": "Discord",
+   "from": "ok",
+   "to": "degraded",
+   "at": "2026-12-14T17:46:49.912Z"
+  },
+  {
+   "id": "chatgpt",
+   "name": "ChatGPT і OpenAI",
+   "from": "degraded",
+   "to": "ok",
+   "at": "2026-12-14T17:46:49.912Z"
+  },
+  {
+   "id": "github",
+   "name": "GitHub",
+   "from": "degraded",
+   "to": "ok",
+   "at": "2026-12-14T02:15:50.904Z"
+  },
+  {
+   "id": "chatgpt",
+   "name": "ChatGPT і OpenAI",
+   "from": "ok",
+   "to": "degraded",
+   "at": "2026-12-14T02:15:50.904Z"
+  },
+  {
+   "id": "github",
+   "name": "GitHub",
+   "from": "ok",
+   "to": "degraded",
+   "at": "2026-12-13T19:17:17.546Z"
+  },
+  {
+   "id": "dropbox",
+   "name": "Dropbox",
+   "from": "ok",
+   "to": "degraded",
+   "at": "2026-12-13T10:47:44.444Z"
+  },
+  {
+   "id": "claude",
+   "name": "Claude",
+   "from": "degraded",
+   "to": "ok",
+   "at": "2026-12-11T15:57:18.041Z"
+  },
+  {
+   "id": "claude",
+   "name": "Claude",
+   "from": "ok",
+   "to": "degraded",
+   "at": "2026-12-11T00:52:18.153Z"
+  },
+  {
+   "id": "zoom",
+   "name": "Zoom",
+   "from": "degraded",
+   "to": "maintenance",
+   "at": "2026-12-10T07:54:55.805Z"
+  },
+  {
+   "id": "zoom",
+   "name": "Zoom",
+   "from": "maintenance",
+   "to": "degraded",
+   "at": "2026-12-09T18:36:34.320Z"
+  },
+  {
+   "id": "chatgpt",
+   "name": "ChatGPT і OpenAI",
+   "from": "degraded",
+   "to": "ok",
+   "at": "2026-12-07T23:06:04.975Z"
+  }
+ ]
+}
