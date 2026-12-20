@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-21",
+ "source": "claude",
+ "words": [
+  {
+   "word": "scissors",
+   "ipa": "/ˈsɪzəz/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "ножиці",
+   "example": "Pass me the scissors, please, I need to open this parcel.",
+   "example_uk": "Подай, будь ласка, ножиці, мені треба відкрити цю посилку."
+  },
+  {
+   "word": "crash",
+   "ipa": "/kræʃ/",
+   "pos": "verb",
+   "level": "A2",
+   "uk": "зависати, вилітати (про програму); розбиватися",
+   "example": "My laptop crashed just before I saved the file.",
+   "example_uk": "Мій ноутбук завис якраз перед тим, як я зберіг файл."
+  },
+  {
+   "word": "nervous",
+   "ipa": "/ˈnɜːvəs/",
+   "pos": "adjective",
+   "level": "B1",
+   "uk": "знервований, той, що хвилюється",
+   "example": "I always feel nervous before a job interview.",
+   "example_uk": "Я завжди хвилююся перед співбесідою."
+  },
+  {
+   "word": "reschedule",
+   "ipa": "/riːˈʃedjuːl/",
+   "pos": "verb",
+   "level": "B1",
+   "uk": "переносити на інший час",
+   "example": "Could we reschedule our meeting for Thursday morning?",
+   "example_uk": "Чи можемо ми перенести нашу зустріч на четвер зранку?"
+  },
+  {
+   "word": "compensation",
+   "ipa": "/ˌkɒmpənˈseɪʃn/",
+   "pos": "noun",
+   "level": "B2",
+   "uk": "компенсація, відшкодування",
+   "example": "The airline offered compensation for the cancelled flight.",
+   "example_uk": "Авіакомпанія запропонувала компенсацію за скасований рейс."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "What's your name?",
+   "level": "A2",
+   "uk": "Як вас звати?",
+   "usage": "Так запитують ім'я, коли знайомляться з людиною.",
+   "example": "Hi, I'm Olena. What's your name?",
+   "example_uk": "Привіт, я Олена. А як тебе звати?"
+  },
+  {
+   "phrase": "I'm looking for a pharmacy.",
+   "level": "A2",
+   "uk": "Я шукаю аптеку.",
+   "usage": "Це кажуть, коли просять підказати, де знайти потрібне місце.",
+   "example": "Excuse me, I'm looking for a pharmacy nearby.",
+   "example_uk": "Перепрошую, я шукаю аптеку десь поруч."
+  },
+  {
+   "phrase": "It's a piece of cake.",
+   "level": "B1",
+   "uk": "Це проста річ, це дрібниця.",
+   "usage": "Так кажуть про щось дуже легке.",
+   "example": "Don't worry about the test, it's a piece of cake.",
+   "example_uk": "Не хвилюйся через тест, це дрібниця."
+  },
+  {
+   "phrase": "I'll figure it out.",
+   "level": "B1",
+   "uk": "Я розберуся.",
+   "usage": "Кажуть, коли впевнені, що самі знайдуть вихід із ситуації.",
+   "example": "Thanks, but I'll figure it out on my own.",
+   "example_uk": "Дякую, але я розберуся сам."
+  },
+  {
+   "phrase": "Let's cut to the chase.",
+   "level": "B2",
+   "uk": "Давайте до суті.",
+   "usage": "Так пропонують припинити вступ і перейти до головного.",
+   "example": "We're short on time, so let's cut to the chase.",
+   "example_uk": "У нас мало часу, тож давайте до суті."
+  }
+ ]
+}
