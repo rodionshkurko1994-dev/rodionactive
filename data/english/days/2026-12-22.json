@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-22",
+ "source": "claude",
+ "words": [
+  {
+   "word": "bakery",
+   "ipa": "/ˈbeɪkəri/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "пекарня, булочна",
+   "example": "The bakery near my house opens at six every morning.",
+   "example_uk": "Пекарня біля мого дому відчиняється щоранку о шостій."
+  },
+  {
+   "word": "screenshot",
+   "ipa": "/ˈskriːnʃɒt/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "знімок екрана, скриншот",
+   "example": "I sent her a screenshot of the error message.",
+   "example_uk": "Я надіслав їй скриншот повідомлення про помилку."
+  },
+  {
+   "word": "sprain",
+   "ipa": "/spreɪn/",
+   "pos": "verb",
+   "level": "B1",
+   "uk": "розтягнути (зв'язки), підвернути",
+   "example": "I sprained my ankle while running down the stairs.",
+   "example_uk": "Я підвернув ногу, коли біг сходами."
+  },
+  {
+   "word": "complicated",
+   "ipa": "/ˈkɒmplɪkeɪtɪd/",
+   "pos": "adjective",
+   "level": "B1",
+   "uk": "складний, заплутаний",
+   "example": "The rules of this board game are too complicated.",
+   "example_uk": "Правила цієї настільної гри надто складні."
+  },
+  {
+   "word": "outdated",
+   "ipa": "/ˌaʊtˈdeɪtɪd/",
+   "pos": "adjective",
+   "level": "B2",
+   "uk": "застарілий",
+   "example": "Our software is outdated, so it keeps crashing.",
+   "example_uk": "Наше програмне забезпечення застаріле, тому воно постійно вилітає."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "Can I have a look?",
+   "level": "A2",
+   "uk": "Можна глянути?",
+   "usage": "Кажуть, коли хочуть уважно розглянути чужу річ чи документ.",
+   "example": "Can I have a look at your new phone?",
+   "example_uk": "Можна глянути на твій новий телефон?"
+  },
+  {
+   "phrase": "I'm starving!",
+   "level": "A2",
+   "uk": "Я помираю з голоду!",
+   "usage": "Так емоційно кажуть, коли дуже хочеться їсти.",
+   "example": "I'm starving! Let's order pizza right now.",
+   "example_uk": "Я помираю з голоду! Давай замовимо піцу просто зараз."
+  },
+  {
+   "phrase": "Let me double-check.",
+   "level": "B1",
+   "uk": "Дай я перевірю ще раз.",
+   "usage": "Кажуть, коли хочуть переконатися, що інформація правильна.",
+   "example": "Let me double-check the date before I book.",
+   "example_uk": "Дай я перевірю дату ще раз, перш ніж бронювати."
+  },
+  {
+   "phrase": "It's not worth the hassle.",
+   "level": "B1",
+   "uk": "Воно не варте клопоту.",
+   "usage": "Кажуть, коли зусилля більші за користь.",
+   "example": "Returning it by post is not worth the hassle.",
+   "example_uk": "Повертати це поштою — не варте клопоту."
+  },
+  {
+   "phrase": "That's a load off my mind.",
+   "level": "B2",
+   "uk": "Наче камінь з душі.",
+   "usage": "Кажуть, коли полегшало після вирішення проблеми.",
+   "example": "He called back, so that's a load off my mind.",
+   "example_uk": "Він передзвонив, тож наче камінь з душі."
+  }
+ ]
+}
