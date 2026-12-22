@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-23",
+ "source": "claude",
+ "words": [
+  {
+   "word": "parcel",
+   "ipa": "/ˈpɑːsl/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "посилка, пакунок",
+   "example": "The parcel arrived at my door this morning.",
+   "example_uk": "Посилка прийшла до моїх дверей сьогодні вранці."
+  },
+  {
+   "word": "headphones",
+   "ipa": "/ˈhedfəʊnz/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "навушники",
+   "example": "I forgot my headphones, so I can't listen to music.",
+   "example_uk": "Я забув навушники, тож не можу слухати музику."
+  },
+  {
+   "word": "mention",
+   "ipa": "/ˈmenʃn/",
+   "pos": "verb",
+   "level": "B1",
+   "uk": "згадувати, казати принагідно",
+   "example": "She didn't mention the meeting to anyone.",
+   "example_uk": "Вона нікому не згадала про зустріч."
+  },
+  {
+   "word": "ingredient",
+   "ipa": "/ɪnˈɡriːdiənt/",
+   "pos": "noun",
+   "level": "B1",
+   "uk": "інгредієнт, складник",
+   "example": "We are missing one ingredient for the soup.",
+   "example_uk": "Нам бракує одного інгредієнта для супу."
+  },
+  {
+   "word": "reassure",
+   "ipa": "/ˌriːəˈʃɔː/",
+   "pos": "verb",
+   "level": "B2",
+   "uk": "заспокоювати, переконувати, що все гаразд",
+   "example": "The doctor tried to reassure the nervous patient.",
+   "example_uk": "Лікар намагався заспокоїти знервованого пацієнта."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "Could you turn the volume down?",
+   "level": "A2",
+   "uk": "Чи не могли б ви зробити тихіше?",
+   "usage": "Так ввічливо просять приглушити музику чи телевізор.",
+   "example": "Could you turn the volume down? The baby is asleep.",
+   "example_uk": "Чи не могли б ви зробити тихіше? Дитина спить."
+  },
+  {
+   "phrase": "Is breakfast included?",
+   "level": "A2",
+   "uk": "Сніданок входить у вартість?",
+   "usage": "Це питають у готелі під час бронювання або заселення.",
+   "example": "Is breakfast included in the price of the room?",
+   "example_uk": "Сніданок входить у вартість номера?"
+  },
+  {
+   "phrase": "I'll give it a go.",
+   "level": "B1",
+   "uk": "Спробую.",
+   "usage": "Так кажуть, коли наважуються спробувати щось нове.",
+   "example": "I've never skied before, but I'll give it a go.",
+   "example_uk": "Я ніколи не їздив на лижах, але спробую."
+  },
+  {
+   "phrase": "Let's meet halfway.",
+   "level": "B1",
+   "uk": "Давайте підемо одне одному назустріч.",
+   "usage": "Це пропонують, коли обидві сторони мають поступитися, щоб дійти згоди.",
+   "example": "You want 500, I offer 400. Let's meet halfway.",
+   "example_uk": "Ви хочете 500, я пропоную 400. Підемо назустріч одне одному."
+  },
+  {
+   "phrase": "It's not set in stone.",
+   "level": "B2",
+   "uk": "Це ще не остаточно.",
+   "usage": "Так кажуть про плани чи рішення, які ще можна змінити.",
+   "example": "The date is not set in stone, so we can move it.",
+   "example_uk": "Дата ще не остаточна, тож ми можемо її перенести."
+  }
+ ]
+}
