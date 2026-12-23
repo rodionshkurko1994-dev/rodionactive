@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-24",
+ "source": "claude",
+ "words": [
+  {
+   "word": "gift",
+   "ipa": "/ɡɪft/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "подарунок",
+   "example": "I bought a small gift for my sister.",
+   "example_uk": "Я купив маленький подарунок для сестри."
+  },
+  {
+   "word": "snow",
+   "ipa": "/snəʊ/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "сніг",
+   "example": "There was a lot of snow in Lviv last night.",
+   "example_uk": "Минулої ночі у Львові випало багато снігу."
+  },
+  {
+   "word": "celebrate",
+   "ipa": "/ˈselɪbreɪt/",
+   "pos": "verb",
+   "level": "B1",
+   "uk": "святкувати, відзначати",
+   "example": "We celebrate my mum's birthday every December.",
+   "example_uk": "Ми святкуємо мамин день народження щороку в грудні."
+  },
+  {
+   "word": "cosy",
+   "ipa": "/ˈkəʊzi/",
+   "pos": "adjective",
+   "level": "B1",
+   "uk": "затишний",
+   "example": "The flat is small, but it feels very cosy.",
+   "example_uk": "Квартира невелика, але в ній дуже затишно."
+  },
+  {
+   "word": "disappointing",
+   "ipa": "/ˌdɪsəˈpɔɪntɪŋ/",
+   "pos": "adjective",
+   "level": "B2",
+   "uk": "розчаровуючий",
+   "example": "The film was disappointing after all the good reviews.",
+   "example_uk": "Фільм розчарував після всіх хороших відгуків."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "Happy New Year!",
+   "level": "A2",
+   "uk": "З Новим роком!",
+   "usage": "Так вітають людей наприкінці грудня й на початку січня.",
+   "example": "Happy New Year! I hope it's a great one.",
+   "example_uk": "З Новим роком! Сподіваюся, він буде чудовий."
+  },
+  {
+   "phrase": "Could you gift-wrap it, please?",
+   "level": "A2",
+   "uk": "Чи не могли б ви запакувати це як подарунок?",
+   "usage": "Так просять продавця гарно загорнути покупку для подарунка.",
+   "example": "It's for my friend. Could you gift-wrap it, please?",
+   "example_uk": "Це для мого друга. Чи не могли б ви запакувати це як подарунок?"
+  },
+  {
+   "phrase": "I can't wait to see you.",
+   "level": "B1",
+   "uk": "Не можу дочекатися зустрічі з тобою.",
+   "usage": "Так кажуть, коли дуже чекають на зустріч із близькою людиною.",
+   "example": "The train arrives at six. I can't wait to see you.",
+   "example_uk": "Потяг прибуває о шостій. Не можу дочекатися зустрічі."
+  },
+  {
+   "phrase": "It's freezing outside.",
+   "level": "B1",
+   "uk": "На вулиці лютий мороз.",
+   "usage": "Так попереджають, що надворі дуже холодно, і радять одягнутися тепліше.",
+   "example": "Wear a hat. It's freezing outside.",
+   "example_uk": "Одягни шапку. На вулиці лютий мороз."
+  },
+  {
+   "phrase": "Let's make the most of it.",
+   "level": "B2",
+   "uk": "Давайте використаємо це максимально.",
+   "usage": "Так кажуть, коли пропонують якнайкраще скористатися часом або нагодою.",
+   "example": "We only have two days here, so let's make the most of it.",
+   "example_uk": "У нас тут лише два дні, тож використаймо їх на повну."
+  }
+ ]
+}
