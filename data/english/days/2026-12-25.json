@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-25",
+ "source": "claude",
+ "words": [
+  {
+   "word": "pavement",
+   "ipa": "/ˈpeɪvmənt/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "тротуар",
+   "example": "Please walk on the pavement, not on the road.",
+   "example_uk": "Будь ласка, ідіть тротуаром, а не проїжджою частиною."
+  },
+  {
+   "word": "toothache",
+   "ipa": "/ˈtuːθeɪk/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "зубний біль",
+   "example": "I had a terrible toothache all night.",
+   "example_uk": "Цілу ніч мене мучив жахливий зубний біль."
+  },
+  {
+   "word": "recommend",
+   "ipa": "/ˌrekəˈmend/",
+   "pos": "verb",
+   "level": "B1",
+   "uk": "рекомендувати, радити",
+   "example": "Can you recommend a good hotel near the station?",
+   "example_uk": "Можете порадити хороший готель біля вокзалу?"
+  },
+  {
+   "word": "maintenance",
+   "ipa": "/ˈmeɪntənəns/",
+   "pos": "noun",
+   "level": "B1",
+   "uk": "технічне обслуговування, технічні роботи",
+   "example": "The app is down for maintenance until noon.",
+   "example_uk": "Застосунок не працює через технічні роботи до полудня."
+  },
+  {
+   "word": "sustainable",
+   "ipa": "/səˈsteɪnəbl/",
+   "pos": "adjective",
+   "level": "B2",
+   "uk": "сталий, екологічно виважений",
+   "example": "We try to buy sustainable products whenever we can.",
+   "example_uk": "Ми намагаємося купувати екологічно виважені товари, коли можемо."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "How was your day?",
+   "level": "A2",
+   "uk": "Як минув твій день?",
+   "usage": "Так питають близьких, коли зустрічаються ввечері.",
+   "example": "How was your day? You look tired.",
+   "example_uk": "Як минув твій день? Ти виглядаєш втомленим."
+  },
+  {
+   "phrase": "I'll have the same.",
+   "level": "A2",
+   "uk": "Мені те саме.",
+   "usage": "Так кажуть у кафе, коли хочуть замовити те саме, що й співрозмовник.",
+   "example": "That looks good. I'll have the same, please.",
+   "example_uk": "Виглядає смачно. Мені те саме, будь ласка."
+  },
+  {
+   "phrase": "It's only a matter of time.",
+   "level": "B1",
+   "uk": "Це лише питання часу.",
+   "usage": "Так кажуть, коли певна подія неминуче станеться.",
+   "example": "Don't worry, it's only a matter of time.",
+   "example_uk": "Не хвилюйся, це лише питання часу."
+  },
+  {
+   "phrase": "I'll look into it.",
+   "level": "B1",
+   "uk": "Я розберуся з цим.",
+   "usage": "Так кажуть, коли обіцяють перевірити проблему чи питання.",
+   "example": "I'll look into it and call you tomorrow.",
+   "example_uk": "Я з цим розберуся й зателефоную завтра."
+  },
+  {
+   "phrase": "Let's sleep on it.",
+   "level": "B2",
+   "uk": "Давай переспимо з цим.",
+   "usage": "Так кажуть, коли не хочуть поспішати з важливим рішенням.",
+   "example": "It's a big decision, so let's sleep on it.",
+   "example_uk": "Це серйозне рішення, тож давай переспимо з ним."
+  }
+ ]
+}
