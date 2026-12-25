@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-26",
+ "source": "claude",
+ "words": [
+  {
+   "word": "pocket",
+   "ipa": "/ˈpɒkɪt/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "кишеня",
+   "example": "I left my keys in my coat pocket.",
+   "example_uk": "Я залишив ключі в кишені пальта."
+  },
+  {
+   "word": "sunscreen",
+   "ipa": "/ˈsʌnskriːn/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "сонцезахисний крем",
+   "example": "Don't forget to put on sunscreen before the beach.",
+   "example_uk": "Не забудь нанести сонцезахисний крем перед пляжем."
+  },
+  {
+   "word": "volunteer",
+   "ipa": "/ˌvɒlənˈtɪə/",
+   "pos": "verb",
+   "level": "B1",
+   "uk": "зголошуватися, бути волонтером",
+   "example": "She volunteers at an animal shelter on weekends.",
+   "example_uk": "Вона по вихідних волонтерить у притулку для тварин."
+  },
+  {
+   "word": "recycle",
+   "ipa": "/ˌriːˈsaɪkl/",
+   "pos": "verb",
+   "level": "B1",
+   "uk": "переробляти, сортувати для переробки",
+   "example": "We recycle glass and plastic in our building.",
+   "example_uk": "У нашому будинку ми здаємо скло й пластик на переробку."
+  },
+  {
+   "word": "accommodation",
+   "ipa": "/əˌkɒməˈdeɪʃn/",
+   "pos": "noun",
+   "level": "B2",
+   "uk": "житло, місце проживання",
+   "example": "Accommodation in the city centre is quite expensive.",
+   "example_uk": "Житло в центрі міста доволі дороге."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "Can I pay in cash?",
+   "level": "A2",
+   "uk": "Можна розрахуватися готівкою?",
+   "usage": "Так питають у магазині чи кафе, коли хочуть заплатити готівкою.",
+   "example": "Can I pay in cash, or only by card?",
+   "example_uk": "Можна готівкою чи лише карткою?"
+  },
+  {
+   "phrase": "I've run out of battery.",
+   "level": "A2",
+   "uk": "У мене сів телефон.",
+   "usage": "Так кажуть, коли в пристрою закінчився заряд.",
+   "example": "Sorry, I've run out of battery. Can I borrow your charger?",
+   "example_uk": "Вибач, у мене сів телефон. Можна позичити зарядку?"
+  },
+  {
+   "phrase": "Let's split the difference.",
+   "level": "B1",
+   "uk": "Давайте зустрінемося посередині.",
+   "usage": "Так пропонують компроміс, коли сперечаються про ціну чи кількість.",
+   "example": "You want 100, I offer 80. Let's split the difference.",
+   "example_uk": "Ви хочете 100, я пропоную 80. Давайте посередині."
+  },
+  {
+   "phrase": "I'm not in the mood.",
+   "level": "B1",
+   "uk": "Мені не хочеться, я не в настрої.",
+   "usage": "Так відмовляються від чогось, бо немає бажання чи настрою.",
+   "example": "I'm not in the mood for a party tonight.",
+   "example_uk": "Сьогодні ввечері я не в настрої для вечірки."
+  },
+  {
+   "phrase": "Let's not put all our eggs in one basket.",
+   "level": "B2",
+   "uk": "Не ставмо все на одну карту.",
+   "usage": "Так радять не покладатися на один варіант чи джерело доходу.",
+   "example": "We need more than one client. Let's not put all our eggs in one basket.",
+   "example_uk": "Нам потрібен не один клієнт. Не ставмо все на одну карту."
+  }
+ ]
+}
