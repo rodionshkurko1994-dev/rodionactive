@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-27",
+ "source": "claude",
+ "words": [
+  {
+   "word": "keyboard",
+   "ipa": "/ˈkiːbɔːd/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "клавіатура",
+   "example": "My laptop keyboard stopped working after I spilled tea.",
+   "example_uk": "Клавіатура на моєму ноутбуці перестала працювати, коли я розлив чай."
+  },
+  {
+   "word": "wardrobe",
+   "ipa": "/ˈwɔːdrəʊb/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "шафа для одягу, гардероб",
+   "example": "I need a bigger wardrobe for all my winter clothes.",
+   "example_uk": "Мені потрібна більша шафа для всього зимового одягу."
+  },
+  {
+   "word": "bruise",
+   "ipa": "/bruːz/",
+   "pos": "noun",
+   "level": "B1",
+   "uk": "синець",
+   "example": "He got a big bruise on his knee after the fall.",
+   "example_uk": "Після падіння в нього на коліні з'явився великий синець."
+  },
+  {
+   "word": "shortlist",
+   "ipa": "/ˈʃɔːtlɪst/",
+   "pos": "verb",
+   "level": "B1",
+   "uk": "включити до короткого списку",
+   "example": "They shortlisted three candidates for the manager position.",
+   "example_uk": "Вони відібрали трьох кандидатів на посаду менеджера."
+  },
+  {
+   "word": "plausible",
+   "ipa": "/ˈplɔːzəbəl/",
+   "pos": "adjective",
+   "level": "B2",
+   "uk": "правдоподібний, вірогідний",
+   "example": "His explanation sounded plausible, but nobody could check it.",
+   "example_uk": "Його пояснення звучало правдоподібно, але ніхто не міг його перевірити."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "I have a reservation.",
+   "level": "A2",
+   "uk": "У мене є бронювання.",
+   "usage": "Так кажуть на стійці реєстрації в готелі чи біля входу в ресторан.",
+   "example": "Hello, I have a reservation under the name Koval.",
+   "example_uk": "Добрий день, у мене є бронювання на прізвище Коваль."
+  },
+  {
+   "phrase": "Could you send me the address?",
+   "level": "A2",
+   "uk": "Не могли б ви надіслати мені адресу?",
+   "usage": "Так просять надіслати адресу місця, куди треба приїхати.",
+   "example": "Could you send me the address of the cafe?",
+   "example_uk": "Не могли б ви надіслати мені адресу кафе?"
+  },
+  {
+   "phrase": "I'm over the moon.",
+   "level": "B1",
+   "uk": "Я на сьомому небі від щастя.",
+   "usage": "Так кажуть, коли надзвичайно радіють хорошій новині.",
+   "example": "I passed the exam, so I'm over the moon!",
+   "example_uk": "Я склав іспит, тож я на сьомому небі!"
+  },
+  {
+   "phrase": "Let me get this straight.",
+   "level": "B1",
+   "uk": "Давайте я уточню, чи правильно все зрозумів.",
+   "usage": "Так кажуть, коли хочуть перевірити, чи правильно зрозуміли сказане.",
+   "example": "Let me get this straight: the meeting is moved to Friday?",
+   "example_uk": "Давайте уточню: зустріч перенесли на п'ятницю?"
+  },
+  {
+   "phrase": "It's a double-edged sword.",
+   "level": "B2",
+   "uk": "Це палиця на двох кінцях.",
+   "usage": "Так кажуть про річ, що має і переваги, і серйозні ризики.",
+   "example": "Remote work is a double-edged sword for many teams.",
+   "example_uk": "Віддалена робота для багатьох команд — палиця на двох кінцях."
+  }
+ ]
+}
