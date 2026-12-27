@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-28",
+ "source": "claude",
+ "words": [
+  {
+   "word": "gloves",
+   "ipa": "/ɡlʌvz/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "рукавички, рукавиці",
+   "example": "Don't forget your gloves; it's minus ten today.",
+   "example_uk": "Не забудь рукавички: сьогодні мінус десять."
+  },
+  {
+   "word": "lonely",
+   "ipa": "/ˈləʊnli/",
+   "pos": "adjective",
+   "level": "A2",
+   "uk": "самотній, самотньо",
+   "example": "She felt lonely in the new city at first.",
+   "example_uk": "Спочатку вона почувалася самотньо в новому місті."
+  },
+  {
+   "word": "notification",
+   "ipa": "/ˌnəʊtɪfɪˈkeɪʃn/",
+   "pos": "noun",
+   "level": "B1",
+   "uk": "сповіщення",
+   "example": "I turned off every notification on my phone during meetings.",
+   "example_uk": "Я вимкнув усі сповіщення на телефоні під час зустрічей."
+  },
+  {
+   "word": "dizzy",
+   "ipa": "/ˈdɪzi/",
+   "pos": "adjective",
+   "level": "B1",
+   "uk": "той, у кого паморочиться в голові",
+   "example": "I felt dizzy when I stood up too quickly.",
+   "example_uk": "У мене запаморочилося в голові, коли я надто швидко встав."
+  },
+  {
+   "word": "feasible",
+   "ipa": "/ˈfiːzəbl/",
+   "pos": "adjective",
+   "level": "B2",
+   "uk": "здійсненний, реальний",
+   "example": "Is it feasible to finish the project by Friday?",
+   "example_uk": "Чи реально завершити проєкт до п'ятниці?"
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "What's for dinner?",
+   "level": "A2",
+   "uk": "Що на вечерю?",
+   "usage": "Так питають удома, коли хочуть дізнатися, що готують.",
+   "example": "I'm home! What's for dinner?",
+   "example_uk": "Я вдома! Що на вечерю?"
+  },
+  {
+   "phrase": "Can I borrow a pen?",
+   "level": "A2",
+   "uk": "Можна позичити ручку?",
+   "usage": "Так ввічливо просять тимчасово дати ручку.",
+   "example": "Sorry, can I borrow a pen for a second?",
+   "example_uk": "Вибач, можна позичити ручку на хвилинку?"
+  },
+  {
+   "phrase": "I'm getting the hang of it.",
+   "level": "B1",
+   "uk": "Я починаю з цим освоюватися.",
+   "usage": "Так кажуть, коли нова справа вже виходить краще.",
+   "example": "The new software is tricky, but I'm getting the hang of it.",
+   "example_uk": "Нова програма складна, але я вже починаю в ній розбиратися."
+  },
+  {
+   "phrase": "I'm tied up at the moment.",
+   "level": "B1",
+   "uk": "Зараз я зайнятий.",
+   "usage": "Так кажуть, коли немає часу на розмову чи зустріч.",
+   "example": "I'm tied up at the moment. Can I call you back?",
+   "example_uk": "Зараз я зайнятий. Можна передзвонити вам пізніше?"
+  },
+  {
+   "phrase": "Let's not get ahead of ourselves.",
+   "level": "B2",
+   "uk": "Не забігаймо наперед.",
+   "usage": "Так кажуть, коли радіють або планують зарано, поки нічого не вирішено.",
+   "example": "We haven't signed yet, so let's not get ahead of ourselves.",
+   "example_uk": "Ми ще не підписали, тож не забігаймо наперед."
+  }
+ ]
+}
