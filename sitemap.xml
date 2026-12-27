@@ -186,6 +186,13 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://rodionactive.com/blog/posperechaisia-z-shi-i-vin-vidmovytsia-vid-bezpechnoi-medychnoi-porady/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://rodionactive.com/assets/uploads/20261227-posperechaisia-z-shi-i-vin-vidmovytsia-vid-bezpech.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://rodionactive.com/blog/claude-opus-5-6-movchky-prybrav-bilkovi-dani-z-datasetu-naukovtsiv/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
