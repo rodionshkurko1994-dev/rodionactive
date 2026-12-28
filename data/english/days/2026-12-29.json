@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-29",
+ "source": "claude",
+ "words": [
+  {
+   "word": "garage",
+   "ipa": "/ˈɡærɑːʒ/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "гараж, автосервіс",
+   "example": "I left my car at the garage for a check-up.",
+   "example_uk": "Я залишив машину в автосервісі на огляд."
+  },
+  {
+   "word": "stairs",
+   "ipa": "/steəz/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "сходи",
+   "example": "The lift is broken, so we took the stairs.",
+   "example_uk": "Ліфт зламаний, тож ми пішли сходами."
+  },
+  {
+   "word": "refresh",
+   "ipa": "/rɪˈfreʃ/",
+   "pos": "verb",
+   "level": "B1",
+   "uk": "оновити (сторінку), освіжити",
+   "example": "Try to refresh the page if it doesn't load.",
+   "example_uk": "Спробуй оновити сторінку, якщо вона не завантажується."
+  },
+  {
+   "word": "flexible",
+   "ipa": "/ˈfleksəbl/",
+   "pos": "adjective",
+   "level": "B1",
+   "uk": "гнучкий",
+   "example": "My manager offers a flexible working schedule.",
+   "example_uk": "Мій керівник пропонує гнучкий графік роботи."
+  },
+  {
+   "word": "alternative",
+   "ipa": "/ɔːlˈtɜːnətɪv/",
+   "pos": "noun",
+   "level": "B2",
+   "uk": "альтернатива, інший варіант",
+   "example": "Is there a cheaper alternative to this phone?",
+   "example_uk": "Чи є дешевша альтернатива цьому телефону?"
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "What's the weather like?",
+   "level": "A2",
+   "uk": "Яка там погода?",
+   "usage": "Так питають про погоду, коли збираються кудись іти чи їхати.",
+   "example": "What's the weather like in Lviv today?",
+   "example_uk": "Яка сьогодні погода у Львові?"
+  },
+  {
+   "phrase": "I'm on my lunch break.",
+   "level": "A2",
+   "uk": "Я на обідній перерві.",
+   "usage": "Так кажуть, коли зараз не можуть займатися робочими справами.",
+   "example": "Can I call you back? I'm on my lunch break.",
+   "example_uk": "Можна я передзвоню? Я на обідній перерві."
+  },
+  {
+   "phrase": "Do you have any plans for the weekend?",
+   "level": "B1",
+   "uk": "Які у тебе плани на вихідні?",
+   "usage": "Це звичайне запитання для невимушеної розмови з колегою чи другом.",
+   "example": "Do you have any plans for the weekend?",
+   "example_uk": "Які у тебе плани на вихідні?"
+  },
+  {
+   "phrase": "I'll be there in five minutes.",
+   "level": "B1",
+   "uk": "Я буду там за п'ять хвилин.",
+   "usage": "Так повідомляють, що скоро прийдуть чи приїдуть.",
+   "example": "Wait for me outside. I'll be there in five minutes.",
+   "example_uk": "Чекай надворі. Я буду там за п'ять хвилин."
+  },
+  {
+   "phrase": "Let's look on the bright side.",
+   "level": "B2",
+   "uk": "Давай дивитися на речі позитивно.",
+   "usage": "Так підбадьорюють, коли щось пішло не так.",
+   "example": "We missed the train, but let's look on the bright side: more time to talk.",
+   "example_uk": "Ми запізнилися на потяг, але давай дивитися позитивно: буде більше часу поговорити."
+  }
+ ]
+}
