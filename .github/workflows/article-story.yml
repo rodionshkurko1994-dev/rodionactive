@@ -1,0 +1,52 @@
+name: Сторіз до нових статей
+
+# Після публікації нової статті (зміна data/posts.json) збирає сторіз 1080×1920 за даними data/stories/<slug>.json
+# і надсилає її ботом TELEGRAM_BOT_TOKEN в особистий чат (змінна TELEGRAM_MORNING_CHAT, як у «Дайджесті Rodionactive»).
+# Вручну: Actions → «Сторіз до нових статей» → Run workflow → slug статті.
+
+on:
+  push:
+    branches: [main]
+    paths: [data/posts.json]
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Slug статті (частина адреси після /blog/)"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: article-story
+  cancel-in-progress: false
+
+jobs:
+  story:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Браузер для картинки
+        run: |
+          npm i --no-save --no-audit --no-fund playwright@1
+          npx playwright install --with-deps chromium
+      - name: Сторіз і надсилання
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_MORNING_CHAT: ${{ vars.TELEGRAM_MORNING_CHAT }}
+          BEFORE: ${{ github.event.before }}
+          SLUG: ${{ inputs.slug }}
+        run: node tools/article-story.mjs --out stories
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stories
+          path: stories
+          if-no-files-found: ignore
+          retention-days: 7
