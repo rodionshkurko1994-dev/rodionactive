@@ -63,7 +63,8 @@ const ACCENT = "#C8F25A";
 export function storyHTML(d) {
   let head = esc(d.headline);
   if (d.accent && d.headline.includes(d.accent)) head = esc(d.headline).replace(esc(d.accent), `<span style="color:${ACCENT}">${esc(d.accent)}</span>`);
-  const bigSize = d.big ? (d.big.value.length <= 3 ? 190 : d.big.value.length <= 5 ? 150 : 110) : 0;
+  const bigSize = d.big ? Math.min(190, Math.floor(560 / (0.92 * [...d.big.value].length))) : 0;
+  const cardSize = v => Math.min(62, Math.floor(360 / (0.92 * [...v].length)));
   const icon = `<div class="ic"><svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg"><defs>${DEFS}</defs>${objectSvg(d.object)}</svg></div>`;
   return `<!doctype html><html lang="uk"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
@@ -78,9 +79,10 @@ h1{font:800 70px/1.04 Unbounded,sans-serif;letter-spacing:-.03em}
 .sum{font-size:30px;font-weight:500;line-height:1.35;color:#C9CBE3;margin-top:-6px}
 .bigrow{display:flex;align-items:center;gap:28px}
 .big{font:800 ${bigSize}px/.95 Unbounded,sans-serif;letter-spacing:-.05em;color:${ACCENT}}
-.cap{font-size:36px;font-weight:700;line-height:1.25;flex:1 1 0}
-.ic{flex:none;width:200px;height:200px;border-radius:44px;background:radial-gradient(circle at 50% 45%,rgba(200,242,90,.22),rgba(200,242,90,0) 70%),#1E2140;border:3px solid #383E65;display:grid;place-items:center;margin-left:auto}
-.ic svg{width:150px;height:150px}
+.cap{font-size:36px;font-weight:700;line-height:1.25;flex:1 1 0;min-width:0}
+.big{white-space:nowrap}
+.ic{flex:none;width:96px;height:96px;border-radius:26px;background:radial-gradient(circle at 50% 45%,rgba(200,242,90,.22),rgba(200,242,90,0) 70%),#1E2140;border:3px solid #383E65;display:grid;place-items:center;margin-left:auto}
+.ic svg{width:72px;height:72px}
 .grid{display:grid;grid-template-columns:repeat(${Math.max(d.cards.length, 1)},minmax(0,1fr));gap:24px}
 .card{border:3px solid #383E65;border-radius:32px;padding:28px 32px;display:flex;flex-direction:column;gap:10px}
 .card b{font:700 62px Unbounded,sans-serif;letter-spacing:-.03em}.card:first-child b{color:${ACCENT}}
@@ -88,11 +90,11 @@ h1{font:800 70px/1.04 Unbounded,sans-serif;letter-spacing:-.03em}
 .call{border:3px solid ${ACCENT};border-radius:32px;padding:26px 34px;display:flex;flex-direction:column;gap:10px}
 .call b{font:700 34px/1.15 Unbounded,sans-serif}.call span{font-size:30px;font-weight:500;line-height:1.3;color:#C9CBE3}
 </style></head><body><main>
-<div class="top"><div class="pill">НОВА СТАТТЯ</div><div class="tag">${esc(d.tag)}</div></div>
+<div class="top"><div class="pill">НОВА СТАТТЯ</div><div class="tag">${esc(d.tag)}</div>${icon}</div>
 <h1>${head}</h1>
 ${d.summary ? `<p class="sum">${esc(d.summary)}</p>` : ""}
-<div class="bigrow">${d.big ? `<div class="big">${esc(d.big.value)}</div><div class="cap">${esc(d.big.caption)}</div>` : ""}${icon}</div>
-${d.cards.length ? `<div class="grid">${d.cards.map(c => `<div class="card"><b>${esc(c.value)}</b><span>${esc(c.label)}</span></div>`).join("")}</div>` : ""}
+${d.big ? `<div class="bigrow"><div class="big">${esc(d.big.value)}</div><div class="cap">${esc(d.big.caption)}</div></div>` : ""}
+${d.cards.length ? `<div class="grid">${d.cards.map(c => `<div class="card"><b style="font-size:${cardSize(c.value)}px;white-space:nowrap">${esc(c.value)}</b><span>${esc(c.label)}</span></div>`).join("")}</div>` : ""}
 ${d.callout ? `<div class="call">${d.callout.title ? `<b>${esc(d.callout.title)}</b>` : ""}<span>${esc(d.callout.text)}</span></div>` : ""}
 </main></body></html>`;
 }
@@ -111,6 +113,8 @@ async function render(html) {
       const h = bot - top; if (h > box) { m.style.zoom = String(box / h); }
       return { h: Math.round(h), zoom: h > box ? +(box / h).toFixed(3) : 1 };
     });
+    const over = await page.evaluate(() => [...document.querySelectorAll("main *")].filter(e => e.getBoundingClientRect().right > 1080 - 88 + 2).map(e => e.className || e.tagName).slice(0, 5));
+    if (over.length) console.warn("⚠ Елементи виходять за правий край:", over.join(", "));
     console.log(`Висота контенту ${fit.h}px, масштаб ${fit.zoom}`);
     return await page.screenshot({ type: "png" });
   } finally { await browser.close(); }
