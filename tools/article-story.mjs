@@ -13,7 +13,7 @@
 //     "callout": { "title": "Є застереження", "text": "..." } }               // необовʼязково
 //
 // Запуск: node tools/article-story.mjs [--dry] [--out dir] [--slug slug]
-// Змінні: TELEGRAM_BOT_TOKEN; TELEGRAM_MORNING_CHAT — id особистого чату (як у дайджесті; якщо не задано, бот бере
+// Змінні: TELEGRAM_BOT_TOKEN; TELEGRAM_CHAT — id особистого чату (як у дайджесті; якщо не задано, бот бере
 //   останній особистий чат, з якого йому писали); BEFORE — попередній коміт (які статті нові); SLUG — одна стаття.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -125,11 +125,11 @@ async function tg(method, body) {
 }
 let fallbackChat = false;
 async function chatId() {
-  if (process.env.TELEGRAM_MORNING_CHAT) return process.env.TELEGRAM_MORNING_CHAT;
+  if (process.env.TELEGRAM_CHAT) return process.env.TELEGRAM_CHAT;
   const ups = await tg("getUpdates", new URLSearchParams({ allowed_updates: JSON.stringify(["message"]) }));
   const chats = ups.map(u => u.message && u.message.chat).filter(c => c && c.type === "private");
   const c = chats[chats.length - 1];
-  if (!c) throw new Error("не знайдено особистого чату: задайте змінну TELEGRAM_MORNING_CHAT або напишіть боту будь-що (/start) і запустіть ще раз");
+  if (!c) throw new Error("не знайдено особистого чату: задайте змінну TELEGRAM_CHAT або напишіть боту будь-що (/start) і запустіть ще раз");
   fallbackChat = true; // id не логуємо (журнал може бути публічним) — він піде в підписі до сторіз
   return String(c.id);
 }
@@ -165,7 +165,7 @@ for (const post of fresh) {
     if (outDir) { mkdirSync(outDir, { recursive: true }); writeFileSync(join(outDir, `${post.slug.slice(0, 60)}.png`), png); }
     if (dry) { console.log("Готово (dry): " + post.title); continue; }
     const link = `${SITE}/blog/${post.slug}/?utm_source=ig&utm_medium=story`;
-    const caption = [`📱 <b>Сторіз до статті</b>`, esc(post.title), "", `Посилання для стікера: ${esc(link)}`, d.simple ? "\n⚠ Спрощена версія: для цієї статті немає окремих даних сторіз." : "", fallbackChat ? `\nℹ️ Щоб сторіз надходили завжди, додайте змінну TELEGRAM_MORNING_CHAT = ${chat} (GitHub → Settings → Secrets and variables → Actions → Variables).` : ""].join("\n").slice(0, 1020);
+    const caption = [`📱 <b>Сторіз до статті</b>`, esc(post.title), "", `Посилання для стікера: ${esc(link)}`, d.simple ? "\n⚠ Спрощена версія: для цієї статті немає окремих даних сторіз." : "", fallbackChat ? `\nℹ️ Щоб сторіз надходили завжди, додайте змінну TELEGRAM_CHAT = ${chat} (GitHub → Settings → Secrets and variables → Actions → Variables).` : ""].join("\n").slice(0, 1020);
     const fd = new FormData();
     fd.append("chat_id", chat);
     fd.append("photo", new Blob([png], { type: "image/png" }), `${post.slug.slice(0, 50)}.png`);

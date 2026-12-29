@@ -59,7 +59,7 @@ jobs:
         if: steps.dup.outputs.skip != '1'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_MORNING_CHAT: ${{ vars.TELEGRAM_MORNING_CHAT }}
+          TELEGRAM_MORNING_CHAT: ${{ vars.TELEGRAM_CHAT || vars.TELEGRAM_MORNING_CHAT }}
           WAIT_UNTIL: ${{ github.event_name == 'schedule' && '07:00' || '' }}
         run: node tools/morning-story.mjs --out ranok.png
       - uses: actions/upload-artifact@v4
