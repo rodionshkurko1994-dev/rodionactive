@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-30",
+ "source": "claude",
+ "words": [
+  {
+   "word": "suitcase",
+   "ipa": "/ˈsuːtkeɪs/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "валіза",
+   "example": "My suitcase was too heavy for the flight.",
+   "example_uk": "Моя валіза була завелика для цього рейсу."
+  },
+  {
+   "word": "laundry",
+   "ipa": "/ˈlɔːndri/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "пране, білизна для прання",
+   "example": "I do the laundry every Sunday evening.",
+   "example_uk": "Я перу щонеділі ввечері."
+  },
+  {
+   "word": "overtime",
+   "ipa": "/ˈəʊvətaɪm/",
+   "pos": "noun",
+   "level": "B1",
+   "uk": "понаднормова робота",
+   "example": "We worked overtime to finish the project.",
+   "example_uk": "Ми працювали понаднормово, щоб завершити проєкт."
+  },
+  {
+   "word": "painkiller",
+   "ipa": "/ˈpeɪnkɪlə/",
+   "pos": "noun",
+   "level": "B1",
+   "uk": "знеболювальне",
+   "example": "I took a painkiller and felt better soon.",
+   "example_uk": "Я випив знеболювальне й невдовзі полегшало."
+  },
+  {
+   "word": "prioritise",
+   "ipa": "/praɪˈɒrɪtaɪz/",
+   "pos": "verb",
+   "level": "B2",
+   "uk": "розставляти пріоритети, ставити на перше місце",
+   "example": "You need to prioritise your tasks before Monday.",
+   "example_uk": "Тобі треба розставити пріоритети в завданнях до понеділка."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "Can I have the menu, please?",
+   "level": "A2",
+   "uk": "Можна меню, будь ласка?",
+   "usage": "Так просять меню в кафе чи ресторані.",
+   "example": "Hello, can I have the menu, please?",
+   "example_uk": "Добрий день, можна меню, будь ласка?"
+  },
+  {
+   "phrase": "I've got a headache.",
+   "level": "A2",
+   "uk": "У мене болить голова.",
+   "usage": "Так кажуть, коли скаржаться на головний біль.",
+   "example": "I can't come tonight, I've got a headache.",
+   "example_uk": "Я не прийду сьогодні ввечері, у мене болить голова."
+  },
+  {
+   "phrase": "It's up in the air.",
+   "level": "B1",
+   "uk": "Це ще невідомо, це поки не вирішено.",
+   "usage": "Так кажуть про плани, які ще не визначені.",
+   "example": "Our trip is still up in the air.",
+   "example_uk": "Наша поїздка ще під питанням."
+  },
+  {
+   "phrase": "I'm pressed for time.",
+   "level": "B1",
+   "uk": "Я обмежений у часі, мені бракує часу.",
+   "usage": "Так кажуть, коли поспішають і часу мало.",
+   "example": "Sorry, I'm pressed for time today.",
+   "example_uk": "Вибач, сьогодні я дуже обмежений у часі."
+  },
+  {
+   "phrase": "Let's not beat around the bush.",
+   "level": "B2",
+   "uk": "Давай без вступів, говорімо прямо.",
+   "usage": "Так кажуть, коли пропонують сказати все прямо.",
+   "example": "Let's not beat around the bush: what's the real problem?",
+   "example_uk": "Давай без вступів: у чому справжня проблема?"
+  }
+ ]
+}
