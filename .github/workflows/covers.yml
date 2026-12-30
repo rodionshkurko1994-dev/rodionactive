@@ -1,0 +1,40 @@
+name: Обкладинки з Canva
+
+on:
+  push:
+    branches: [main]
+    paths: [tools/covers-inbox.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: covers
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Завантаження
+        run: node tools/covers-inbox.mjs
+      - name: Коміт
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- assets/uploads tools
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Обкладинки з Canva"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
