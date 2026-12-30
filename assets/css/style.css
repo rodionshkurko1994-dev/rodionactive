@@ -1520,3 +1520,7 @@ a.art-tile:hover .art-tile-stage img { transform: rotate(-4deg) scale(1.04); }
 
 /* шапка: між мобільним меню і широким екраном кнопка не вміщається */
 @media (min-width: 721px) and (max-width: 1200px) { .header-actions { display: none; } .nav { gap: clamp(12px, 1.6vw, 20px); } }
+
+/* обкладинки-ілюстрації: без обрізання, з підписом */
+.article-cover.art-ai { aspect-ratio: 16 / 9; }
+.cover-credit { margin: 8px 0 0; font-size: .8rem; opacity: .65; text-align: right; }

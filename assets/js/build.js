@@ -8,7 +8,7 @@
 })(typeof self !== "undefined" ? self : this, function (SiteServices, SiteTools, SiteArt) {
   "use strict";
 
-  const ASSET_V = "202612171415";
+  const ASSET_V = "202612301500";
   const SITE = {
     indexnow: "12cba8b8fd8282671bc005a053c7c109",
     name: "Rodionactive",
@@ -260,7 +260,7 @@ ${(p.tags || []).map(t => `<meta property="article:tag" content="${esc(t)}">`).j
     </header>
     <div class="post-layout">
       <div class="post-main">
-      ${p.cover ? `<figure class="article-cover rise" style="--d:4"><img src="${esc(rel(p.cover))}" alt="${esc(p.title)}" fetchpriority="high" decoding="async"></figure>` : ""}
+      ${p.cover ? `<figure class="article-cover${p.coverCredit ? " art-ai" : ""} rise" style="--d:4"><img src="${esc(rel(p.cover))}" alt="${esc(p.title)}" fetchpriority="high" decoding="async"></figure>${p.coverCredit ? `<p class="cover-credit">${esc(p.coverCredit)}</p>` : ""}` : ""}
       <div class="prose">
 ${html}
         ${postEnd(p)}
