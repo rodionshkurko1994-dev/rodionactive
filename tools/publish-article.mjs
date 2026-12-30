@@ -2,13 +2,15 @@
 // Запуск: node tools/publish-article.mjs article.json
 // article.json: {id, title, lead, metaDescription, tags[], text (Markdown), sources[{name,url}], coverObject?, links?}
 // coverObject — необовʼязково, предмет для обкладинки (список: node tools/cover.mjs --list); інакше обирається за темою.
+// aiCover — необовʼязково, true: взяти ілюстрацію assets/uploads/ai-<id>.jpg (її заздалегідь кладе workflow
+//   «Обкладинки з Canva» з tools/covers-inbox.json {id: URL експорту}). Файлу немає — фірмова обкладинка.
 // links — необовʼязково, посилання на інші статті блогу, з якими текст прямо повʼязаний:
 //   [{"phrase": "слова з тексту дослівно", "slug": "slug-іншої-статті"}]
 //   На першу згадку phrase у тексті (не в підзаголовку) ставиться посилання /blog/<slug>/.
 //   Не більше 5, одна на кожну статтю. Невдалі (немає такої статті чи фрази) пропускаються з попередженням.
 // Список наявних статей для підбору: node tools/publish-article.mjs --list
 // Коди виходу: 0 — опубліковано, 3 — стаття з таким id уже є, 1 — помилка/невалідні дані.
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
@@ -84,18 +86,24 @@ const body = linked + (sources.length
   : "");
 
 mkdirSync(join(root, "assets/uploads"), { recursive: true });
-const cover = `assets/uploads/${date.replace(/-/g, "")}-${slug.slice(0, 50)}.jpg`;
+const aiFile = `assets/uploads/ai-${a.id}.jpg`;
+const useAi = a.aiCover === true && /^[a-z0-9_-]+$/i.test(a.id) && existsSync(join(root, aiFile));
+if (a.aiCover === true && !useAi) console.warn(`ІЛЮСТРАЦІЇ НЕМАЄ (${aiFile}) — роблю фірмову обкладинку`);
+const cover = useAi ? aiFile : `assets/uploads/${date.replace(/-/g, "")}-${slug.slice(0, 50)}.jpg`;
 // предмети 4 останніх обкладинок — щоб два схожі матеріали поспіль не отримали однаковий малюнок
 const recent = posts.slice(0, 4).map(p => p.coverObject).filter(Boolean);
 const object = OBJECT_NAMES.includes(a.coverObject) ? a.coverObject : pickObject({ title, lead, text, tags, recent });
-console.log("Предмет на обкладинці: " + object);
-await renderCover(title, tags[0], join(root, cover), object);
+if (useAi) console.log("Обкладинка: ілюстрація " + aiFile);
+else {
+  console.log("Предмет на обкладинці: " + object);
+  await renderCover(title, tags[0], join(root, cover), object);
+}
 
 const post = {
   slug, title, date,
   excerpt: lead,
   ...(description ? { description: description.slice(0, 170) } : {}),
-  cover, coverObject: object, tags, body,
+  cover, coverObject: object, ...(useAi ? { coverCredit: "Ілюстрація, створена ШІ" } : {}), tags, body,
   draft: false,
   sourceId: a.id,
 };
