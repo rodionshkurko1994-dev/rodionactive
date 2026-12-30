@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-31",
+ "source": "claude",
+ "words": [
+  {
+   "word": "kitchen",
+   "ipa": "/ˈkɪtʃɪn/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "кухня",
+   "example": "We cooked dinner together in the kitchen.",
+   "example_uk": "Ми разом приготували вечерю на кухні."
+  },
+  {
+   "word": "shower",
+   "ipa": "/ˈʃaʊə/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "душ",
+   "example": "I take a shower before work every morning.",
+   "example_uk": "Щоранку перед роботою я приймаю душ."
+  },
+  {
+   "word": "feedback",
+   "ipa": "/ˈfiːdbæk/",
+   "pos": "noun",
+   "level": "B1",
+   "uk": "відгук, зворотний зв'язок",
+   "example": "Thanks for your feedback on my presentation.",
+   "example_uk": "Дякую за ваш відгук про мою презентацію."
+  },
+  {
+   "word": "wireless",
+   "ipa": "/ˈwaɪələs/",
+   "pos": "adjective",
+   "level": "B1",
+   "uk": "бездротовий",
+   "example": "These wireless headphones are really comfortable.",
+   "example_uk": "Ці бездротові навушники дуже зручні."
+  },
+  {
+   "word": "ambiguous",
+   "ipa": "/æmˈbɪɡjuəs/",
+   "pos": "adjective",
+   "level": "B2",
+   "uk": "неоднозначний, двозначний",
+   "example": "The instructions were ambiguous, so I asked for help.",
+   "example_uk": "Інструкції були неоднозначні, тож я попросив допомоги."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "I'd like to order, please.",
+   "level": "A2",
+   "uk": "Я б хотів зробити замовлення.",
+   "usage": "Так кажуть офіціантові, коли готові замовляти їжу.",
+   "example": "Excuse me, I'd like to order, please.",
+   "example_uk": "Перепрошую, я б хотів зробити замовлення."
+  },
+  {
+   "phrase": "Do you speak English?",
+   "level": "A2",
+   "uk": "Ви розмовляєте англійською?",
+   "usage": "Так питають у подорожі, коли не впевнені, що вас зрозуміють.",
+   "example": "Hello, do you speak English?",
+   "example_uk": "Добрий день, ви розмовляєте англійською?"
+  },
+  {
+   "phrase": "Could you do me a favour?",
+   "level": "B1",
+   "uk": "Не могли б ви зробити мені послугу?",
+   "usage": "Так ввічливо починають прохання про допомогу.",
+   "example": "Could you do me a favour and watch my bag?",
+   "example_uk": "Не могли б ви зробити мені послугу й приглянути за сумкою?"
+  },
+  {
+   "phrase": "I can't afford it.",
+   "level": "B1",
+   "uk": "Я не можу собі цього дозволити.",
+   "usage": "Так кажуть, коли річ задорога для вашого бюджету.",
+   "example": "I love that jacket, but I can't afford it.",
+   "example_uk": "Мені подобається ця куртка, але я не можу собі її дозволити."
+  },
+  {
+   "phrase": "Let's wrap this up.",
+   "level": "B2",
+   "uk": "Давайте закругляться.",
+   "usage": "Так пропонують завершити розмову чи зустріч.",
+   "example": "It's almost six, so let's wrap this up.",
+   "example_uk": "Вже майже шоста, тож давайте закругляться."
+  }
+ ]
+}
