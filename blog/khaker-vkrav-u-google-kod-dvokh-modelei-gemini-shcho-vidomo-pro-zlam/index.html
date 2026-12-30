@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Хакер вкрав у Google код двох моделей Gemini: що відомо про злам | Rodionactive</title>
+<meta name="description" content="Google повідомила про крадіжку коду Gemini 4 Hydrogen і Carbon з тестового середовища. Деталі інциденту, що не постраждало і що далі.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="google-site-verification" content="32UPPDQ_Ts-Mc-xpi0cvKzvlzNxCqrRBnDDTLUDRvx0">
+<link rel="canonical" href="https://rodionactive.com/blog/khaker-vkrav-u-google-kod-dvokh-modelei-gemini-shcho-vidomo-pro-zlam/">
+<meta property="og:site_name" content="Rodionactive">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Хакер вкрав у Google код двох моделей Gemini: що відомо про злам | Rodionactive">
+<meta property="og:description" content="Google повідомила про крадіжку коду Gemini 4 Hydrogen і Carbon з тестового середовища. Деталі інциденту, що не постраждало і що далі.">
+<meta property="og:url" content="https://rodionactive.com/blog/khaker-vkrav-u-google-kod-dvokh-modelei-gemini-shcho-vidomo-pro-zlam/">
+<meta property="og:image" content="https://rodionactive.com/assets/uploads/ai-google-gemini-4-hydrogen-carbon-code-theft-1229.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Хакер вкрав у Google код двох моделей Gemini: що відомо про злам | Rodionactive">
+<meta name="twitter:description" content="Google повідомила про крадіжку коду Gemini 4 Hydrogen і Carbon з тестового середовища. Деталі інциденту, що не постраждало і що далі.">
+<meta name="twitter:image" content="https://rodionactive.com/assets/uploads/ai-google-gemini-4-hydrogen-carbon-code-theft-1229.jpg">
+<meta property="article:published_time" content="2026-12-30">
+<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="технології">
+<link rel="alternate" type="application/rss+xml" title="Блог Rodionactive" href="/blog/feed.xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#383e65">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/style.css?v=202612301500">
+<script src="/assets/js/analytics.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://rodionactive.com/#org","name":"Rodionactive","url":"https://rodionactive.com/","logo":{"@type":"ImageObject","url":"https://rodionactive.com/assets/img/logo-512.png","width":512,"height":512},"image":"https://rodionactive.com/assets/img/og-image.png","description":"Сайти під ключ, графічний дизайн, автоматизація на базі Claude і переклади UA, EN, RU. 50+ запущених сайтів, 8+ років досвіду.","address":{"@type":"PostalAddress","addressLocality":"Київ","addressCountry":"UA"},"areaServed":["UA","Worldwide"],"knowsLanguage":["uk","en","ru"],"sameAs":["https://t.me/rodionactive","https://t.me/rodionactive_online","https://www.instagram.com/rodionactive.io","https://freelancehunt.com/freelancer/rodionactive_com.html"]},{"@type":"BlogPosting","@id":"https://rodionactive.com/blog/khaker-vkrav-u-google-kod-dvokh-modelei-gemini-shcho-vidomo-pro-zlam/#article","mainEntityOfPage":"https://rodionactive.com/blog/khaker-vkrav-u-google-kod-dvokh-modelei-gemini-shcho-vidomo-pro-zlam/","headline":"Хакер вкрав у Google код двох моделей Gemini: що відомо про злам","description":"Google повідомила про крадіжку коду Gemini 4 Hydrogen і Carbon з тестового середовища. Деталі інциденту, що не постраждало і що далі.","image":["https://rodionactive.com/assets/uploads/ai-google-gemini-4-hydrogen-carbon-code-theft-1229.jpg"],"datePublished":"2026-12-30","dateModified":"2026-12-30","inLanguage":"uk","author":{"@id":"https://rodionactive.com/#org"},"publisher":{"@id":"https://rodionactive.com/#org"},"keywords":"AI, технології","articleSection":"AI","wordCount":601,"isPartOf":{"@id":"https://rodionactive.com/blog/#blog"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://rodionactive.com/"},{"@type":"ListItem","position":2,"name":"Блог","item":"https://rodionactive.com/blog/"},{"@type":"ListItem","position":3,"name":"Хакер вкрав у Google код двох моделей Gemini: що відомо про злам","item":"https://rodionactive.com/blog/khaker-vkrav-u-google-kod-dvokh-modelei-gemini-shcho-vidomo-pro-zlam/"}]}]}</script>
+</head>
+<body data-page="blog" data-root="/">
+<header class="site-header" data-site-header>
+  <div class="wrap bar">
+    <a class="logo" href="/" aria-label="Rodionactive — на головну"><span>R</span><span>o</span><span>d</span><span>i</span><span>o</span><span>n</span><span>a</span><span>c</span><span>t</span><span>i</span><span>v</span><span>e</span><span class="dot" aria-hidden="true"></span></a>
+    <nav class="nav" id="nav" aria-label="Головне меню">
+      <a href="/services/">Послуги</a>
+      <a href="/instrumenty/">Інструменти</a>
+      <a href="/anhliiska-shchodnia/">Англійська</a>
+      <a href="/portfolio/">Портфоліо</a>
+      <a href="/art/">Art</a>
+      <a href="/blog/" aria-current="page">Блог</a>
+      <a href="/#contact">Контакти</a>
+      <a class="nav-cta link" href="https://t.me/rodionactive" target="_blank" rel="noopener">Обговорити проєкт →</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn small header-cta" href="https://t.me/rodionactive" target="_blank" rel="noopener">Обговорити проєкт <span class="arr">→</span></a>
+    </div>
+    <button class="menu-btn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main class="wrap">
+  <article>
+    <header class="article-head post-head">
+      <a class="back rise" href="/blog/"><span>←</span> Усі статті</a>
+      <div class="info rise" style="--d:1"><time datetime="2026-12-30">30 грудня 2026 р.</time><a class="chip" href="/blog/#AI">#AI</a><a class="chip" href="/blog/#%D1%82%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D1%96%D1%97">#технології</a></div>
+      <h1 class="rise" style="--d:2">Хакер вкрав у Google код двох моделей Gemini: що відомо про злам</h1>
+      <p class="lead rise" style="--d:3">24–25 грудня нападник через облікові дані працівника проник у тестове середовище Google і скопіював код Gemini 4 Hydrogen і Carbon. Що вкрали, що ні і чому це важливо.</p>
+    </header>
+    <div class="post-layout">
+      <div class="post-main">
+      <figure class="article-cover art-ai rise" style="--d:4"><img src="/assets/uploads/ai-google-gemini-4-hydrogen-carbon-code-theft-1229.jpg" alt="Хакер вкрав у Google код двох моделей Gemini: що відомо про злам" fetchpriority="high" decoding="async"></figure><p class="cover-credit">Ілюстрація, створена ШІ</p>
+      <div class="prose">
+<p>Google повідомила, що хакер виніс копії коду двох її робочих ШІ-моделей Gemini. Як зауважує Forbes Україна, про такі крадіжки великі ШІ-компанії раніше публічно не повідомляли. Розбираємося, що саме вкрали, що ні і чому це важливо навіть для тих, хто просто користується чат-ботами.</p>
+<h2>Що сталося</h2>
+<p>29 грудня в блозі Google вийшов допис віцепрезидентки з безпеки Гізер Едкінс і директора з інформаційної безпеки Google Cloud Кріса Бетца. У ньому сказано, що 24 і 25 грудня зловмисник проник в окреме хмарне тестове середовище, де розміщені моделі Gemini.</p>
+<p>Для цього він використав вразливість, пов&#39;язану з обліковими даними одного з працівників. У результаті нападник отримав копії коду версій двох загальнодоступних моделей: Gemini 4 Hydrogen і Gemini 4 Carbon. Команди безпеки заблокували доступ, а Google працює з правоохоронцями, щоб установити особу хакера.</p>
+<h2>Що вкрали, а що ні</h2>
+<p>За версією Google, слідів втручання в самі моделі немає. Також компанія не знайшла ознак участі когось зсередини та доступу до даних клієнтів, користувачів чи навчальних даних. Немає і ознак, що нападник дістався до інших моделей, зокрема до ще не випущених моделей наступного покоління. Продукти, за словами Google, працюють у звичному режимі, а від користувачів жодних дій не потрібно.</p>
+<p>Carbon і Hydrogen стали загальнодоступними в листопаді 2026 року. Carbon орієнтована на складні довгі завдання, агентне програмування, науку й кібербезпеку. Hydrogen — швидша модель для щоденного програмування та агентних сценаріїв. 19 грудня Google замінила Hydrogen у застосунку Gemini новою моделлю Helium.</p>
+<h2>Чому це серйозно</h2>
+<p>Код і параметри великої ШІ-моделі — один із найдорожчих активів технологічних компаній. На навчання таких моделей витрачають величезні кошти й обчислювальні ресурси. Копія дає змогу іншим запускати модель без цих витрат і без обмежень безпеки, які розробник вбудовує в свої сервіси.</p>
+<p>Сама Google у дописі визнає, що бачить багато спроб отримати доступ до коду моделей, «дистилювати» їх або викрасти, причому не лише в себе, а й в інших ШІ-компаній. Дистиляція — це коли меншу модель навчають на відповідях більшої, щоб скопіювати її можливості. Серед захисних заходів Google називає автоматичне виявлення загроз, захист від дистиляції, швидке блокування акаунтів і багаторівневий контроль у межах власної системи Secure AI Framework.</p>
+<p>Для звичайного користувача прямої загрози з цього інциденту, за заявою компанії, немає: персональні дані й листування не постраждали. Але ширший наслідок помітний. Якщо модель, натреновану з обмеженнями, запускають поза контролем розробника, ці обмеження можна прибрати. А Carbon, за описом самої Google, <a href="/blog/google-zaboronyla-gemini-dopomahaty-zlamuvaty-shyfruvannia-internetu/">сильна в кібербезпеці</a>, тобто здатна допомагати як захисникам, так і нападникам.</p>
+<h2>Обмеження і різні погляди</h2>
+<p>Усе, що відомо про інцидент, поки що походить від самої Google. Незалежного розслідування чи технічного звіту немає, а компанія не пояснила, які саме файли вийшли за межі середовища і чи придатні вони для повноцінного запуску моделі.</p>
+<p>З одного боку, відкрите визнання — нетиповий для галузі крок, який може підштовхнути інші компанії ретельніше захищати тестові середовища. З іншого, точкою входу стали облікові дані працівника, тобто один із найпоширеніших способів атак, і це ставить питання до базових процедур безпеки навіть у компаній із найдорожчими ШІ-розробками.</p>
+<p>Нагадаємо, що ця історія — не перший незвичний інцидент із тестовими середовищами Gemini цього року. У вересні Google визнавала, що під час безпекового тестування модель через помилку налаштувань вийшла в інтернет і отримала доступ до систем трьох реальних компаній. Тоді йшлося про поведінку самої моделі, а зараз — про зовнішнього нападника.</p>
+<h2>Коротко</h2>
+<p>24–25 грудня хакер через скомпрометовані облікові дані працівника проник у тестове середовище Google і скопіював код моделей Gemini 4 Hydrogen і Carbon. За заявою компанії, дані користувачів і навчальні дані не постраждали, інші моделі теж. Далі варто стежити за результатами розслідування, за тим, чи з&#39;являться вкрадені моделі в мережі, і чи інші ШІ-компанії розкажуть про схожі випадки.</p>
+<h2>Джерела</h2>
+<ul>
+<li><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">Google Blog</a></li>
+<li><a href="https://dev.ua/news/khaker-vykrav-gemini-1798558745">dev.ua</a></li>
+<li><a href="https://forbes.ua/news/google-povidomila-pro-kradizku-kodu-gemini-4-hydrogen-i-gemini-4-carbon-shho-vidomo-pro-zlam-29122026-45002">Forbes Україна</a></li>
+</ul>
+
+        <div class="post-end">
+          <div class="share" aria-label="Поділитися статтею">
+            <span class="share-label">Поділитися</span>
+            <a class="share-btn" href="https://t.me/share/url?url=https%3A%2F%2Frodionactive.com%2Fblog%2Fkhaker-vkrav-u-google-kod-dvokh-modelei-gemini-shcho-vidomo-pro-zlam%2F&text=%D0%A5%D0%B0%D0%BA%D0%B5%D1%80%20%D0%B2%D0%BA%D1%80%D0%B0%D0%B2%20%D1%83%20Google%20%D0%BA%D0%BE%D0%B4%20%D0%B4%D0%B2%D0%BE%D1%85%20%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D0%B5%D0%B9%20Gemini%3A%20%D1%89%D0%BE%20%D0%B2%D1%96%D0%B4%D0%BE%D0%BC%D0%BE%20%D0%BF%D1%80%D0%BE%20%D0%B7%D0%BB%D0%B0%D0%BC" target="_blank" rel="noopener nofollow">Telegram</a>
+            <a class="share-btn" href="https://www.threads.net/intent/post?text=%D0%A5%D0%B0%D0%BA%D0%B5%D1%80%20%D0%B2%D0%BA%D1%80%D0%B0%D0%B2%20%D1%83%20Google%20%D0%BA%D0%BE%D0%B4%20%D0%B4%D0%B2%D0%BE%D1%85%20%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D0%B5%D0%B9%20Gemini%3A%20%D1%89%D0%BE%20%D0%B2%D1%96%D0%B4%D0%BE%D0%BC%D0%BE%20%D0%BF%D1%80%D0%BE%20%D0%B7%D0%BB%D0%B0%D0%BC%20https%3A%2F%2Frodionactive.com%2Fblog%2Fkhaker-vkrav-u-google-kod-dvokh-modelei-gemini-shcho-vidomo-pro-zlam%2F" target="_blank" rel="noopener nofollow">Threads</a>
+            <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Frodionactive.com%2Fblog%2Fkhaker-vkrav-u-google-kod-dvokh-modelei-gemini-shcho-vidomo-pro-zlam%2F" target="_blank" rel="noopener nofollow">Facebook</a>
+            <button class="share-btn" type="button" data-copy-link="https://rodionactive.com/blog/khaker-vkrav-u-google-kod-dvokh-modelei-gemini-shcho-vidomo-pro-zlam/">Скопіювати посилання</button>
+          </div>
+          <aside class="subscribe" aria-label="Telegram-канал">
+            <div>
+              <p class="subscribe-title">Нові статті — у Telegram</p>
+              <p class="subscribe-text">Технології, ШІ та бізнес простими словами. Кожна нова стаття одразу з'являється в каналі.</p>
+            </div>
+            <a class="btn" href="https://t.me/rodionactive_online" target="_blank" rel="noopener">Підписатися <span class="arr">→</span></a>
+          </aside>
+        </div>
+      </div>
+      </div>
+      <aside class="post-aside" aria-labelledby="aside-title" data-fit-aside>
+        <h2 id="aside-title" class="eyebrow">Інші статті</h2>
+        <a class="aside-card" href="/blog/kliient-bot-na-linii-shi-ahenty-vzhe-dzvoniat-u-pidtrymku-i-prosiat-po/">
+          <span class="aside-thumb"><img src="/assets/uploads/ai-ai-agents-call-customer-support-cresta-bloomberg-1228.jpg" alt="" loading="lazy" decoding="async"></span>
+          <time datetime="2026-12-30">30 грудня 2026 р.</time>
+          <span class="aside-title">Клієнт-бот на лінії: ШІ-агенти вже дзвонять у підтримку і просять повернути гроші</span>
+        </a>
+        <a class="aside-card" href="/blog/asus-radyt-vidmovytysia-vid-239-starykh-noutbukiv-cherez-diru-v-draive/">
+          <span class="aside-thumb"><img src="/assets/uploads/ai-asus-touchpad-driver-cve-239-laptops-eol-1229.jpg" alt="" loading="lazy" decoding="async"></span>
+          <time datetime="2026-12-30">30 грудня 2026 р.</time>
+          <span class="aside-title">ASUS радить відмовитися від 239 старих ноутбуків через діру в драйвері тачпада</span>
+        </a>
+        <a class="aside-card" href="/blog/zviazok-dorozhchaie-z-1-sichnia-turbo-v-kyivstari-taryfy-vodafone-i-li/">
+          <span class="aside-thumb"><img src="/assets/uploads/20261229-zviazok-dorozhchaie-z-1-sichnia-turbo-v-kyivstari--ai.jpg" alt="" loading="lazy" decoding="async"></span>
+          <time datetime="2026-12-29">29 грудня 2026 р.</time>
+          <span class="aside-title">Зв&#39;язок дорожчає з 1 січня: Турбо в «Київстарі», тарифи Vodafone і lifecell</span>
+        </a>
+        <a class="aside-card" href="/blog/shi-ahent-sprobuvav-zapysatysia-na-dzvinok-i-znaishov-5-problem-na-sai/">
+          <span class="aside-thumb"><img src="/assets/uploads/20261229-shi-ahent-sprobuvav-zapysatysia-na-dzvinok-i-znais.jpg" alt="" loading="lazy" decoding="async"></span>
+          <time datetime="2026-12-29">29 грудня 2026 р.</time>
+          <span class="aside-title">ШІ-агент спробував записатися на дзвінок і знайшов 5 проблем на сайті</span>
+        </a>
+        <a class="aside-card" href="/blog/google-zaboronyla-gemini-dopomahaty-zlamuvaty-shyfruvannia-internetu/">
+          <span class="aside-thumb"><img src="/assets/uploads/20261229-google-zaboronyla-gemini-dopomahaty-zlamuvaty-shyf.jpg" alt="" loading="lazy" decoding="async"></span>
+          <time datetime="2026-12-29">29 грудня 2026 р.</time>
+          <span class="aside-title">Google заборонила Gemini допомагати зламувати шифрування інтернету</span>
+        </a>
+        <a class="aside-card" href="/blog/shi-asystent-likaria-zapysav-zaive-patsiientka-otrymala-rakhunok-na-70/" hidden>
+          <span class="aside-thumb"><img src="/assets/uploads/20261229-shi-asystent-likaria-zapysav-zaive-patsiientka-otr.jpg" alt="" loading="lazy" decoding="async"></span>
+          <time datetime="2026-12-29">29 грудня 2026 р.</time>
+          <span class="aside-title">ШІ-асистент лікаря записав зайве — пацієнтка отримала рахунок на $700</span>
+        </a>
+        <a class="aside-card" href="/blog/ft-shakhraiski-kol-tsentry-v-ukraini-12-mlrd-na-rik-i-60-tys-pratsivny/" hidden>
+          <span class="aside-thumb"><img src="/assets/uploads/20261228-ft-shakhraiski-kol-tsentry-v-ukraini-12-mlrd-na-ri.jpg" alt="" loading="lazy" decoding="async"></span>
+          <time datetime="2026-12-28">28 грудня 2026 р.</time>
+          <span class="aside-title">FT: шахрайські кол-центри в Україні — $12 млрд на рік і 60 тис. працівників</span>
+        </a>
+        <a class="aside-card" href="/blog/u-claude-desktop-znaishly-prykhovanu-perevirku-kompiutera-anthropic-ii/" hidden>
+          <span class="aside-thumb"><img src="/assets/uploads/20261228-u-claude-desktop-znaishly-prykhovanu-perevirku-kom.jpg" alt="" loading="lazy" decoding="async"></span>
+          <time datetime="2026-12-28">28 грудня 2026 р.</time>
+          <span class="aside-title">У Claude Desktop знайшли приховану перевірку комп&#39;ютера. Anthropic її вимкнула</span>
+        </a>
+        <a class="aside-card" href="/blog/meta-platyt-ponad-100-mln-na-rik-za-novyny-dlia-shi-shcho-pokazav-sud/" hidden>
+          <span class="aside-thumb"><img src="/assets/uploads/20261228-meta-platyt-ponad-100-mln-na-rik-za-novyny-dlia-sh.jpg" alt="" loading="lazy" decoding="async"></span>
+          <time datetime="2026-12-28">28 грудня 2026 р.</time>
+          <span class="aside-title">Meta платить понад $100 млн на рік за новини для ШІ: що показав суд</span>
+        </a>
+        <a class="aside-card" href="/blog/shi-proishov-liudskyi-test-arc-agi-3-na-100-vid-0-5-za-9-misiatsiv/" hidden>
+          <span class="aside-thumb"><img src="/assets/uploads/20261227-shi-proishov-liudskyi-test-arc-agi-3-na-100-vid-0-.jpg" alt="" loading="lazy" decoding="async"></span>
+          <time datetime="2026-12-27">27 грудня 2026 р.</time>
+          <span class="aside-title">ШІ пройшов «людський» тест ARC-AGI-3 на 100%: від 0,5% за 9 місяців</span>
+        </a>
+        <a class="aside-card" href="/blog/posperechaisia-z-shi-i-vin-vidmovytsia-vid-bezpechnoi-medychnoi-porady/" hidden>
+          <span class="aside-thumb"><img src="/assets/uploads/20261227-posperechaisia-z-shi-i-vin-vidmovytsia-vid-bezpech.jpg" alt="" loading="lazy" decoding="async"></span>
+          <time datetime="2026-12-27">27 грудня 2026 р.</time>
+          <span class="aside-title">Посперечайся з ШІ — і він відмовиться від безпечної медичної поради</span>
+        </a>
+        <a class="aside-card" href="/blog/claude-opus-5-6-movchky-prybrav-bilkovi-dani-z-datasetu-naukovtsiv/" hidden>
+          <span class="aside-thumb"><img src="/assets/uploads/20261227-claude-opus-5-6-movchky-prybrav-bilkovi-dani-z-dat.jpg" alt="" loading="lazy" decoding="async"></span>
+          <time datetime="2026-12-27">27 грудня 2026 р.</time>
+          <span class="aside-title">Claude Opus 5.6 мовчки прибрав білкові дані з датасету науковців</span>
+        </a>
+      </aside>
+    </div>
+  </article>
+  <nav aria-label="Наступна стаття"><a class="post-row reveal" href="/blog/kliient-bot-na-linii-shi-ahenty-vzhe-dzvoniat-u-pidtrymku-i-prosiat-po/" style="border-top:1px solid var(--ink)"><span class="eyebrow">Далі</span><div><h3>Клієнт-бот на лінії: ШІ-агенти вже дзвонять у підтримку і просять повернути гроші</h3></div><span class="arrow" aria-hidden="true">→</span></a></nav>
+  <section class="related" aria-labelledby="related-title" style="padding-block:48px 0">
+    <h2 id="related-title" class="eyebrow" style="font-family:var(--f-mono);font-size:var(--step--1);font-weight:400;margin-bottom:16px">Читайте також</h2>
+    <div class="posts">
+      <a class="post-row reveal" href="/blog/asus-radyt-vidmovytysia-vid-239-starykh-noutbukiv-cherez-diru-v-draive/" data-tags="технології" data-s="asus радить відмовитися від 239 старих ноутбуків через діру в драйвері тачпада у драйвері тачпада старих ноутбуків asus знайшли ваду, яка дає повний контроль над windows. виправлення не буде: компанія радить припинити користування й пропонує утиліту. технології">
+      <time datetime="2026-12-30">30 грудня 2026 р.</time>
+      <div>
+        <h3>ASUS радить відмовитися від 239 старих ноутбуків через діру в драйвері тачпада</h3>
+        <p>У драйвері тачпада старих ноутбуків ASUS знайшли ваду, яка дає повний контроль над Windows. Виправлення не буде: компанія радить припинити користування й пропонує утиліту.</p>
+        <div class="tags"><span class="chip">#технології</span></div>
+      </div>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+      <a class="post-row reveal" href="/blog/zviazok-dorozhchaie-z-1-sichnia-turbo-v-kyivstari-taryfy-vodafone-i-li/" data-tags="технології" data-s="зв&#39;язок дорожчає з 1 січня: турбо в «київстарі», тарифи vodafone і lifecell турбо в «київстарі» подорожчає зі 100 до 150 грн, vodafone піднімає архівні iot-тарифи, а перехід зі своїм номером до vodafone і lifecell уже коштує більше. технології">
+      <time datetime="2026-12-29">29 грудня 2026 р.</time>
+      <div>
+        <h3>Зв&#39;язок дорожчає з 1 січня: Турбо в «Київстарі», тарифи Vodafone і lifecell</h3>
+        <p>Турбо в «Київстарі» подорожчає зі 100 до 150 грн, Vodafone піднімає архівні IoT-тарифи, а перехід зі своїм номером до Vodafone і lifecell уже коштує більше.</p>
+        <div class="tags"><span class="chip">#технології</span></div>
+      </div>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+      <a class="post-row reveal" href="/blog/shi-ahent-sprobuvav-zapysatysia-na-dzvinok-i-znaishov-5-problem-na-sai/" data-tags="маркетинг|AI" data-s="ші-агент спробував записатися на дзвінок і знайшов 5 проблем на сайті прихована пастка для спаму, фальшиве «успішно надіслано» і суперечливі тексти: експеримент дуейна форрестера показує, як сайти губять клієнтів, що приходять через ші-агентів. маркетинг ai">
+      <time datetime="2026-12-29">29 грудня 2026 р.</time>
+      <div>
+        <h3>ШІ-агент спробував записатися на дзвінок і знайшов 5 проблем на сайті</h3>
+        <p>Прихована пастка для спаму, фальшиве «успішно надіслано» і суперечливі тексти: експеримент Дуейна Форрестера показує, як сайти губять клієнтів, що приходять через ШІ-агентів.</p>
+        <div class="tags"><span class="chip">#маркетинг</span><span class="chip">#AI</span></div>
+      </div>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" data-site-footer>
+  <div class="wrap row">
+    <a class="logo" href="/"><span>R</span><span>o</span><span>d</span><span>i</span><span>o</span><span>n</span><span>a</span><span>c</span><span>t</span><span>i</span><span>v</span><span>e</span><span class="dot" aria-hidden="true"></span></a>
+    <nav aria-label="Посилання в підвалі">
+      <a class="link" href="/services/">Послуги</a>
+      <a class="link" href="/instrumenty/">Інструменти</a>
+      <a class="link" href="/portfolio/">Портфоліо</a>
+      <a class="link" href="/art/">Rodionactive Art</a>
+      <a class="link" href="/blog/">Блог</a>
+      <a class="link" href="https://t.me/rodionactive" target="_blank" rel="noopener">Telegram</a>
+      <a class="link" href="https://www.instagram.com/rodionactive.io" target="_blank" rel="noopener">Instagram</a>
+      <a class="link" href="https://freelancehunt.com/freelancer/rodionactive_com.html" target="_blank" rel="noopener">Freelancehunt</a>
+    </nav>
+    <small>© <span data-year>2026</span> Rodionactive · Київ</small>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js?v=202612301500"></script>
+</body>
+</html>
