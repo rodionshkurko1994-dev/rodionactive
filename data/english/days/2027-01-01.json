@@ -1,0 +1,93 @@
+{
+ "date": "2027-01-01",
+ "source": "claude",
+ "words": [
+  {
+   "word": "habit",
+   "ipa": "/ˈhæbɪt/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "звичка",
+   "example": "Drinking water in the morning is a good habit.",
+   "example_uk": "Пити воду зранку — гарна звичка."
+  },
+  {
+   "word": "mirror",
+   "ipa": "/ˈmɪrə/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "дзеркало",
+   "example": "She checked her hair in the mirror.",
+   "example_uk": "Вона перевірила зачіску в дзеркалі."
+  },
+  {
+   "word": "resolution",
+   "ipa": "/ˌrezəˈluːʃn/",
+   "pos": "noun",
+   "level": "B1",
+   "uk": "рішення, обіцянка собі, роздільна здатність",
+   "example": "My New Year resolution is to walk more.",
+   "example_uk": "Моя новорічна обіцянка — більше ходити пішки."
+  },
+  {
+   "word": "mood",
+   "ipa": "/muːd/",
+   "pos": "noun",
+   "level": "B1",
+   "uk": "настрій",
+   "example": "Good music always improves my mood.",
+   "example_uk": "Гарна музика завжди покращує мені настрій."
+  },
+  {
+   "word": "consistent",
+   "ipa": "/kənˈsɪstənt/",
+   "pos": "adjective",
+   "level": "B2",
+   "uk": "послідовний, стабільний",
+   "example": "You need to be consistent if you want results.",
+   "example_uk": "Потрібна послідовність, якщо хочеш результатів."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "Let's start fresh.",
+   "level": "A2",
+   "uk": "Почнімо з чистого аркуша.",
+   "usage": "Кажуть, коли хочуть забути минуле й почати наново.",
+   "example": "Today is a new year, so let's start fresh.",
+   "example_uk": "Сьогодні новий рік, тож почнімо з чистого аркуша."
+  },
+  {
+   "phrase": "I'm exhausted after the holidays.",
+   "level": "A2",
+   "uk": "Я втомився після свят.",
+   "usage": "Кажуть, коли свята вимотали й хочеться відпочити.",
+   "example": "I'm exhausted after the holidays, so I'm staying home.",
+   "example_uk": "Я втомився після свят, тож сиджу вдома."
+  },
+  {
+   "phrase": "It's a fresh start.",
+   "level": "B1",
+   "uk": "Це новий початок.",
+   "usage": "Кажуть про шанс почати щось нове.",
+   "example": "The new job feels like a fresh start.",
+   "example_uk": "Нова робота — це як новий початок."
+  },
+  {
+   "phrase": "Time flies.",
+   "level": "B1",
+   "uk": "Час летить.",
+   "usage": "Кажуть, коли дивуються, як швидко минає час.",
+   "example": "Time flies, it's already January!",
+   "example_uk": "Час летить, уже січень!"
+  },
+  {
+   "phrase": "Turn over a new leaf",
+   "level": "B2",
+   "uk": "почати нове життя, виправитися",
+   "usage": "Кажуть, коли хтось вирішує змінити поведінку на краще.",
+   "example": "After the holidays, he decided to turn over a new leaf.",
+   "example_uk": "Після свят він вирішив почати нове життя."
+  }
+ ]
+}
