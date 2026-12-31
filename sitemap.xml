@@ -186,6 +186,13 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://rodionactive.com/blog/iak-fopu-znaity-svii-novyi-kod-nace-2-1-ua-zamist-kved-i-chy-treba-shc/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://rodionactive.com/assets/uploads/ai-howto-fop-kved-to-nace-21-ua-2027-1230.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://rodionactive.com/blog/nyt-spacex-ponad-rik-navchala-grok-na-vidpovidiakh-claude-mask-zaperec/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
