@@ -1,0 +1,93 @@
+{
+ "date": "2027-01-02",
+ "source": "claude",
+ "words": [
+  {
+   "word": "basket",
+   "ipa": "/ˈbɑːskɪt/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "кошик",
+   "example": "She put the bread in the basket.",
+   "example_uk": "Вона поклала хліб у кошик."
+  },
+  {
+   "word": "cupboard",
+   "ipa": "/ˈkʌbəd/",
+   "pos": "noun",
+   "level": "A2",
+   "uk": "шафа на кухні, шафка",
+   "example": "The cups are in the cupboard above the sink.",
+   "example_uk": "Чашки стоять у шафці над мийкою."
+  },
+  {
+   "word": "sign up",
+   "ipa": "/saɪn ʌp/",
+   "pos": "phrasal verb",
+   "level": "B1",
+   "uk": "записатися, зареєструватися",
+   "example": "I signed up for a yoga class yesterday.",
+   "example_uk": "Учора я записалася на заняття з йоги."
+  },
+  {
+   "word": "misplace",
+   "ipa": "/ˌmɪsˈpleɪs/",
+   "pos": "verb",
+   "level": "B1",
+   "uk": "покласти не туди, загубити",
+   "example": "I've misplaced my keys again.",
+   "example_uk": "Я знову десь поділа ключі."
+  },
+  {
+   "word": "inconvenience",
+   "ipa": "/ˌɪnkənˈviːniəns/",
+   "pos": "noun",
+   "level": "B2",
+   "uk": "незручність, клопіт",
+   "example": "We apologise for any inconvenience caused by the delay.",
+   "example_uk": "Просимо вибачення за будь-які незручності через затримку."
+  }
+ ],
+ "phrases": [
+  {
+   "phrase": "Where is the toilet, please?",
+   "level": "A2",
+   "uk": "Підкажіть, будь ласка, де туалет?",
+   "usage": "Так ввічливо питають дорогу до туалету в кафе, на вокзалі чи в гостях.",
+   "example": "Excuse me, where is the toilet, please?",
+   "example_uk": "Перепрошую, підкажіть, будь ласка, де туалет?"
+  },
+  {
+   "phrase": "I'd like a window seat.",
+   "level": "A2",
+   "uk": "Я хотів би місце біля вікна.",
+   "usage": "Це кажуть, коли бронюють або реєструють квиток на літак, потяг чи автобус.",
+   "example": "I'd like a window seat, if possible.",
+   "example_uk": "Я хотів би місце біля вікна, якщо можна."
+  },
+  {
+   "phrase": "Could you keep an eye on my bag?",
+   "level": "B1",
+   "uk": "Чи не могли б ви приглянути за моєю сумкою?",
+   "usage": "Так просять когось ненадовго наглянути за речами, поки ви відійшли.",
+   "example": "Could you keep an eye on my bag for a minute?",
+   "example_uk": "Чи не могли б ви хвилинку приглянути за моєю сумкою?"
+  },
+  {
+   "phrase": "I'm not sure I follow.",
+   "level": "B1",
+   "uk": "Здається, я не зовсім розумію.",
+   "usage": "Так ввічливо кажуть, коли не встигли за думкою співрозмовника.",
+   "example": "Sorry, I'm not sure I follow. Could you explain?",
+   "example_uk": "Вибачте, я не зовсім розумію. Можете пояснити?"
+  },
+  {
+   "phrase": "That's beside the point.",
+   "level": "B2",
+   "uk": "Це не по суті.",
+   "usage": "Це кажуть, коли співрозмовник відхиляється від головної теми розмови.",
+   "example": "It's cheaper, but that's beside the point.",
+   "example_uk": "Так, це дешевше, але це не по суті."
+  }
+ ]
+}
